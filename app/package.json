@@ -1,0 +1,16 @@
+{
+  "name": "idiomas-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App Android de Aprende Idiomas (Capacitor)",
+  "scripts": {
+    "web": "node scripts/build-web.mjs",
+    "sync": "node scripts/build-web.mjs && npx cap sync android",
+    "apk": "node scripts/build-web.mjs && npx cap sync android && cd android && gradlew.bat assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  }
+}

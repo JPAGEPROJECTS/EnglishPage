@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1d2730">
+<title>Ajustes de la app</title>
+<style>
+  :root { --bg:#faf7f0; --card:#fff; --border:#e8e1d2; --text:#1d2022; --muted:#6f7378; --acc:#e8590c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#15181a; --card:#1e2225; --border:#33393d; --text:#eef0f2; --muted:#9aa1a8; } }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:620px; margin:0 auto; padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 48px; }
+  a.back { color:var(--muted); font-weight:800; text-decoration:none; font-size:15px; display:inline-block; padding:8px 0; }
+  h1 { font-size:1.9rem; font-weight:800; margin:6px 0 4px; }
+  .sub { color:var(--muted); font-weight:600; margin-bottom:18px; }
+  .card { background:var(--card); border:2px solid var(--border); border-radius:18px; padding:18px; margin-top:14px; }
+  .card h2 { font-size:1.1rem; font-weight:800; margin-bottom:6px; }
+  .card p { color:var(--muted); font-size:14px; font-weight:600; line-height:1.45; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--border); }
+  .row:first-of-type { border-top:none; }
+  .row > label:first-child { font-weight:700; flex:1; }
+  .row small { display:block; color:var(--muted); font-weight:600; font-size:13px; }
+  input[type=time] { font:inherit; font-weight:800; font-size:16px; padding:8px 10px; border-radius:10px; border:2px solid var(--border); background:var(--bg); color:var(--text); width:auto; flex:0 0 auto; }
+  .sw { position:relative; display:inline-block; width:52px; height:30px; flex:0 0 52px; }
+  .sw input { opacity:0; width:0; height:0; }
+  .sw span { position:absolute; inset:0; background:#c9c3b6; border-radius:99px; transition:.2s; }
+  .sw span::after { content:''; position:absolute; width:24px; height:24px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; }
+  .sw input:checked + span { background:var(--acc); }
+  .sw input:checked + span::after { transform:translateX(22px); }
+  button { font:inherit; font-weight:800; font-size:15px; border:none; border-radius:12px; padding:12px 16px; background:#1d2730; color:#fff; cursor:pointer; width:100%; margin-top:10px; }
+  button.light { background:transparent; color:var(--text); border:2px solid var(--border); }
+  .ok { color:#2f9e44; font-weight:800; font-size:14px; min-height:20px; margin-top:8px; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .stat { background:var(--bg); border-radius:14px; padding:12px; }
+  .stat b { font-size:1.4rem; display:block; }
+  .stat span { color:var(--muted); font-size:13px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Inicio</a>
+  <h1>⚙️ Ajustes de la app</h1>
+  <p class="sub">Recordatorios, widget y tu progreso en este teléfono.</p>
+
+  <div class="card">
+    <h2>📊 Hoy</h2>
+    <div class="stats" id="stats"><div class="stat"><b>…</b><span>cargando</span></div></div>
+  </div>
+
+  <div class="card">
+    <h2>🔔 Recordatorios</h2>
+    <p>Solo te avisamos si todavía no estudiaste ese día.</p>
+    <div class="row">
+      <label for="on">Recordatorio diario<small>Para no perder la racha</small></label>
+      <label class="sw"><input type="checkbox" id="on"><span></span></label>
+    </div>
+    <div class="row">
+      <label for="hora">Hora del aviso</label>
+      <input type="time" id="hora" value="19:00">
+    </div>
+    <div class="row">
+      <label for="tarde">Último aviso de la noche<small>A las 21:30 si tu racha está en riesgo</small></label>
+      <label class="sw"><input type="checkbox" id="tarde"><span></span></label>
+    </div>
+    <div class="row">
+      <label for="logros">Celebrar logros<small>7, 30, 100… días de racha</small></label>
+      <label class="sw"><input type="checkbox" id="logros"><span></span></label>
+    </div>
+    <button class="light" id="probar">Enviar notificación de prueba</button>
+    <div class="ok" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>🧩 Widgets</h2>
+    <p>Pon tu racha en la pantalla de inicio. Hay dos: uno pequeño con la racha y uno grande con racha, minutos y repasos de cada idioma.<br>
+      También puedes mantener presionada la pantalla de inicio → <b>Widgets</b> → <b>Idiomas</b>.</p>
+    <button id="w1">Añadir widget de racha (pequeño)</button>
+    <button id="w2">Añadir widget de resumen (grande)</button>
+    <div class="ok" id="msgw"></div>
+  </div>
+
+  <div class="card">
+    <h2>ℹ️ Sobre la app</h2>
+    <p>Todo tu progreso se guarda solo en este teléfono. La voz y el micrófono usan los del sistema: si una voz suena rara, instala el idioma en
+      <b>Ajustes de Android → Sistema → Idiomas → Salida de texto a voz</b>.</p>
+    <button class="light" id="tts">Abrir ajustes de voz</button>
+  </div>
+</div>
+<script>
+  const N = window.IdiomasNative;
+  const $ = id => document.getElementById(id);
+  const z = n => String(n).padStart(2, '0');
+  if (!N) { document.querySelector('.sub').textContent = 'Esta página solo funciona dentro de la app de Android.'; }
+  else {
+    N.getSettings().then(s => {
+      $('on').checked = s.enabled; $('tarde').checked = s.late; $('logros').checked = s.milestones;
+      $('hora').value = `${z(s.hour)}:${z(s.minute)}`;
+    });
+    const guardar = () => {
+      const [h, m] = ($('hora').value || '19:00').split(':').map(Number);
+      N.setSettings({ enabled: $('on').checked, late: $('tarde').checked, milestones: $('logros').checked, hour: h, minute: m })
+        .then(r => { $('msg').textContent = r.permission === false ? '⚠️ Activa las notificaciones para la app en Ajustes de Android.' : '✓ Guardado'; setTimeout(() => $('msg').textContent = '', 2500); });
+    };
+    ['on', 'tarde', 'logros', 'hora'].forEach(id => $(id).addEventListener('change', guardar));
+    $('probar').onclick = () => N.testNotification().then(r => { $('msg').textContent = r.permission === false ? '⚠️ La app no tiene permiso para notificar.' : '✓ Enviada'; });
+    const pin = kind => N.pinWidget({ kind }).then(r => { $('msgw').textContent = r.ok ? '✓ Confirma en la ventana que aparece' : 'Tu pantalla de inicio no permite añadirlo desde aquí: hazlo a mano (Widgets → Idiomas).'; });
+    $('w1').onclick = () => pin('small');
+    $('w2').onclick = () => pin('wide');
+    $('tts').onclick = () => N.openTtsSettings();
+    N.getSummary().then(s => {
+      const item = (b, t) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`;
+      $('stats').innerHTML =
+        item(`🔥 ${s.itStreak}`, `Italiano${s.itToday ? ' · ✓ hoy' : ''}`) +
+        item(`🔥 ${s.engStreak}`, `English${s.engToday ? ' · ✓ hoy' : ''}`) +
+        item(`⏱️ ${s.minutesToday}`, 'minutos hoy') +
+        item(`📚 ${s.due}`, 'palabras por repasar');
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "appId": "com.jpage.idiomas",
+  "appName": "Idiomas",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#faf7f0"
+  }
+}

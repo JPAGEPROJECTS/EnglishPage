@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Idiomas" android:textSize="15sp" android:textStyle="bold" android:textColor="#FFFFFFFF" />
+        <TextView android:id="@+id/cabecera" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:gravity="end" android:text="" android:textSize="12sp" android:textColor="#FFC9D1D8" android:maxLines="1" android:ellipsize="end"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="horizontal" android:layout_marginTop="8dp" android:layout_marginBottom="8dp">
+        <LinearLayout android:id="@+id/col_it"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+            android:orientation="vertical" android:gravity="center_vertical" android:padding="10dp" android:background="@drawable/widget_cell">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="🇮🇹  Italiano" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFC9D1D8" android:maxLines="1" />
+            <TextView android:id="@+id/it_racha" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="🔥 0" android:textSize="26sp" android:textStyle="bold" android:textColor="#FFFFFFFF" android:maxLines="1" />
+            <TextView android:id="@+id/it_estado" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFFFA94D" android:maxLines="1" />
+            <TextView android:id="@+id/it_semana" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="" android:textSize="11sp" android:textColor="#FFFFA94D" android:layout_marginTop="2dp" android:maxLines="1" />
+            <TextView android:id="@+id/it_extra" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="" android:textSize="11sp" android:textColor="#FF9AA5AE" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="8dp" android:layout_height="match_parent" />
+        <LinearLayout android:id="@+id/col_eng"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+            android:orientation="vertical" android:gravity="center_vertical" android:padding="10dp" android:background="@drawable/widget_cell">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="🇬🇧  English" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFC9D1D8" android:maxLines="1" />
+            <TextView android:id="@+id/eng_racha" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="🔥 0" android:textSize="26sp" android:textStyle="bold" android:textColor="#FFFFFFFF" android:maxLines="1" />
+            <TextView android:id="@+id/eng_estado" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFFFA94D" android:maxLines="1" />
+            <TextView android:id="@+id/eng_semana" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="" android:textSize="11sp" android:textColor="#FFFFA94D" android:layout_marginTop="2dp" android:maxLines="1" />
+            <TextView android:id="@+id/eng_extra" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="" android:textSize="11sp" android:textColor="#FF9AA5AE" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView android:id="@+id/btn_estudiar" android:layout_width="0dp" android:layout_weight="1" android:layout_height="36dp"
+            android:gravity="center" android:text="▶  Estudiar" android:textSize="14sp" android:textStyle="bold"
+            android:textColor="#FFFFFFFF" android:background="@drawable/widget_btn" />
+        <FrameLayout android:layout_width="8dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/btn_repasar" android:layout_width="0dp" android:layout_weight="1" android:layout_height="36dp"
+            android:gravity="center" android:text="📚  Repasar" android:textSize="14sp" android:textStyle="bold"
+            android:textColor="#FFFFFFFF" android:background="@drawable/widget_btn2" />
+    </LinearLayout>
+</LinearLayout>

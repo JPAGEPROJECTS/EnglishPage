@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="italiano" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_italiano" android:shortcutLongLabel="@string/sc_italiano">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jpage.idiomas"
+            android:targetClass="com.jpage.idiomas.MainActivity" android:data="idiomas://italiano/index.html" />
+    </shortcut>
+    <shortcut android:shortcutId="english" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_english" android:shortcutLongLabel="@string/sc_english">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jpage.idiomas"
+            android:targetClass="com.jpage.idiomas.MainActivity" android:data="idiomas://english/index.html" />
+    </shortcut>
+    <shortcut android:shortcutId="familia" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_familia" android:shortcutLongLabel="@string/sc_familia">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jpage.idiomas"
+            android:targetClass="com.jpage.idiomas.MainActivity" android:data="idiomas://ingles.html" />
+    </shortcut>
+    <shortcut android:shortcutId="repaso" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_repaso" android:shortcutLongLabel="@string/sc_repaso">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jpage.idiomas"
+            android:targetClass="com.jpage.idiomas.MainActivity" android:data="idiomas://italiano/repaso.html" />
+    </shortcut>
+</shortcuts>

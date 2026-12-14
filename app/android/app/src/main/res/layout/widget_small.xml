@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:padding="12dp" android:background="@drawable/widget_bg">
+
+    <LinearLayout android:id="@+id/fila_it"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="4dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🇮🇹" android:textSize="20sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🔥" android:textSize="18sp" android:layout_marginStart="6dp" />
+        <TextView android:id="@+id/it_racha" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="0" android:textSize="26sp" android:textStyle="bold" android:textColor="#FFFFFFFF" android:layout_marginStart="4dp" />
+        <TextView android:id="@+id/it_estado" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="" android:textSize="16sp" android:textColor="#FF69DB7C" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/fila_eng"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="4dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🇬🇧" android:textSize="20sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🔥" android:textSize="18sp" android:layout_marginStart="6dp" />
+        <TextView android:id="@+id/eng_racha" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="0" android:textSize="26sp" android:textStyle="bold" android:textColor="#FFFFFFFF" android:layout_marginStart="4dp" />
+        <TextView android:id="@+id/eng_estado" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="" android:textSize="16sp" android:textColor="#FF69DB7C" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/pie" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:text="Racha 🔥" android:textSize="12sp" android:textStyle="bold"
+        android:textColor="#FFFFA94D" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

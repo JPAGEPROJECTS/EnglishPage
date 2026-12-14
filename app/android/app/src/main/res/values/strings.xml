@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Idiomas</string>
+    <string name="title_activity_main">Idiomas</string>
+    <string name="package_name">com.jpage.idiomas</string>
+    <string name="custom_url_scheme">com.jpage.idiomas</string>
+    <string name="widget_small_desc">Tu racha de italiano e inglés</string>
+    <string name="widget_wide_desc">Racha, semana, minutos y repasos de cada idioma</string>
+    <string name="sc_italiano">Italiano</string>
+    <string name="sc_english">English B1→C1</string>
+    <string name="sc_familia">Inglés en familia</string>
+    <string name="sc_repaso">Repasar palabras</string>
+</resources>
