@@ -10,10 +10,10 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="horizontal" android:gravity="center_vertical">
         <ImageView android:layout_width="14dp" android:layout_height="14dp"
-            android:src="@drawable/ic_w_flame" android:tint="#FFEC8A5E" android:importantForAccessibility="no" />
+            android:src="@drawable/ic_w_flame" android:tint="@color/w_accent" android:importantForAccessibility="no" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginStart="6dp" android:text="RACHA" android:letterSpacing="0.12"
-            android:textSize="11sp" android:fontFamily="sans-serif-medium" android:textColor="#FFA99F90" />
+            android:textSize="11sp" android:fontFamily="sans-serif-medium" android:textColor="@color/w_muted" />
     </LinearLayout>
 
     <LinearLayout android:id="@+id/fila_it"
@@ -21,28 +21,32 @@
         android:orientation="horizontal" android:gravity="center_vertical">
         <ImageView android:layout_width="24dp" android:layout_height="16dp"
             android:src="@drawable/flag_it" android:contentDescription="Italiano" />
-        <TextView android:id="@+id/it_racha" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        <TextView android:id="@+id/it_racha" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginStart="10dp" android:text="0" android:textSize="30sp" android:fontFamily="serif"
-            android:textStyle="bold" android:textColor="#FFF3ECE1" android:includeFontPadding="false" />
+            android:textStyle="bold" android:textColor="@color/w_text" android:includeFontPadding="false" />
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:layout_marginStart="5dp" android:text="días" android:textSize="12sp" android:textColor="@color/w_muted" />
         <ImageView android:id="@+id/it_estado" android:layout_width="20dp" android:layout_height="20dp"
-            android:src="@drawable/ic_w_check" android:tint="#FF5CC28E" android:visibility="invisible" />
+            android:src="@drawable/ic_w_check" android:tint="@color/w_ok" android:visibility="invisible" />
     </LinearLayout>
 
-    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1FF3ECE1" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/w_line" />
 
     <LinearLayout android:id="@+id/fila_eng"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:orientation="horizontal" android:gravity="center_vertical">
         <ImageView android:layout_width="24dp" android:layout_height="16dp"
             android:src="@drawable/flag_gb" android:contentDescription="English" />
-        <TextView android:id="@+id/eng_racha" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        <TextView android:id="@+id/eng_racha" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginStart="10dp" android:text="0" android:textSize="30sp" android:fontFamily="serif"
-            android:textStyle="bold" android:textColor="#FFF3ECE1" android:includeFontPadding="false" />
+            android:textStyle="bold" android:textColor="@color/w_text" android:includeFontPadding="false" />
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:layout_marginStart="5dp" android:text="días" android:textSize="12sp" android:textColor="@color/w_muted" />
         <ImageView android:id="@+id/eng_estado" android:layout_width="20dp" android:layout_height="20dp"
-            android:src="@drawable/ic_w_check" android:tint="#FF5CC28E" android:visibility="invisible" />
+            android:src="@drawable/ic_w_check" android:tint="@color/w_ok" android:visibility="invisible" />
     </LinearLayout>
 
     <TextView android:id="@+id/pie" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="Empieza hoy" android:textSize="12sp" android:fontFamily="sans-serif-medium"
-        android:textColor="#FFA99F90" android:maxLines="1" android:ellipsize="end" />
+        android:textColor="@color/w_muted" android:maxLines="1" android:ellipsize="end" />
 </LinearLayout>

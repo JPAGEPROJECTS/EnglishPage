@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores de los widgets (día: papel cálido). La versión de noche está en values-night. -->
+<resources>
+    <color name="w_bg">#FFFBF7EF</color>
+    <color name="w_cell">#FFF1EADD</color>
+    <color name="w_line">#261F1B16</color>
+    <color name="w_line2">#401F1B16</color>
+    <color name="w_text">#FF1F1B16</color>
+    <color name="w_muted">#FF6B6357</color>
+    <color name="w_accent">#FFB4502A</color>
+    <color name="w_on_accent">#FFFFFAF4</color>
+    <color name="w_ok">#FF2F8A5C</color>
+    <color name="w_warn">#FFA8660B</color>
+    <color name="w_frozen">#FF2F6BC4</color>
+    <color name="w_dot_empty">#591F1B16</color>
+</resources>

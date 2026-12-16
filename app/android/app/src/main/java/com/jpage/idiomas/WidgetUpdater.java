@@ -25,7 +25,11 @@ public class WidgetUpdater {
         for (int id : m.getAppWidgetIds(new ComponentName(ctx, WidgetWide.class))) m.updateAppWidget(id, grande(ctx, s));
     }
 
-    static final int OK = 0xFF5CC28E, AVISO = 0xFFF0B04A, TENUE = 0xFFA99F90;
+    // Colores de res/values(-night)/colors_widget.xml: siguen el tema claro/oscuro del teléfono
+    static int OK, AVISO, TENUE;
+    static void colores(Context ctx) {
+        OK = ctx.getColor(R.color.w_ok); AVISO = ctx.getColor(R.color.w_warn); TENUE = ctx.getColor(R.color.w_muted);
+    }
     static final int[] DIAS_IT = { R.id.it_d0, R.id.it_d1, R.id.it_d2, R.id.it_d3, R.id.it_d4, R.id.it_d5, R.id.it_d6 };
     static final int[] DIAS_ENG = { R.id.eng_d0, R.id.eng_d1, R.id.eng_d2, R.id.eng_d3, R.id.eng_d4, R.id.eng_d5, R.id.eng_d6 };
 
@@ -68,6 +72,7 @@ public class WidgetUpdater {
     }
 
     static RemoteViews pequeno(Context ctx, Stats s) {
+        colores(ctx);
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_small);
         v.setTextViewText(R.id.it_racha, String.valueOf(s.it.racha));
         v.setTextViewText(R.id.eng_racha, String.valueOf(s.eng.racha));
@@ -83,6 +88,7 @@ public class WidgetUpdater {
     }
 
     static RemoteViews grande(Context ctx, Stats s) {
+        colores(ctx);
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_wide);
         v.setTextViewText(R.id.min_hoy, s.minutosHoy() + " min");
         v.setTextViewText(R.id.por_repasar, s.pendientes() + " por repasar");
