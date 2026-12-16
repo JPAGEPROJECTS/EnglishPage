@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#1d2730">
@@ -20,7 +21,7 @@
   .steps { counter-reset: s; list-style: none; padding: 0; }
   .steps li { counter-increment: s; display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
   .steps li:first-child { border-top: none; }
-  .steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--verde); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--verde); color: var(--on-verde); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .model { background: var(--bg); border-radius: 10px; padding: 14px; font-size: 15px; line-height: 1.7; white-space: pre-line; }
   .model mark { background: var(--oro-soft); color: inherit; padding: 0 2px; border-radius: 3px; }
   .ph { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -39,7 +40,7 @@
 <div class="flag-strip"><i></i><i></i><i></i></div>
 <div class="top">
   <a href="index.html">← Curso</a>
-  <span class="brand">English B1→C1 🇬🇧</span>
+  <span class="brand">English B1→C1 <svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-GB"></use></svg></span>
 </div>
 
 <div class="wrap">
@@ -48,31 +49,31 @@
   <p class="lead">Cómo escribir emails, ensayos, informes y reseñas como piden los exámenes (FCE, CAE, IELTS) y el trabajo real: estructura, modelo comentado, frases útiles y un espacio para practicar.</p>
 
   <div class="card tip" style="margin-top:14px">
-    <strong>🎯 Qué evalúan en B2–C1:</strong> (1) cumplir la tarea completa, (2) organización y conectores, (3) variedad y precisión de vocabulario, (4) variedad y corrección gramatical, (5) registro adecuado. Un texto claro con buena estructura puntúa más que uno lleno de palabras difíciles.
+    <strong><svg class="ico" aria-hidden="true"><use href="#i-target"></use></svg> Qué evalúan en B2–C1:</strong> (1) cumplir la tarea completa, (2) organización y conectores, (3) variedad y precisión de vocabulario, (4) variedad y corrección gramatical, (5) registro adecuado. Un texto claro con buena estructura puntúa más que uno lleno de palabras difíciles.
   </div>
 
   <div class="tabs2" id="tipos"></div>
   <div id="tipo"></div>
 
-  <h2 style="margin-top:28px">✍️ Practica ahora</h2>
+  <h2 style="margin-top:28px"><svg class="ico" aria-hidden="true"><use href="#i-pen-line"></use></svg> Practica ahora</h2>
   <div class="card">
     <label style="font-size:13px;font-weight:700;color:var(--muted)">Elige una tarea</label>
     <select id="tarea"></select>
     <div class="prompt" id="prompt"></div>
     <textarea id="texto" placeholder="Escribe aquí tu texto en inglés…"></textarea>
-    <div class="meter"><span>Palabras: <b id="wc">0</b> / <span id="wtarget"></span></span><span>⏱️ <b id="timer">00:00</b> <button class="small-btn" id="tbtn">▶ Cronómetro</button></span></div>
+    <div class="meter"><span>Palabras: <b id="wc">0</b> / <span id="wtarget"></span></span><span><svg class="ico" aria-hidden="true"><use href="#i-timer"></use></svg> <b id="timer">00:00</b> <button class="small-btn" id="tbtn"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg> Cronómetro</button></span></div>
     <p style="font-size:13px;color:var(--muted)">Tu borrador se guarda automáticamente en este dispositivo.</p>
-    <h3 style="margin-top:12px">✅ Revisa antes de terminar</h3>
+    <h3 style="margin-top:12px"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"></use></svg> Revisa antes de terminar</h3>
     <ul class="check" id="check"></ul>
     <div class="card tip" style="margin-top:10px">
-      <strong>💡 Para recibir corrección:</strong> copia tu texto y pídele a un asistente de IA: <em>“Correct my text, explain my mistakes in Spanish and give me a B2/C1 band score with suggestions to improve.”</em> Después reescribe la versión corregida a mano: así se fija.
+      <strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg> Para recibir corrección:</strong> copia tu texto y pídele a un asistente de IA: <em>“Correct my text, explain my mistakes in Spanish and give me a B2/C1 band score with suggestions to improve.”</em> Después reescribe la versión corregida a mano: así se fija.
     </div>
   </div>
 
-  <h2 style="margin-top:28px">🔼 Sube el nivel de tu vocabulario</h2>
+  <h2 style="margin-top:28px"><svg class="ico" aria-hidden="true"><use href="#i-chevron-up"></use></svg> Sube el nivel de tu vocabulario</h2>
   <div class="card"><table class="ph" id="upgrade"></table></div>
 
-  <div class="btn-row"><a class="btn ghost" href="index.html">← Volver al curso</a><a class="btn" href="speaking.html">🎤 Speaking lab →</a></div>
+  <div class="btn-row"><a class="btn ghost" href="index.html">← Volver al curso</a><a class="btn" href="speaking.html"><svg class="ico" aria-hidden="true"><use href="#i-mic"></use></svg> Speaking lab →</a></div>
 </div>
 
 <script src="progress.js"></script>

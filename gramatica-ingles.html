@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1d2730">
+<meta name="theme-color" content="#221d17">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -35,26 +36,26 @@
   .exl { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 12px; padding: 8px 10px; font-size: 14px; }
   .exl i { font-weight: 800; font-style: italic; }
   .exl span { color: var(--muted); font-weight: 600; }
-  .say { border: none; background: #e6f0ff; color: var(--blue); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 12px; flex-shrink: 0; }
-  .say:hover { background: var(--blue); color: #fff; }
+  .say { border: none; background: var(--blue-soft); color: var(--blue); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 12px; flex-shrink: 0; }
+  .say:hover { background: var(--blue); color: var(--on-ink); }
   .mini { margin-top: 12px; border-top: 2px dashed var(--border); padding-top: 10px; }
   .mini p { font-weight: 800; font-size: 14px; margin-bottom: 8px; }
   .mini .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
-  .mini button { font: inherit; font-weight: 700; font-size: 14px; padding: 8px 10px; border-radius: 12px; cursor: pointer; border: 2px solid var(--border); background: #fff; color: var(--text); text-align: left; }
-  .mini button.ok { border-color: var(--green); background: #f0fff8; }
-  .mini button.bad { border-color: var(--pink); background: #fff0f6; }
-  .kids { background: #f0fff8; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 10px; }
+  .mini button { font: inherit; font-weight: 700; font-size: 14px; padding: 8px 10px; border-radius: 12px; cursor: pointer; border: 2px solid var(--border); background: var(--card); color: var(--text); text-align: left; }
+  .mini button.ok { border-color: var(--green); background: var(--ok-soft); }
+  .mini button.bad { border-color: var(--pink); background: var(--bad-soft); }
+  .kids { background: var(--ok-soft); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 10px; }
   .see { font-size: 13px; margin-top: 8px; font-weight: 700; }
   .see a { color: var(--blue); }
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-title">🌟 Inglés en Familia</div></div>
+<div class="topbar"><div class="topbar-title"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"></use></svg> Inglés en Familia</div></div>
 <div class="wrap" id="inicio">
   <a class="back" href="ingles.html">← Niveles de inglés</a>
   <div style="text-align:center"><span class="hero-tag">Chuleta para toda la familia</span></div>
-  <h1 class="big" style="text-align:center">Grammar <span>made easy</span> 🧩</h1>
-  <p class="hero-sub">Toda la gramática básica del inglés en una sola página, explicada en español. Escuchen los ejemplos ▶ y hagan el mini ejercicio de cada tema.</p>
+  <h1 class="big" style="text-align:center">Grammar <span>made easy</span> <svg class="ico" aria-hidden="true"><use href="#i-puzzle"></use></svg></h1>
+  <p class="hero-sub">Toda la gramática básica del inglés en una sola página, explicada en español. Escuchen los ejemplos <svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg> y hagan el mini ejercicio de cada tema.</p>
   <div class="toc" id="toc"></div>
 
   <section class="g-sec" id="pronouns">
@@ -73,10 +74,10 @@
       </table></div>
       <p><strong>La gran diferencia:</strong> en inglés el pronombre <u>nunca</u> se omite. “Soy de Panamá” = <em>I am from Panama</em> (no “am from Panama”). “Llueve” = <em>It is raining</em>.</p>
       <div class="exs">
-        <div class="exl"><button class="say" data-say="It is hot today. It is a big house.">▶</button><div><i>It is hot today. It is a big house.</i><br><span>Hace calor hoy. Es una casa grande.</span></div></div>
+        <div class="exl"><button class="say" data-say="It is hot today. It is a big house."><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button><div><i>It is hot today. It is a big house.</i><br><span>Hace calor hoy. Es una casa grande.</span></div></div>
       </div>
       <div class="mini" data-a="1"><p>“Llueve” =</p><div class="opts"><button>Rains</button><button>It's raining</button><button>Is raining</button></div></div>
-      <div class="kids">🧒 <strong>Para el pequeño:</strong> señalen a cada uno y digan el pronombre: “I! You! He! She! We!”.</div>
+      <div class="kids"><svg class="ico" aria-hidden="true"><use href="#i-baby"></use></svg> <strong>Para el pequeño:</strong> señalen a cada uno y digan el pronombre: “I! You! He! She! We!”.</div>
     </div>
   </section>
 
@@ -98,8 +99,8 @@
         <li>Razón: <em>You <b>are</b> right</em> (tienes razón).</li>
       </ul>
       <div class="exs">
-        <div class="exl"><button class="say" data-say="I am tired but I am happy.">▶</button><div><i>I am tired but I am happy.</i><br><span>Estoy cansado pero estoy feliz.</span></div></div>
-        <div class="exl"><button class="say" data-say="She is a nurse. She is at the hospital.">▶</button><div><i>She is a nurse. She is at the hospital.</i><br><span>Ella es enfermera. Está en el hospital.</span></div></div>
+        <div class="exl"><button class="say" data-say="I am tired but I am happy."><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button><div><i>I am tired but I am happy.</i><br><span>Estoy cansado pero estoy feliz.</span></div></div>
+        <div class="exl"><button class="say" data-say="She is a nurse. She is at the hospital."><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button><div><i>She is a nurse. She is at the hospital.</i><br><span>Ella es enfermera. Está en el hospital.</span></div></div>
       </div>
       <div class="mini" data-a="2"><p>“Tengo hambre” =</p><div class="opts"><button>I have hungry</button><button>I have hunger</button><button>I am hungry</button></div></div>
       <div class="see">Ver clase: <a href="a1/clase.html?l=A1&n=8">A1 · Clase 8</a></div>
@@ -153,7 +154,7 @@
       <p><strong>Para personas: 's</strong> → <em>Ana<b>'s</b> car</em> (el carro de Ana), <em>my dad<b>'s</b> job</em>. En plural terminado en s: <em>my parents<b>'</b> house</em>.</p>
       <p><strong>Ojo:</strong> <em>its</em> (de eso) ≠ <em>it's</em> (it is). <em>Their</em> ≠ <em>there</em> ≠ <em>they're</em>: suenan igual.</p>
       <div class="exs">
-        <div class="exl"><button class="say" data-say="Is this your phone? No, it's not mine. It's my sister's.">▶</button><div><i>Is this your phone? No, it's not mine. It's my sister's.</i><br><span>¿Es tu teléfono? No, no es mío. Es de mi hermana.</span></div></div>
+        <div class="exl"><button class="say" data-say="Is this your phone? No, it's not mine. It's my sister's."><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button><div><i>Is this your phone? No, it's not mine. It's my sister's.</i><br><span>¿Es tu teléfono? No, no es mío. Es de mi hermana.</span></div></div>
       </div>
       <div class="mini" data-a="1"><p>“La mochila de mi hermano” =</p><div class="opts"><button>the backpack of my brother</button><button>my brother's backpack</button><button>my brothers backpack</button></div></div>
       <div class="see">Ver clase: <a href="a1/clase.html?l=A1&n=4">A1 · My family</a></div>
@@ -266,7 +267,7 @@
   </section>
 
   <div class="box" style="margin-top:24px;background:#fff8e8;border-color:#f5dfa0">
-    <strong>💡 Cómo usar esta página en familia:</strong> elijan un tema por semana. Lean la tabla juntos, escuchen los ejemplos, hagan el mini ejercicio y luego cada uno inventa 3 frases con esa regla.
+    <strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg> Cómo usar esta página en familia:</strong> elijan un tema por semana. Lean la tabla juntos, escuchen los ejemplos, hagan el mini ejercicio y luego cada uno inventa 3 frases con esa regla.
   </div>
   <div class="btn-row">
     <a class="btn btn-ghost" href="ingles.html" style="text-decoration:none">← Niveles</a>

@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#1d2730">
@@ -16,11 +17,11 @@
 <style>
   .mode { display: flex; gap: 6px; margin: 18px 0 14px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 5px; }
   .mode button { flex: 1; font: inherit; font-weight: 700; padding: 11px; border-radius: 10px; border: none; cursor: pointer; background: transparent; color: var(--text); }
-  .mode button.on { background: var(--verde); color: #fff; }
+  .mode button.on { background: var(--verde); color: var(--on-verde); }
   .search { font: inherit; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .chips button { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 99px; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); }
-  .chips button.on { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .chips button.on { background: var(--verde); border-color: var(--verde); color: var(--on-verde); }
   .group { margin-top: 22px; }
   .group h3 { font-size: 1.05rem; }
   .group p { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
@@ -47,7 +48,7 @@
 <div class="flag-strip"><i></i><i></i><i></i></div>
 <div class="top">
   <a href="index.html">← Curso</a>
-  <span class="brand">English B1→C1 🇬🇧</span>
+  <span class="brand">English B1→C1 <svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-GB"></use></svg></span>
 </div>
 
 <div class="wrap">
@@ -56,12 +57,12 @@
   <p class="lead">Los verbos irregulares más usados, agrupados por <strong>patrón de sonido</strong>: así se memorizan mucho más rápido que en orden alfabético. Míralos y luego practica escribiendo el pasado y el participio.</p>
 
   <div class="mode" id="mode">
-    <button data-m="ver" class="on">📖 Ver lista</button>
-    <button data-m="practicar">🔁 Practicar</button>
+    <button data-m="ver" class="on"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg> Ver lista</button>
+    <button data-m="practicar"><svg class="ico" aria-hidden="true"><use href="#i-repeat"></use></svg> Practicar</button>
   </div>
 
   <div id="v-ver">
-    <input class="search" id="search" type="search" placeholder="🔍 Buscar verbo en inglés o español…" autocomplete="off">
+    <input class="search" id="search" type="search" placeholder="Buscar verbo en inglés o español…" autocomplete="off">
     <div id="groups"></div>
   </div>
 
@@ -82,9 +83,9 @@
         <button class="btn ghost" id="skip">Saltar</button>
         <button class="btn" id="go">Comprobar</button>
       </div>
-      <div class="score"><span>✓ <b id="s-ok">0</b></span><span>✗ <b id="s-ko">0</b></span><span>🔥 racha <b id="s-st">0</b></span></div>
+      <div class="score"><span>✓ <b id="s-ok">0</b></span><span>✗ <b id="s-ko">0</b></span><span><svg class="ico" aria-hidden="true"><use href="#i-flame"></use></svg> racha <b id="s-st">0</b></span></div>
     </div>
-    <div class="card tip"><strong>💡 Truco:</strong> di los tres en voz alta como una cancioncita (<em>go – went – gone</em>). El ritmo ayuda a memorizar. Se aceptan las formas británicas y americanas (<em>learnt / learned</em>, <em>got / gotten</em>).</div>
+    <div class="card tip"><strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg> Truco:</strong> di los tres en voz alta como una cancioncita (<em>go – went – gone</em>). El ritmo ayuda a memorizar. Se aceptan las formas británicas y americanas (<em>learnt / learned</em>, <em>got / gotten</em>).</div>
   </div>
 </div>
 

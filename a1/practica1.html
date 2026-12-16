@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#1d2730">
+<meta name="theme-color" content="#221d17">
 <link rel="icon" type="image/png" href="../icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,20 +14,41 @@
 <title>Tarea Semana 1 — Familia</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root {
+  color-scheme: light;
+  --bg: #fbf7ef; --card: #ffffff; --surface-2: #f4eee2; --border: #e6dccb; --border-2: #d8ccb6;
+  --text: #1f1b16; --muted: #6b6357; --faint: #8a8173; --accent: #c98a0c; --accent-soft: #fbefd2;
+  --papa: #2f6bc4; --papa-soft: #e3ecf8; --mama: #c04a5e; --mama-soft: #f8e4e7;
+  --h9: #2f8a5e; --h9-soft: #e2f2e9; --h17: #1d7f7a; --h17-soft: #dff0ef;
+  --note: #fff2c2; --note-ink: #4a3410; --on-deep: #fbf7ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #15120e; --card: #1f1b16; --surface-2: #29231c; --border: #3a3229; --border-2: #4a4135;
+    --text: #f3ece1; --muted: #a99f90; --faint: #8c8274; --accent: #f0b43a; --accent-soft: #3a3020;
+    --papa: #7ea6ee; --papa-soft: #1c2a40; --mama: #ec8b9b; --mama-soft: #3d2228;
+    --h9: #5cc495; --h9-soft: #1b3226; --h17: #4dbab4; --h17-soft: #173331;
+    --note: #3b3220; --note-ink: #f6e3b5;
+  }
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
 /* ─── RESET & BASE ─────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: 'Nunito', sans-serif;
-  background: #f5f3ef;
-  color: #333;
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
 }
 
 /* ─── TOPBAR ────────────────────────────── */
 .topbar {
   position: sticky; top: 0; z-index: 100;
-  background: #fff;
-  border-bottom: 2px solid #eee;
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
   padding: 10px 16px;
   display: flex; align-items: center; gap: 12px;
   flex-wrap: wrap;
@@ -34,7 +56,7 @@ body {
 .topbar-title {
   font-family: 'Baloo 2', sans-serif;
   font-weight: 800; font-size: 18px;
-  color: #333; flex-shrink: 0;
+  color: var(--text); flex-shrink: 0;
 }
 .member-pills {
   display: flex; gap: 8px; flex-wrap: wrap; flex: 1;
@@ -50,10 +72,10 @@ body {
 .member-pill:hover { transform: scale(1.05); }
 .member-pill.active { border-color: currentColor; }
 
-.pill-papa  { background: #dbeafe; color: #1d4ed8; }
-.pill-mama  { background: #fce7f3; color: #be185d; }
-.pill-h9    { background: #d1fae5; color: #065f46; }
-.pill-h17   { background: #ede9fe; color: #5b21b6; }
+.pill-papa  { background: var(--papa-soft); color: var(--papa); }
+.pill-mama  { background: var(--mama-soft); color: var(--mama); }
+.pill-h9    { background: var(--h9-soft); color: var(--h9); }
+.pill-h17   { background: var(--h17-soft); color: var(--h17); }
 
 /* ─── PANELS ───────────────────────────── */
 .panel { display: none; }
@@ -64,10 +86,10 @@ body {
   font-family: 'Baloo 2', sans-serif;
   font-size: 26px; font-weight: 800;
   text-align: center; padding: 32px 16px 4px;
-  color: #222;
+  color: var(--text);
 }
 .home-sub {
-  text-align: center; color: #666;
+  text-align: center; color: var(--muted);
   font-size: 15px; padding: 0 16px 24px;
 }
 .home-grid {
@@ -79,9 +101,9 @@ body {
 .home-card {
   border-radius: 18px; padding: 24px 20px;
   cursor: pointer; transition: transform .2s, box-shadow .2s;
-  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+  box-shadow: none;
 }
-.home-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.home-card:hover { transform: translateY(-4px); box-shadow: none; }
 .home-card-icon { font-size: 40px; margin-bottom: 10px; }
 .home-card-name {
   font-family: 'Baloo 2', sans-serif;
@@ -89,15 +111,15 @@ body {
 }
 .home-card-sub { font-size: 13px; opacity: .8; line-height: 1.4; }
 
-.home-card-papa  { background: #dbeafe; color: #1d4ed8; }
-.home-card-mama  { background: #fce7f3; color: #be185d; }
-.home-card-h9    { background: #d1fae5; color: #065f46; }
-.home-card-h17   { background: #ede9fe; color: #5b21b6; }
+.home-card-papa  { background: var(--papa-soft); color: var(--papa); }
+.home-card-mama  { background: var(--mama-soft); color: var(--mama); }
+.home-card-h9    { background: var(--h9-soft); color: var(--h9); }
+.home-card-h17   { background: var(--h17-soft); color: var(--h17); }
 
 /* ─── HERO BANNER ───────────────────────── */
 .hero-banner {
   padding: 32px 20px 28px;
-  color: #fff;
+  color: var(--on-deep);
 }
 .hero-inner { max-width: 640px; margin: 0 auto; }
 .hero-tag {
@@ -115,10 +137,10 @@ body {
 }
 .hero-banner p { font-size: 15px; opacity: .9; line-height: 1.5; }
 
-#panel-papa  .hero-banner { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
-#panel-mama  .hero-banner { background: linear-gradient(135deg, #be185d, #ec4899); }
-#panel-h9    .hero-banner { background: linear-gradient(135deg, #065f46, #10b981); }
-#panel-h17   .hero-banner { background: linear-gradient(135deg, #5b21b6, #8b5cf6); }
+#panel-papa  .hero-banner { background: var(--papa); }
+#panel-mama  .hero-banner { background: var(--mama); }
+#panel-h9    .hero-banner { background: var(--h9); }
+#panel-h17   .hero-banner { background: var(--h17); }
 
 /* ─── CONTENT WRAPPER ───────────────────── */
 .content {
@@ -130,8 +152,8 @@ body {
 .sec-title {
   font-family: 'Baloo 2', sans-serif;
   font-size: 18px; font-weight: 800;
-  color: #222; margin: 28px 0 14px;
-  border-left: 4px solid #6366f1;
+  color: var(--text); margin: 28px 0 14px;
+  border-left: 4px solid var(--accent);
   padding-left: 10px;
 }
 
@@ -139,53 +161,53 @@ body {
 .phrase-stack { display: flex; flex-direction: column; gap: 8px; }
 .phrase-row {
   display: flex; align-items: center; gap: 14px;
-  background: #fff; border-radius: 14px;
+  background: var(--card); border-radius: 14px;
   padding: 14px 16px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  box-shadow: none;
   cursor: pointer; transition: box-shadow .2s;
   user-select: none;
 }
-.phrase-row:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+.phrase-row:hover { box-shadow: none; }
 
 .phrase-icon {
   font-size: 26px; flex-shrink: 0;
   width: 42px; height: 42px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 50%; background: #f3f4f6;
+  border-radius: 50%; background: var(--surface-2);
   transition: background .15s;
 }
 .speak-btn {
   flex-shrink: 0;
   width: 36px; height: 36px;
   border-radius: 50%;
-  border: 1.5px solid #d1d5db;
-  background: #f9fafb;
+  border: 1.5px solid var(--border-2);
+  background: var(--surface-2);
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   font-size: 18px;
   transition: all .15s;
   flex-shrink: 0;
 }
-.speak-btn:hover { background: #e0e7ff; border-color: #6366f1; }
-.speak-btn.playing { background: #e0e7ff; border-color: #6366f1; animation: pulse .6s infinite alternate; }
+.speak-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+.speak-btn.playing { background: var(--accent-soft); border-color: var(--accent); animation: pulse .6s infinite alternate; }
 @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
 
 .phrase-en {
-  font-size: 16px; font-weight: 700; color: #1e1b4b;
+  font-size: 16px; font-weight: 700; color: var(--text);
   margin-bottom: 2px;
 }
 .phrase-pron {
-  font-size: 13px; color: #6366f1; font-weight: 600;
+  font-size: 13px; color: var(--accent); font-weight: 600;
   margin-bottom: 2px;
 }
 .phrase-es {
-  font-size: 13px; color: #64748b;
+  font-size: 13px; color: var(--muted);
   display: none;
 }
 .phrase-row.shown .phrase-es { display: block; }
 
 .phrase-hint {
-  font-size: 12px; color: #9ca3af;
+  font-size: 12px; color: var(--faint);
   text-align: center; margin-top: 8px;
 }
 
@@ -196,11 +218,11 @@ body {
   gap: 12px;
 }
 .postit {
-  background: #fef08a;
+  background: var(--note);
   border-radius: 4px;
   padding: 16px 12px 12px;
   cursor: pointer;
-  box-shadow: 2px 3px 8px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.04);
+  box-shadow: none;
   transition: transform .2s;
   position: relative;
   min-height: 110px;
@@ -214,9 +236,9 @@ body {
   background: rgba(0,0,0,.05);
 }
 .postit:hover { transform: rotate(-1deg) scale(1.04); }
-.postit-en { font-size: 18px; font-weight: 800; color: #422006; margin-bottom: 4px; }
-.postit-pron { font-size: 13px; color: #78350f; font-weight: 600; }
-.postit-es { font-size: 12px; color: #92400e; display: none; margin-top: 6px; }
+.postit-en { font-size: 18px; font-weight: 800; color: var(--note-ink); margin-bottom: 4px; }
+.postit-pron { font-size: 13px; color: var(--note-ink); font-weight: 600; }
+.postit-es { font-size: 12px; color: var(--note-ink); display: none; margin-top: 6px; }
 .postit.shown .postit-es { display: block; }
 .postit-speak {
   position: absolute; top: 6px; right: 6px;
@@ -230,15 +252,15 @@ body {
 /* ─── NUMBER GRID ───────────────────────── */
 .progress-wrap { margin-bottom: 14px; }
 .progress-track {
-  height: 8px; background: #e5e7eb; border-radius: 8px;
+  height: 8px; background: var(--border); border-radius: 8px;
   overflow: hidden; margin-bottom: 6px;
 }
 .progress-fill {
   height: 100%; border-radius: 8px;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  background: var(--accent);
   transition: width .4s ease;
 }
-.progress-label { font-size: 12px; color: #9ca3af; text-align: right; }
+.progress-label { font-size: 12px; color: var(--faint); text-align: right; }
 
 .num-grid {
   display: grid; gap: 8px;
@@ -247,20 +269,20 @@ body {
 .num-grid-100 { grid-template-columns: repeat(auto-fill, minmax(90px,  1fr)); }
 
 .num-card {
-  background: #fff; border-radius: 12px;
+  background: var(--card); border-radius: 12px;
   padding: 12px 8px 10px;
   text-align: center; cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  box-shadow: none;
   transition: all .2s;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   position: relative;
 }
-.num-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); transform: translateY(-2px); }
-.num-card.shown { background: #ede9fe; }
+.num-card:hover { box-shadow: none; transform: translateY(-2px); }
+.num-card.shown { background: var(--h17-soft); }
 
-.num-digit { font-size: 22px; font-weight: 800; color: #5b21b6; }
-.num-en    { font-size: 13px; font-weight: 700; color: #1e1b4b; }
-.num-pron  { font-size: 11px; color: #6366f1; display: none; }
+.num-digit { font-size: 22px; font-weight: 800; color: var(--h17); }
+.num-en    { font-size: 13px; font-weight: 700; color: var(--text); }
+.num-pron  { font-size: 11px; color: var(--accent); display: none; }
 .num-card.shown .num-pron { display: block; }
 
 .num-speak {
@@ -273,49 +295,49 @@ body {
 
 /* ─── CHALLENGE BOX ─────────────────────── */
 .challenge-box {
-  background: #fff;
-  border-left: 5px solid #f59e0b;
+  background: var(--card);
+  border-left: 5px solid var(--accent);
   border-radius: 0 14px 14px 0;
   padding: 16px 18px;
-  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  box-shadow: none;
 }
-.challenge-box h4 { font-size: 16px; font-weight: 800; color: #92400e; margin-bottom: 8px; }
-.challenge-box p  { font-size: 14px; color: #78350f; line-height: 1.6; }
+.challenge-box h4 { font-size: 16px; font-weight: 800; color: var(--note-ink); margin-bottom: 8px; }
+.challenge-box p  { font-size: 14px; color: var(--note-ink); line-height: 1.6; }
 
 /* ─── CHECKLIST ─────────────────────────── */
 .checklist { display: flex; flex-direction: column; gap: 8px; }
 .check-item {
   display: flex; align-items: center; gap: 12px;
-  background: #fff; border-radius: 12px;
+  background: var(--card); border-radius: 12px;
   padding: 12px 16px;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0,0,0,.06);
-  font-size: 15px; font-weight: 600; color: #374151;
+  box-shadow: none;
+  font-size: 15px; font-weight: 600; color: var(--text);
   transition: all .2s;
 }
 .check-box {
   width: 26px; height: 26px; border-radius: 8px;
-  border: 2px solid #d1d5db;
+  border: 2px solid var(--border-2);
   display: flex; align-items: center; justify-content: center;
   font-size: 14px; flex-shrink: 0;
   color: transparent; transition: all .2s;
 }
 .check-item.done .check-box {
-  background: #10b981; border-color: #10b981; color: #fff;
+  background: var(--h9); border-color: var(--h9); color: var(--on-deep);
 }
-.check-item.done { text-decoration: line-through; color: #9ca3af; }
+.check-item.done { text-decoration: line-through; color: var(--faint); }
 
 /* ─── BACK BUTTON ───────────────────────── */
 .back-btn {
   display: block; margin: 32px auto 0;
   padding: 12px 28px;
-  background: #6366f1; color: #fff;
+  background: var(--accent); color: var(--on-deep);
   border: none; border-radius: 50px;
   font-family: 'Nunito', sans-serif;
   font-size: 15px; font-weight: 700;
   cursor: pointer; transition: background .2s;
 }
-.back-btn:hover { background: #4f46e5; }
+.back-btn:hover { background: var(--accent); }
 </style>
 <style>
   .back-links { display: flex; justify-content: space-between; gap: 10px; max-width: 700px; margin: 14px auto 0; padding: 0 16px; }
@@ -325,12 +347,12 @@ body {
 <body>
 
 <div class="topbar">
-  <div class="topbar-title">✏️ Práctica · Clase 1</div>
+  <div class="topbar-title"><svg class="ico" aria-hidden="true"><use href="#i-pencil"></use></svg> Práctica · Clase 1</div>
   <div class="member-pills">
-    <div class="member-pill pill-papa" onclick="show('papa')">👨 <span>Papá</span></div>
-    <div class="member-pill pill-mama" onclick="show('mama')">👩 <span>Mamá</span></div>
-    <div class="member-pill pill-h9"   onclick="show('h9')">🧒 <span>9 años</span></div>
-    <div class="member-pill pill-h17"  onclick="show('h17')">🧑 <span>17 años</span></div>
+    <div class="member-pill pill-papa" onclick="show('papa')"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg> <span>Papá</span></div>
+    <div class="member-pill pill-mama" onclick="show('mama')"><svg class="ico" aria-hidden="true"><use href="#i-user-round"></use></svg> <span>Mamá</span></div>
+    <div class="member-pill pill-h9"   onclick="show('h9')"><svg class="ico" aria-hidden="true"><use href="#i-baby"></use></svg> <span>9 años</span></div>
+    <div class="member-pill pill-h17"  onclick="show('h17')"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg> <span>17 años</span></div>
   </div>
 </div>
 
@@ -345,22 +367,22 @@ body {
   <p class="home-sub">Cada uno tiene su propia sección con las frases y ejercicios de su tarea.</p>
   <div class="home-grid">
     <div class="home-card home-card-papa" onclick="show('papa')">
-      <div class="home-card-icon">👨</div>
+      <div class="home-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg></div>
       <div class="home-card-name">Papá</div>
       <div class="home-card-sub">Presentación de seguridad + frases del trabajo</div>
     </div>
     <div class="home-card home-card-mama" onclick="show('mama')">
-      <div class="home-card-icon">👩</div>
+      <div class="home-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-user-round"></use></svg></div>
       <div class="home-card-name">Mamá</div>
       <div class="home-card-sub">Post-its del hogar + presentación personal</div>
     </div>
     <div class="home-card home-card-h9" onclick="show('h9')">
-      <div class="home-card-icon">🧒</div>
+      <div class="home-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-baby"></use></svg></div>
       <div class="home-card-name">Hermano/a · 9 años</div>
       <div class="home-card-sub">Números 1–20 con pronunciación</div>
     </div>
     <div class="home-card home-card-h17" onclick="show('h17')">
-      <div class="home-card-icon">🧑</div>
+      <div class="home-card-icon"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg></div>
       <div class="home-card-name">Hermano/a · 17 años</div>
       <div class="home-card-sub">Números 1–100 + presentación completa</div>
     </div>
@@ -371,7 +393,7 @@ body {
 <div id="panel-papa" class="panel">
   <div class="hero-banner">
     <div class="hero-inner">
-      <div class="hero-tag">👨 Papá · Seguridad</div>
+      <div class="hero-tag"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg> Papá · Seguridad</div>
       <h1>Tu tarea<br>esta semana</h1>
       <p>Practica tu presentación hasta que salga sola. Imagina que le hablas a un turista en tu trabajo.</p>
     </div>
@@ -381,7 +403,7 @@ body {
     <div class="sec-title">Mi presentación completa</div>
     <div class="phrase-stack">
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Hello! Good morning.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Hello! Good morning.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Hello! Good morning.</div>
           <div class="phrase-pron">/HE-lou/ /gud MOR-ning/</div>
@@ -389,7 +411,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('My name is Julio.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('My name is Julio.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">My name is ___.</div>
           <div class="phrase-pron">/may NAYM iz/</div>
@@ -397,7 +419,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am a security guard.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am a security guard.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I am a security guard.</div>
           <div class="phrase-pron">/ay am a se-KYUR-ih-tee GARD/</div>
@@ -405,7 +427,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am from Panama.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am from Panama.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I am from Panama.</div>
           <div class="phrase-pron">/ay am from PA-na-ma/</div>
@@ -413,7 +435,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Nice to meet you!')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Nice to meet you!')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Nice to meet you!</div>
           <div class="phrase-pron">/NAYS tu MIT yu/</div>
@@ -421,12 +443,12 @@ body {
         </div>
       </div>
     </div>
-    <p class="phrase-hint">🔊 Toca el botón para escuchar · Toca la frase para ver la traducción</p>
+    <p class="phrase-hint"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg> Toca el botón para escuchar · Toca la frase para ver la traducción</p>
 
     <div class="sec-title">Frases útiles en el trabajo</div>
     <div class="phrase-stack">
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Can I see your ID, please?')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Can I see your ID, please?')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Can I see your ID, please?</div>
           <div class="phrase-pron">/kan ay SÍ yor ay-DÍ plis/</div>
@@ -434,7 +456,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Access denied. Sorry.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Access denied. Sorry.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Access denied. Sorry.</div>
           <div class="phrase-pron">/AK-ses de-NAYD. SOR-ee/</div>
@@ -442,7 +464,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('You may go in. Thank you.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('You may go in. Thank you.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">You may go in. Thank you.</div>
           <div class="phrase-pron">/yu mey GO in. THANK yu/</div>
@@ -450,7 +472,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('How can I help you?')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('How can I help you?')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">How can I help you?</div>
           <div class="phrase-pron">/haw kan ay HELP yu/</div>
@@ -458,7 +480,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Please wait here.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Please wait here.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Please wait here.</div>
           <div class="phrase-pron">/plis WEYT hir/</div>
@@ -466,7 +488,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I will call my supervisor.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I will call my supervisor.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I will call my supervisor.</div>
           <div class="phrase-pron">/ay wil KOL may SU-per-vai-sor/</div>
@@ -489,7 +511,7 @@ body {
 <div id="panel-mama" class="panel">
   <div class="hero-banner">
     <div class="hero-inner">
-      <div class="hero-tag">👩 Mamá · Hogar</div>
+      <div class="hero-tag"><svg class="ico" aria-hidden="true"><use href="#i-user-round"></use></svg> Mamá · Hogar</div>
       <h1>Tu tarea<br>esta semana</h1>
       <p>Aprende los objetos de la casa y practica tu presentación. Pega los post-its en los objetos reales.</p>
     </div>
@@ -499,60 +521,60 @@ body {
     <div class="sec-title">Post-its del hogar — toca para ver la pronunciación</div>
     <div class="postit-grid">
       <div class="postit" onclick="this.classList.toggle('shown')">
-        <button class="postit-speak" onclick="event.stopPropagation(); speak('Door')">🔊</button>
+        <button class="postit-speak" onclick="event.stopPropagation(); speak('Door')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div class="postit-en">Door</div>
         <div class="postit-pron">/DOR/</div>
         <div class="postit-es">Puerta</div>
       </div>
       <div class="postit" onclick="this.classList.toggle('shown')">
-        <button class="postit-speak" onclick="event.stopPropagation(); speak('Window')">🔊</button>
+        <button class="postit-speak" onclick="event.stopPropagation(); speak('Window')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div class="postit-en">Window</div>
         <div class="postit-pron">/WIN-dou/</div>
         <div class="postit-es">Ventana</div>
       </div>
       <div class="postit" onclick="this.classList.toggle('shown')">
-        <button class="postit-speak" onclick="event.stopPropagation(); speak('Table')">🔊</button>
+        <button class="postit-speak" onclick="event.stopPropagation(); speak('Table')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div class="postit-en">Table</div>
         <div class="postit-pron">/TEY-bol/</div>
         <div class="postit-es">Mesa</div>
       </div>
       <div class="postit" onclick="this.classList.toggle('shown')">
-        <button class="postit-speak" onclick="event.stopPropagation(); speak('Chair')">🔊</button>
+        <button class="postit-speak" onclick="event.stopPropagation(); speak('Chair')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div class="postit-en">Chair</div>
         <div class="postit-pron">/CHER/</div>
         <div class="postit-es">Silla</div>
       </div>
       <div class="postit" onclick="this.classList.toggle('shown')">
-        <button class="postit-speak" onclick="event.stopPropagation(); speak('Kitchen')">🔊</button>
+        <button class="postit-speak" onclick="event.stopPropagation(); speak('Kitchen')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div class="postit-en">Kitchen</div>
         <div class="postit-pron">/KI-chen/</div>
         <div class="postit-es">Cocina</div>
       </div>
       <div class="postit" onclick="this.classList.toggle('shown')">
-        <button class="postit-speak" onclick="event.stopPropagation(); speak('Fridge')">🔊</button>
+        <button class="postit-speak" onclick="event.stopPropagation(); speak('Fridge')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div class="postit-en">Fridge</div>
         <div class="postit-pron">/FRIY/</div>
         <div class="postit-es">Refrigeradora</div>
       </div>
       <div class="postit" onclick="this.classList.toggle('shown')">
-        <button class="postit-speak" onclick="event.stopPropagation(); speak('Bed')">🔊</button>
+        <button class="postit-speak" onclick="event.stopPropagation(); speak('Bed')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div class="postit-en">Bed</div>
         <div class="postit-pron">/BED/</div>
         <div class="postit-es">Cama</div>
       </div>
       <div class="postit" onclick="this.classList.toggle('shown')">
-        <button class="postit-speak" onclick="event.stopPropagation(); speak('Bathroom')">🔊</button>
+        <button class="postit-speak" onclick="event.stopPropagation(); speak('Bathroom')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div class="postit-en">Bathroom</div>
         <div class="postit-pron">/BATH-rum/</div>
         <div class="postit-es">Baño</div>
       </div>
     </div>
-    <p class="phrase-hint" style="margin-top:10px">🔊 Toca el ícono de sonido · Toca el post-it para ver la traducción</p>
+    <p class="phrase-hint" style="margin-top:10px"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg> Toca el ícono de sonido · Toca el post-it para ver la traducción</p>
 
     <div class="sec-title">Mi presentación</div>
     <div class="phrase-stack">
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Hello! My name is Iris.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Hello! My name is Iris.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Hello! My name is ___.</div>
           <div class="phrase-pron">/HE-lou/ /may NAYM iz/</div>
@@ -560,7 +582,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I take care of my home.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I take care of my home.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I take care of my home.</div>
           <div class="phrase-pron">/ay TEYK ker ov may HOHM/</div>
@@ -568,7 +590,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I have a family of four.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I have a family of four.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I have a family of four.</div>
           <div class="phrase-pron">/ay hav a FA-mi-li ov FOR/</div>
@@ -576,7 +598,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am from Panama.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am from Panama.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I am from Panama.</div>
           <div class="phrase-pron">/ay am from PA-na-ma/</div>
@@ -584,7 +606,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Nice to meet you!')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Nice to meet you!')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Nice to meet you!</div>
           <div class="phrase-pron">/NAYS tu MIT yu/</div>
@@ -596,7 +618,7 @@ body {
     <div class="sec-title">Frases de cocina / compras bonus</div>
     <div class="phrase-stack">
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I need to buy eggs and milk.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I need to buy eggs and milk.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I need to buy eggs and milk.</div>
           <div class="phrase-pron">/ay NID tu bay EGZ and MILK/</div>
@@ -604,7 +626,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am cooking dinner.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am cooking dinner.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I am cooking dinner.</div>
           <div class="phrase-pron">/ay am KUK-ing DI-ner/</div>
@@ -612,7 +634,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am cleaning the house.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am cleaning the house.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I am cleaning the house.</div>
           <div class="phrase-pron">/ay am KLIN-ing da HAWS/</div>
@@ -635,9 +657,9 @@ body {
 <div id="panel-h9" class="panel">
   <div class="hero-banner">
     <div class="hero-inner">
-      <div class="hero-tag">🧒 9 años · ¡A jugar!</div>
+      <div class="hero-tag"><svg class="ico" aria-hidden="true"><use href="#i-baby"></use></svg> 9 años · ¡A jugar!</div>
       <h1>Números<br>1 al 20</h1>
-      <p>Toca el 🔊 para escuchar cómo se dice. ¡Meta: llegar al 20 sin equivocarte!</p>
+      <p>Toca el <svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg> para escuchar cómo se dice. ¡Meta: llegar al 20 sin equivocarte!</p>
     </div>
   </div>
   <div class="content">
@@ -652,7 +674,7 @@ body {
     <div class="sec-title" style="margin-top:28px">Saludos que ya sé</div>
     <div class="phrase-stack">
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Good morning!')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Good morning!')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Good morning!</div>
           <div class="phrase-pron">/gud MOR-ning/</div>
@@ -660,7 +682,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('My name is Samuel. I am nine years old.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('My name is Samuel. I am nine years old.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">My name is ___. I am 9 years old.</div>
           <div class="phrase-pron">/may NAYM iz ___ ay am NAYN yirz OLD/</div>
@@ -668,7 +690,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am a student.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am a student.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I am a student.</div>
           <div class="phrase-pron">/ay am a STYU-dent/</div>
@@ -677,9 +699,9 @@ body {
       </div>
     </div>
 
-    <div class="sec-title">Mi reto de la semana 🏆</div>
+    <div class="sec-title">Mi reto de la semana <svg class="ico" aria-hidden="true"><use href="#i-trophy"></use></svg></div>
     <div class="challenge-box">
-      <h4>🎯 Reto: contar sin parar</h4>
+      <h4><svg class="ico" aria-hidden="true"><use href="#i-target"></use></svg> Reto: contar sin parar</h4>
       <p>Cada mañana, cuenta del <strong>1 al 20 en inglés</strong> como si fuera una canción. Puedes hacerlo mientras te lavas los dientes. Si llegas al 20 sin parar toda la semana, ¡ganas el reto!</p>
     </div>
 
@@ -699,7 +721,7 @@ body {
 <div id="panel-h17" class="panel">
   <div class="hero-banner">
     <div class="hero-inner">
-      <div class="hero-tag">🧑 17 años · Nivel avanzado</div>
+      <div class="hero-tag"><svg class="ico" aria-hidden="true"><use href="#i-user"></use></svg> 17 años · Nivel avanzado</div>
       <h1>Números<br>1 al 100</h1>
       <p>Domina todos los números y prepara tu presentación de 5 oraciones para la próxima clase.</p>
     </div>
@@ -716,7 +738,7 @@ body {
     <div class="sec-title" style="margin-top:28px">Patrones clave</div>
     <div class="phrase-stack">
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">-teen = del 13 al 19</div>
           <div class="phrase-pron">thir-TEEN, four-TEEN, fif-TEEN…</div>
@@ -724,7 +746,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">-ty = decenas (20, 30, 40…)</div>
           <div class="phrase-pron">TWEN-ty, THIR-ty, FOR-ty…</div>
@@ -732,7 +754,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Twenty-one. Thirty-five. Forty-eight.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Twenty-one. Thirty-five. Forty-eight.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Compuestos: Twenty-one, Thirty-five…</div>
           <div class="phrase-pron">/TWEN-ti WAN/ /THIR-ti FAYV/</div>
@@ -744,7 +766,7 @@ body {
     <div class="sec-title">Mi presentación — 5 oraciones para la próxima clase</div>
     <div class="phrase-stack">
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Hello! My name is David.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Hello! My name is David.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Hello! My name is ___.</div>
           <div class="phrase-pron">/HE-lou may NAYM iz/</div>
@@ -752,7 +774,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am seventeen years old and I am from Panama.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am seventeen years old and I am from Panama.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I am 17 years old and I am from Panama.</div>
           <div class="phrase-pron">/ay am SEV-en-TIN yirz OLD/</div>
@@ -760,7 +782,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am a high school student.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I am a high school student.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I am a high school student.</div>
           <div class="phrase-pron">/ay am a HAY skul STYU-dent/</div>
@@ -768,7 +790,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('I like technology and music.')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('I like technology and music.')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">I like technology and music.</div>
           <div class="phrase-pron">/ay layk tek-NOL-o-yi and MYU-zik/</div>
@@ -776,7 +798,7 @@ body {
         </div>
       </div>
       <div class="phrase-row" onclick="toggle(this)">
-        <button class="speak-btn" onclick="event.stopPropagation(); speak('Nice to meet you all!')">🔊</button>
+        <button class="speak-btn" onclick="event.stopPropagation(); speak('Nice to meet you all!')"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg></button>
         <div>
           <div class="phrase-en">Nice to meet you all!</div>
           <div class="phrase-pron">/NAYS tu MIT yu OL/</div>
@@ -785,9 +807,9 @@ body {
       </div>
     </div>
 
-    <div class="sec-title">Reto avanzado esta semana 💡</div>
+    <div class="sec-title">Reto avanzado esta semana <svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></div>
     <div class="challenge-box">
-      <h4>📝 Escribe tus 5 oraciones en papel</h4>
+      <h4><svg class="ico" aria-hidden="true"><use href="#i-notebook-pen"></use></svg> Escribe tus 5 oraciones en papel</h4>
       <p>Luego practica diciéndolas sin leer. La próxima clase las dices frente a toda la familia de memoria. Puedes agregar más si quieres.</p>
     </div>
 

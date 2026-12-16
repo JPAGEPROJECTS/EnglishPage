@@ -2,97 +2,177 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1d2730">
+<script src="icons/iconos.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7ef">
 <title>Ajustes de la app</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#faf7f0; --card:#fff; --border:#e8e1d2; --text:#1d2022; --muted:#6f7378; --acc:#e8590c; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#15181a; --card:#1e2225; --border:#33393d; --text:#eef0f2; --muted:#9aa1a8; } }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:var(--text); }
-  .wrap { max-width:620px; margin:0 auto; padding:calc(env(safe-area-inset-top,0px) + 20px) 16px 48px; }
-  a.back { color:var(--muted); font-weight:800; text-decoration:none; font-size:15px; display:inline-block; padding:8px 0; }
-  h1 { font-size:1.9rem; font-weight:800; margin:6px 0 4px; }
-  .sub { color:var(--muted); font-weight:600; margin-bottom:18px; }
-  .card { background:var(--card); border:2px solid var(--border); border-radius:18px; padding:18px; margin-top:14px; }
-  .card h2 { font-size:1.1rem; font-weight:800; margin-bottom:6px; }
-  .card p { color:var(--muted); font-size:14px; font-weight:600; line-height:1.45; }
-  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--border); }
-  .row:first-of-type { border-top:none; }
-  .row > label:first-child { font-weight:700; flex:1; }
-  .row small { display:block; color:var(--muted); font-weight:600; font-size:13px; }
-  input[type=time] { font:inherit; font-weight:800; font-size:16px; padding:8px 10px; border-radius:10px; border:2px solid var(--border); background:var(--bg); color:var(--text); width:auto; flex:0 0 auto; }
-  .sw { position:relative; display:inline-block; width:52px; height:30px; flex:0 0 52px; }
-  .sw input { opacity:0; width:0; height:0; }
-  .sw span { position:absolute; inset:0; background:#c9c3b6; border-radius:99px; transition:.2s; }
-  .sw span::after { content:''; position:absolute; width:24px; height:24px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; }
-  .sw input:checked + span { background:var(--acc); }
-  .sw input:checked + span::after { transform:translateX(22px); }
-  button { font:inherit; font-weight:800; font-size:15px; border:none; border-radius:12px; padding:12px 16px; background:#1d2730; color:#fff; cursor:pointer; width:100%; margin-top:10px; }
-  button.light { background:transparent; color:var(--text); border:2px solid var(--border); }
-  .ok { color:#2f9e44; font-weight:800; font-size:14px; min-height:20px; margin-top:8px; }
-  .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
-  .stat { background:var(--bg); border-radius:14px; padding:12px; }
-  .stat b { font-size:1.4rem; display:block; }
-  .stat span { color:var(--muted); font-size:13px; font-weight:700; }
+  /* Mismos tokens que el inicio: papel cálido con tinta terracota */
+  :root {
+    color-scheme: light;
+    --bg: #fbf7ef; --surface: #ffffff; --surface-2: #f3ede2; --line: #e5dccc; --line-2: #d6cab6;
+    --text: #1f1b16; --muted: #6b6357; --accent: #b4502a; --accent-soft: #f6e3d8; --on-accent: #fffaf4;
+    --ok: #2f8a5c; --warn: #a8660b; --switch-off: #cfc4b2;
+    --r: 14px; --r-lg: 20px;
+    --f-display: 'Fraunces', Georgia, serif; --f-body: 'Inter', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #15120e; --surface: #1e1a15; --surface-2: #29231c; --line: #372f26; --line-2: #4a4034;
+      --text: #f3ece1; --muted: #a99f90; --accent: #ec8a5e; --accent-soft: #3a2519; --on-accent: #1a110b;
+      --ok: #5cc28e; --warn: #f0b04a; --switch-off: #4a4034;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  body { font: 16px/1.55 var(--f-body); background: var(--bg); color: var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 12px) 20px calc(env(safe-area-inset-bottom, 0px) + 48px); }
+  a.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted); font-weight: 600; font-size: 15px; text-decoration: none; }
+  a.back .ico { width: 18px; height: 18px; }
+  h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.05; letter-spacing: -.02em; margin-top: 8px; }
+  .sub { color: var(--muted); margin-top: 6px; font-size: 15px; }
+
+  section { margin-top: 28px; }
+  h2 { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  h2 .ico { width: 16px; height: 16px; color: var(--accent); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 4px 16px; }
+  .card > p { color: var(--muted); font-size: 14px; padding: 14px 0 4px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; min-height: 60px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row > label:first-child, .row > div:first-child { flex: 1; font-weight: 600; font-size: 15px; }
+  .row small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top: 1px; }
+  input[type=time] { font: 600 16px var(--f-body); font-variant-numeric: tabular-nums; padding: 8px 10px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text); }
+  .sw { position: relative; display: inline-block; width: 52px; height: 32px; flex: 0 0 52px; }
+  .sw input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .sw span { position: absolute; inset: 0; background: var(--switch-off); border-radius: 99px; transition: background .18s; pointer-events: none; }
+  .sw span::after { content: ''; position: absolute; width: 26px; height: 26px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .18s; }
+  .sw input:checked + span { background: var(--accent); }
+  .sw input:checked + span::after { transform: translateX(20px); }
+  .sw input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .botones { display: grid; gap: 10px; padding: 14px 0 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 16px; border-radius: 12px; font: 600 15px var(--f-body); cursor: pointer; border: 1px solid transparent; transition: filter .15s, background .15s, transform .15s; }
+  .btn:active { transform: scale(.98); }
+  .btn .ico { width: 18px; height: 18px; }
+  .btn-p { background: var(--accent); color: var(--on-accent); }
+  .btn-s { background: transparent; color: var(--text); border-color: var(--line-2); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  [hidden] { display: none !important; }
+  .msg { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; min-height: 22px; color: var(--ok); }
+  .msg.warn { color: var(--warn); }
+  .msg .ico { width: 16px; height: 16px; }
+
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { padding: 14px 0; display: flex; flex-direction: column; gap: 2px; }
+  .stat:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .stat b { display: flex; align-items: center; gap: 6px; font-family: var(--f-display); font-size: 1.8rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat b .ico { width: .65em; height: .65em; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .stat span.ok { color: var(--ok); font-weight: 600; }
+  .sk { display: block; height: 1.8rem; width: 60%; border-radius: 8px; background: var(--surface-2); animation: sk 1.2s ease-in-out infinite alternate; }
+  @keyframes sk { to { opacity: .5; } }
+  .ver { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0 0; font-size: 14px; }
+  .ver dt { color: var(--muted); }
+  .ver dd { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="index.html">← Inicio</a>
-  <h1>⚙️ Ajustes de la app</h1>
-  <p class="sub">Recordatorios, widget y tu progreso en este teléfono.</p>
+  <a class="back" href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Inicio</a>
+  <h1>Ajustes</h1>
+  <p class="sub" id="sub">Recordatorios, widgets, actualizaciones y tu progreso en este teléfono.</p>
 
-  <div class="card">
-    <h2>📊 Hoy</h2>
-    <div class="stats" id="stats"><div class="stat"><b>…</b><span>cargando</span></div></div>
-  </div>
+  <section>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-flame"></use></svg>Hoy</h2>
+    <div class="card"><div class="stats" id="stats">
+      <div class="stat"><span class="sk"></span><span>Italiano</span></div>
+      <div class="stat"><span class="sk"></span><span>English</span></div>
+      <div class="stat"><span class="sk"></span><span>minutos hoy</span></div>
+      <div class="stat"><span class="sk"></span><span>por repasar</span></div>
+    </div></div>
+  </section>
 
-  <div class="card">
-    <h2>🔔 Recordatorios</h2>
-    <p>Solo te avisamos si todavía no estudiaste ese día.</p>
-    <div class="row">
-      <label for="on">Recordatorio diario<small>Para no perder la racha</small></label>
-      <label class="sw"><input type="checkbox" id="on"><span></span></label>
+  <section>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>Actualizaciones</h2>
+    <div class="card">
+      <dl class="ver">
+        <dt>Versión instalada</dt><dd id="v-local">—</dd>
+        <dt>Última publicada</dt><dd id="v-web">—</dd>
+      </dl>
+      <div class="botones">
+        <button class="btn btn-p" id="actualizar" hidden><svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>Descargar actualización</button>
+        <button class="btn btn-s" id="buscar"><svg class="ico" aria-hidden="true"><use href="#i-refresh-cw"></use></svg>Buscar actualización</button>
+        <div class="msg" id="msgu" role="status"></div>
+      </div>
     </div>
-    <div class="row">
-      <label for="hora">Hora del aviso</label>
-      <input type="time" id="hora" value="19:00">
-    </div>
-    <div class="row">
-      <label for="tarde">Último aviso de la noche<small>A las 21:30 si tu racha está en riesgo</small></label>
-      <label class="sw"><input type="checkbox" id="tarde"><span></span></label>
-    </div>
-    <div class="row">
-      <label for="logros">Celebrar logros<small>7, 30, 100… días de racha</small></label>
-      <label class="sw"><input type="checkbox" id="logros"><span></span></label>
-    </div>
-    <button class="light" id="probar">Enviar notificación de prueba</button>
-    <div class="ok" id="msg"></div>
-  </div>
+  </section>
 
-  <div class="card">
-    <h2>🧩 Widgets</h2>
-    <p>Pon tu racha en la pantalla de inicio. Hay dos: uno pequeño con la racha y uno grande con racha, minutos y repasos de cada idioma.<br>
-      También puedes mantener presionada la pantalla de inicio → <b>Widgets</b> → <b>Idiomas</b>.</p>
-    <button id="w1">Añadir widget de racha (pequeño)</button>
-    <button id="w2">Añadir widget de resumen (grande)</button>
-    <div class="ok" id="msgw"></div>
-  </div>
+  <section>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-bell"></use></svg>Recordatorios</h2>
+    <div class="card">
+      <p>Solo te avisamos si todavía no estudiaste ese día.</p>
+      <div class="row">
+        <label for="on">Recordatorio diario<small>Para no perder la racha</small></label>
+        <label class="sw"><input type="checkbox" id="on" aria-label="Recordatorio diario"><span></span></label>
+      </div>
+      <div class="row">
+        <label for="hora">Hora del aviso</label>
+        <input type="time" id="hora" value="19:00">
+      </div>
+      <div class="row">
+        <label for="tarde">Último aviso de la noche<small>A las 21:30 si tu racha está en riesgo</small></label>
+        <label class="sw"><input type="checkbox" id="tarde" aria-label="Último aviso de la noche"><span></span></label>
+      </div>
+      <div class="row">
+        <label for="logros">Celebrar logros<small>7, 30, 100… días de racha</small></label>
+        <label class="sw"><input type="checkbox" id="logros" aria-label="Celebrar logros"><span></span></label>
+      </div>
+      <div class="botones">
+        <button class="btn btn-s" id="probar"><svg class="ico" aria-hidden="true"><use href="#i-bell"></use></svg>Enviar notificación de prueba</button>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>ℹ️ Sobre la app</h2>
-    <p>Todo tu progreso se guarda solo en este teléfono. La voz y el micrófono usan los del sistema: si una voz suena rara, instala el idioma en
-      <b>Ajustes de Android → Sistema → Idiomas → Salida de texto a voz</b>.</p>
-    <button class="light" id="tts">Abrir ajustes de voz</button>
-  </div>
+  <section>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"></use></svg>Widgets</h2>
+    <div class="card">
+      <p>Pon tu racha en la pantalla de inicio. <b>Racha</b> (2×2) muestra los dos idiomas; <b>Resumen</b> (4×2) suma la semana, congeladores, minutos y botones para estudiar o repasar. También desde la pantalla de inicio: mantén presionado, Widgets, Idiomas.</p>
+      <div class="botones">
+        <button class="btn btn-s" id="w1"><svg class="ico" aria-hidden="true"><use href="#i-square-plus"></use></svg>Añadir widget Racha</button>
+        <button class="btn btn-s" id="w2"><svg class="ico" aria-hidden="true"><use href="#i-square-plus"></use></svg>Añadir widget Resumen</button>
+        <div class="msg" id="msgw" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>Sobre la app</h2>
+    <div class="card">
+      <p>Tu progreso se guarda solo en este teléfono. La voz y el micrófono usan los del sistema: si una voz suena rara, instala el idioma en Ajustes de Android, Sistema, Idiomas, Salida de texto a voz.</p>
+      <div class="botones"><button class="btn btn-s" id="tts"><svg class="ico" aria-hidden="true"><use href="#i-volume-2"></use></svg>Abrir ajustes de voz</button></div>
+    </div>
+  </section>
 </div>
 <script>
-  const N = window.IdiomasNative;
+{
+  const N = window.IdiomasNative, A = window.IdiomasApp;
   const $ = id => document.getElementById(id);
   const z = n => String(n).padStart(2, '0');
-  if (!N) { document.querySelector('.sub').textContent = 'Esta página solo funciona dentro de la app de Android.'; }
-  else {
+  const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
+  const aviso = (id, texto, bien = true) => {
+    const el = $(id);
+    el.className = 'msg' + (bien ? '' : ' warn');
+    el.innerHTML = texto ? ico(bien ? 'circle-check' : 'triangle-alert') + '<span></span>' : '';
+    if (texto) el.lastChild.textContent = texto;
+  };
+
+  if (!N) {
+    $('sub').textContent = 'Esta página solo funciona dentro de la app de Android.';
+  } else {
     N.getSettings().then(s => {
       $('on').checked = s.enabled; $('tarde').checked = s.late; $('logros').checked = s.milestones;
       $('hora').value = `${z(s.hour)}:${z(s.minute)}`;
@@ -100,23 +180,52 @@
     const guardar = () => {
       const [h, m] = ($('hora').value || '19:00').split(':').map(Number);
       N.setSettings({ enabled: $('on').checked, late: $('tarde').checked, milestones: $('logros').checked, hour: h, minute: m })
-        .then(r => { $('msg').textContent = r.permission === false ? '⚠️ Activa las notificaciones para la app en Ajustes de Android.' : '✓ Guardado'; setTimeout(() => $('msg').textContent = '', 2500); });
+        .then(r => {
+          if (r.permission === false) aviso('msg', 'Activa las notificaciones de la app en Ajustes de Android.', false);
+          else { aviso('msg', 'Guardado'); setTimeout(() => aviso('msg', ''), 2500); }
+        });
     };
     ['on', 'tarde', 'logros', 'hora'].forEach(id => $(id).addEventListener('change', guardar));
-    $('probar').onclick = () => N.testNotification().then(r => { $('msg').textContent = r.permission === false ? '⚠️ La app no tiene permiso para notificar.' : '✓ Enviada'; });
-    const pin = kind => N.pinWidget({ kind }).then(r => { $('msgw').textContent = r.ok ? '✓ Confirma en la ventana que aparece' : 'Tu pantalla de inicio no permite añadirlo desde aquí: hazlo a mano (Widgets → Idiomas).'; });
+    $('probar').onclick = () => N.testNotification().then(r =>
+      r.permission === false ? aviso('msg', 'La app no tiene permiso para notificar.', false) : aviso('msg', 'Enviada'));
+    const pin = kind => N.pinWidget({ kind }).then(r => r.ok
+      ? aviso('msgw', 'Confirma en la ventana que aparece')
+      : aviso('msgw', 'Tu pantalla de inicio no permite añadirlo desde aquí: hazlo a mano (Widgets, Idiomas).', false));
     $('w1').onclick = () => pin('small');
     $('w2').onclick = () => pin('wide');
     $('tts').onclick = () => N.openTtsSettings();
+
     N.getSummary().then(s => {
-      const item = (b, t) => `<div class="stat"><b>${b}</b><span>${t}</span></div>`;
+      const item = (icono, n, t, ok) => `<div class="stat"><b>${icono ? ico(icono) : ''}${n}</b><span class="${ok ? 'ok' : ''}">${t}</span></div>`;
       $('stats').innerHTML =
-        item(`🔥 ${s.itStreak}`, `Italiano${s.itToday ? ' · ✓ hoy' : ''}`) +
-        item(`🔥 ${s.engStreak}`, `English${s.engToday ? ' · ✓ hoy' : ''}`) +
-        item(`⏱️ ${s.minutesToday}`, 'minutos hoy') +
-        item(`📚 ${s.due}`, 'palabras por repasar');
+        item('flame', s.itStreak, 'Italiano' + (s.itToday ? ' · listo' : ''), s.itToday) +
+        item('flame', s.engStreak, 'English' + (s.engToday ? ' · listo' : ''), s.engToday) +
+        item('timer', s.minutesToday, 'minutos hoy') +
+        item('library-big', s.due, 'palabras por repasar');
     });
   }
+
+  // Actualizaciones
+  if (A) {
+    $('v-local').textContent = A.version ? A.formatear(A.version) : 'de desarrollo';
+    const buscar = () => {
+      $('buscar').disabled = true;
+      aviso('msgu', '');
+      A.buscar().then(r => {
+        $('v-web').textContent = A.formatear(r.publicada);
+        try { localStorage.setItem('app-update', JSON.stringify(r)); localStorage.setItem('app-update-check', String(Date.now())); } catch (e) {}
+        $('actualizar').hidden = !r.hayNueva;
+        aviso('msgu', r.hayNueva ? 'Hay una versión nueva. Se descarga y la instalas encima: tu progreso se conserva.' : 'Tienes la última versión');
+      }).catch(() => aviso('msgu', 'Sin conexión: no se pudo consultar. Inténtalo con internet.', false))
+        .finally(() => { $('buscar').disabled = false; });
+    };
+    $('buscar').onclick = buscar;
+    $('actualizar').onclick = () => A.descargar();
+    buscar();
+  } else {
+    $('buscar').disabled = true;
+  }
+}
 </script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#1d2730">
@@ -28,7 +29,7 @@
   .self input { margin-right: 8px; transform: scale(1.15); }
   .lvtabs { display: flex; gap: 6px; margin-bottom: 8px; }
   .lvtabs button { font: inherit; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 99px; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); }
-  .lvtabs button.on { background: var(--verde); color: #fff; border-color: var(--verde); }
+  .lvtabs button.on { background: var(--verde); color: var(--on-verde); border-color: var(--verde); }
   .score { font-size: 14px; font-weight: 700; color: var(--verde); margin-top: 8px; }
   .skill { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
   .skill .card { margin: 0; }
@@ -43,7 +44,7 @@
 <div class="flag-strip"><i></i><i></i><i></i></div>
 <div class="top">
   <a href="index.html">← Curso</a>
-  <span class="brand">English B1→C1 🇬🇧</span>
+  <span class="brand">English B1→C1 <svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-GB"></use></svg></span>
 </div>
 
 <div class="wrap guia">
@@ -51,7 +52,7 @@
   <h1>Your route <em>to C1</em></h1>
   <p class="lead">Todo lo que necesitas saber para pasar de B1 a C1: qué significa cada nivel, cuánto tiempo lleva, cómo organizar tu semana, qué técnica usar para cada habilidad y con qué recursos.</p>
 
-  <h2>📍 ¿Dónde estás realmente?</h2>
+  <h2><svg class="ico" aria-hidden="true"><use href="#i-map-pin"></use></svg> ¿Dónde estás realmente?</h2>
   <div class="card">
     <p>Marca lo que ya puedes hacer <strong>con comodidad</strong>. Se guarda en tu dispositivo, así puedes volver cada mes y ver tu avance.</p>
     <div class="lvtabs" id="lvtabs"><button data-l="B1" class="on">B1</button><button data-l="B2">B2</button><button data-l="C1">C1</button></div>
@@ -59,7 +60,7 @@
     <div class="score" id="selfscore"></div>
   </div>
 
-  <h2>⏳ ¿Cuánto tiempo lleva?</h2>
+  <h2><svg class="ico" aria-hidden="true"><use href="#i-hourglass"></use></svg> ¿Cuánto tiempo lleva?</h2>
   <div class="card">
     <div class="scroll"><table class="t">
       <tr><th>Paso</th><th>Horas de estudio (aprox.)</th><th>Con 1 h al día</th></tr>
@@ -70,7 +71,7 @@
     <p><strong>La clave:</strong> de B2 a C1 no se avanza con más gramática, sino con <strong>mucho input real</strong> (series, podcasts, libros) y <strong>mucha producción corregida</strong> (escribir y hablar con feedback).</p>
   </div>
 
-  <h2>📅 Tu semana tipo (≈ 1 hora al día)</h2>
+  <h2><svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg> Tu semana tipo (≈ 1 hora al día)</h2>
   <div class="card">
     <div class="scroll"><table class="t">
       <tr><th>Día</th><th>Qué hacer</th></tr>
@@ -85,41 +86,41 @@
     <p><strong>Todos los días:</strong> 10 minutos de repaso de tarjetas (aparecen solas en “Repaso de hoy”) y pensar o hablar solo en inglés en algún momento del día.</p>
   </div>
 
-  <h2>🧠 Técnicas por habilidad</h2>
+  <h2><svg class="ico" aria-hidden="true"><use href="#i-brain"></use></svg> Técnicas por habilidad</h2>
   <div class="skill">
-    <div class="card"><h3>👂 Listening</h3><ul>
+    <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-ear"></use></svg> Listening</h3><ul>
       <li><b>Escucha activa:</b> 10 min, transcribe un fragmento y compara.</li>
       <li><b>Escucha extensiva:</b> podcasts mientras caminas o manejas.</li>
       <li>Usa velocidad 0.9 al principio y sube a 1.25 cuando entiendas.</li>
       <li>Mezcla acentos: americano, británico, australiano.</li></ul></div>
-    <div class="card"><h3>📖 Reading</h3><ul>
+    <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg> Reading</h3><ul>
       <li><b>Lectura extensiva:</b> 15–20 páginas al día de algo que te guste.</li>
       <li>No busques cada palabra: solo las que se repiten o bloquean.</li>
       <li>Noticias cortas (BBC) para vocabulario de actualidad.</li>
       <li>De B2 a C1: artículos de opinión y no ficción.</li></ul></div>
-    <div class="card"><h3>🎤 Speaking</h3><ul>
+    <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-mic"></use></svg> Speaking</h3><ul>
       <li><b>Shadowing</b> 5 min al día para pronunciación y ritmo.</li>
       <li><b>Hablar solo</b>: narra lo que haces o resume lo que viste.</li>
       <li><b>4-3-2</b>: la misma respuesta en 4, 3 y 2 minutos.</li>
       <li>Clases con tutor o tándem 1–2 veces por semana.</li></ul></div>
-    <div class="card"><h3>✍️ Writing</h3><ul>
+    <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-pen-line"></use></svg> Writing</h3><ul>
       <li>1–2 textos por semana con tiempo y número de palabras.</li>
       <li>Pide corrección (tutor o IA) y <b>reescribe</b> la versión corregida.</li>
       <li>Copia estructuras de modelos (Writing lab).</li>
       <li>Lleva un registro de tus errores repetidos.</li></ul></div>
-    <div class="card"><h3>🔤 Vocabulary</h3><ul>
+    <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-type"></use></svg> Vocabulary</h3><ul>
       <li>Aprende <b>chunks y collocations</b>, no palabras sueltas.</li>
       <li><b>Repetición espaciada</b> (tarjetas del curso o Anki).</li>
       <li><b>Sentence mining</b>: guarda frases reales que te gusten.</li>
       <li>Usa cada palabra nueva en 3 frases propias.</li></ul></div>
-    <div class="card"><h3>🧩 Grammar</h3><ul>
+    <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#i-puzzle"></use></svg> Grammar</h3><ul>
       <li>Estudia la regla una vez y luego <b>úsala</b> en speaking y writing.</li>
       <li>Haz ejercicios de transformación (estilo Cambridge).</li>
       <li>Revisa la página Grammar B1→C1 cuando dudes.</li>
       <li>Céntrate en tus errores, no en reglas que ya dominas.</li></ul></div>
   </div>
 
-  <h2>🧗 Romper el “estancamiento intermedio”</h2>
+  <h2><svg class="ico" aria-hidden="true"><use href="#i-mountain"></use></svg> Romper el “estancamiento intermedio”</h2>
   <div class="card">
     <p>Es normal sentir que en B1–B2 ya no avanzas: entiendes y te comunicas, así que el cerebro deja de esforzarse. Para salir:</p>
     <ul>
@@ -130,7 +131,7 @@
     </ul>
   </div>
 
-  <h2>🎓 Exámenes oficiales</h2>
+  <h2><svg class="ico" aria-hidden="true"><use href="#i-graduation-cap"></use></svg> Exámenes oficiales</h2>
   <div class="card">
     <div class="scroll"><table class="t">
       <tr><th>Examen</th><th>B2</th><th>C1</th><th>Para qué</th></tr>
@@ -142,19 +143,19 @@
     <p style="font-size:13px;color:var(--muted)">Las equivalencias son aproximadas; consulta la tabla oficial del examen que elijas. IELTS y TOEFL caducan a los 2 años para trámites oficiales.</p>
   </div>
 
-  <h2>🛠️ Recursos recomendados</h2>
+  <h2><svg class="ico" aria-hidden="true"><use href="#i-hammer"></use></svg> Recursos recomendados</h2>
   <div class="card">
     <ul class="res">
-      <li><b>🎧 BBC Learning English — 6 Minute English / The English We Speak</b><small>Episodios cortos con transcripción. Ideal B1–B2.</small></li>
-      <li><b>🎧 Luke's English Podcast / All Ears English</b><small>Inglés natural y largo para B2–C1.</small></li>
-      <li><b>▶️ English with Lucy · Rachel's English</b><small>Vocabulario avanzado y pronunciación (británico y americano).</small></li>
-      <li><b>📰 BBC News · The Guardian · News in Levels</b><small>Actualidad: empieza con News in Levels y sube a prensa real.</small></li>
-      <li><b>🎬 Netflix + Language Reactor</b><small>Subtítulos dobles, diccionario y guardado de frases.</small></li>
-      <li><b>🔍 YouGlish</b><small>Escucha cómo pronuncian cualquier palabra en miles de videos reales.</small></li>
-      <li><b>📚 Cambridge Dictionary · Oxford Collocations (ozdic) · Ludwig</b><small>Significado, collocations y ejemplos reales de uso.</small></li>
-      <li><b>🃏 Anki</b><small>Repetición espaciada para tus propias frases.</small></li>
-      <li><b>👩‍🏫 italki / Preply · Tandem / HelloTalk</b><small>Tutores y conversación con nativos.</small></li>
-      <li><b>🤖 Asistente de IA</b><small>Corrige tus textos, simula entrevistas o conversaciones y explica errores en español.</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-headphones"></use></svg> BBC Learning English — 6 Minute English / The English We Speak</b><small>Episodios cortos con transcripción. Ideal B1–B2.</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-headphones"></use></svg> Luke's English Podcast / All Ears English</b><small>Inglés natural y largo para B2–C1.</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg> English with Lucy · Rachel's English</b><small>Vocabulario avanzado y pronunciación (británico y americano).</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-newspaper"></use></svg> BBC News · The Guardian · News in Levels</b><small>Actualidad: empieza con News in Levels y sube a prensa real.</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-clapperboard"></use></svg> Netflix + Language Reactor</b><small>Subtítulos dobles, diccionario y guardado de frases.</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg> YouGlish</b><small>Escucha cómo pronuncian cualquier palabra en miles de videos reales.</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-library-big"></use></svg> Cambridge Dictionary · Oxford Collocations (ozdic) · Ludwig</b><small>Significado, collocations y ejemplos reales de uso.</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-layers"></use></svg> Anki</b><small>Repetición espaciada para tus propias frases.</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-presentation"></use></svg> italki / Preply · Tandem / HelloTalk</b><small>Tutores y conversación con nativos.</small></li>
+      <li><b><svg class="ico" aria-hidden="true"><use href="#i-bot"></use></svg> Asistente de IA</b><small>Corrige tus textos, simula entrevistas o conversaciones y explica errores en español.</small></li>
     </ul>
   </div>
 

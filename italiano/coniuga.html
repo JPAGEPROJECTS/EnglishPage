@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#1d2730">
@@ -16,10 +17,10 @@
 <style>
   .mode { display: flex; gap: 6px; margin: 18px 0 14px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 5px; }
   .mode button { flex: 1; font: inherit; font-weight: 700; padding: 11px; border-radius: 10px; border: none; cursor: pointer; background: transparent; color: var(--text); }
-  .mode button.on { background: var(--verde); color: #fff; }
+  .mode button.on { background: var(--verde); color: var(--on-verde); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .chips button { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 99px; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); }
-  .chips button.on { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .chips button.on { background: var(--verde); border-color: var(--verde); color: var(--on-verde); }
   .search { font: inherit; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
 
   /* Lista de verbos */
@@ -87,7 +88,7 @@
 <div class="flag-strip"><i></i><i></i><i></i></div>
 <div class="top">
   <a href="index.html">← Clases</a>
-  <span class="brand">Italiano 🇮🇹</span>
+  <span class="brand">Italiano <svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-IT"></use></svg></span>
 </div>
 
 <div class="wrap">
@@ -96,18 +97,18 @@
   <p class="lead">Primero <strong>mira</strong> cómo se conjuga cada verbo y luego <strong>practica</strong> escribiéndolos. Así los verbos salen solos al hablar.</p>
 
   <div class="mode" id="mode">
-    <button data-m="ver" class="on">📖 Ver verbos</button>
-    <button data-m="practicar">🔁 Practicar</button>
+    <button data-m="ver" class="on"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg> Ver verbos</button>
+    <button data-m="practicar"><svg class="ico" aria-hidden="true"><use href="#i-repeat"></use></svg> Practicar</button>
   </div>
 
   <!-- ===== VER: lista ===== -->
   <div id="v-lista">
     <div class="card">
-      <strong>⭐ Empieza por los 3 modelos</strong>
+      <strong><svg class="ico" aria-hidden="true"><use href="#i-star"></use></svg> Empieza por los 3 modelos</strong>
       <p style="font-size:14px;color:var(--muted);margin-top:4px">Casi todos los verbos regulares se conjugan como uno de estos tres. Apréndelos primero.</p>
       <div class="models" id="models"></div>
     </div>
-    <input class="search" id="search" type="search" placeholder="🔍 Buscar verbo en italiano o español…" autocomplete="off">
+    <input class="search" id="search" type="search" placeholder="Buscar verbo en italiano o español…" autocomplete="off">
     <div class="chips" id="filtro">
       <button data-f="todos" class="on">Todos</button>
       <button data-f="are">-are</button>
@@ -122,7 +123,7 @@
   <div id="v-ficha" style="display:none">
     <button class="small-btn" id="volver">← Todos los verbos</button>
     <div class="card" style="margin-top:12px">
-      <div class="vhead"><button class="play" id="f-play">▶</button><h2 id="f-inf"></h2></div>
+      <div class="vhead"><button class="play" id="f-play"><svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg></button><h2 id="f-inf"></h2></div>
       <div style="color:var(--muted);margin-top:4px"><span id="f-es"></span> · <span id="f-tipo"></span></div>
       <div class="vmeta">
         <div>Participio<b id="f-pp"></b></div>
@@ -134,7 +135,7 @@
       <div id="f-tabla"></div>
       <div class="btn-row">
         <button class="btn ghost" id="f-prev">←</button>
-        <button class="btn" id="f-practicar" style="flex:1">🔁 Practicar este verbo</button>
+        <button class="btn" id="f-practicar" style="flex:1"><svg class="ico" aria-hidden="true"><use href="#i-repeat"></use></svg> Practicar este verbo</button>
         <button class="btn ghost" id="f-next">→</button>
       </div>
     </div>
@@ -165,12 +166,12 @@
         <button class="btn ghost" id="skip">Saltar</button>
         <button class="btn" id="go">Comprobar</button>
       </div>
-      <div class="score"><span>✓ <b id="s-ok">0</b> bien</span><span>✗ <b id="s-ko">0</b> mal</span><span>🔥 racha <b id="s-streak">0</b></span></div>
+      <div class="score"><span>✓ <b id="s-ok">0</b> bien</span><span>✗ <b id="s-ko">0</b> mal</span><span><svg class="ico" aria-hidden="true"><use href="#i-flame"></use></svg> racha <b id="s-streak">0</b></span></div>
       <div class="tabla" id="tabla"></div>
     </div>
 
     <div class="card tip">
-      <strong>💡 Consejos:</strong> no hace falta escribir el pronombre. Las tildes cuentan (<em>parlerò</em>, <em>è</em>), pero si las olvidas te lo marcamos como casi correcto. En el passato prossimo con <em>essere</em>, “lei” va en femenino (<em>è andata</em>) y para io/tu/noi/voi/loro se aceptan las dos formas.
+      <strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg> Consejos:</strong> no hace falta escribir el pronombre. Las tildes cuentan (<em>parlerò</em>, <em>è</em>), pero si las olvidas te lo marcamos como casi correcto. En el passato prossimo con <em>essere</em>, “lei” va en femenino (<em>è andata</em>) y para io/tu/noi/voi/loro se aceptan las dos formas.
     </div>
   </div>
 </div>

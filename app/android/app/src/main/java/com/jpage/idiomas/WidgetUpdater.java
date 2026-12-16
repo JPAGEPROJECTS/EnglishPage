@@ -25,34 +25,57 @@ public class WidgetUpdater {
         for (int id : m.getAppWidgetIds(new ComponentName(ctx, WidgetWide.class))) m.updateAppWidget(id, grande(ctx, s));
     }
 
+    static final int OK = 0xFF5CC28E, AVISO = 0xFFF0B04A, TENUE = 0xFFA99F90;
+    static final int[] DIAS_IT = { R.id.it_d0, R.id.it_d1, R.id.it_d2, R.id.it_d3, R.id.it_d4, R.id.it_d5, R.id.it_d6 };
+    static final int[] DIAS_ENG = { R.id.eng_d0, R.id.eng_d1, R.id.eng_d2, R.id.eng_d3, R.id.eng_d4, R.id.eng_d5, R.id.eng_d6 };
+
     static String estado(Stats.Curso c) {
         if (!c.empezado) return "Empieza hoy";
-        if (c.hoyActivo) return "✓ Hoy listo";
-        return c.racha > 0 ? "⏳ Falta hoy" : "Nueva racha hoy";
+        if (c.hoyActivo) return "Listo";
+        return c.racha > 0 ? "Falta hoy" : "Nueva racha";
     }
 
-    static String semana(Stats.Curso c) {
-        StringBuilder sb = new StringBuilder();
+    /** Pinta el estado de hoy (icono + texto + color) de un curso en el widget grande. */
+    static void estado(RemoteViews v, int ico, int txt, Stats.Curso c) {
+        int color = c.hoyActivo ? OK : (c.racha > 0 ? AVISO : TENUE);
+        v.setImageViewResource(ico, c.hoyActivo ? R.drawable.ic_w_check : (c.racha > 0 ? R.drawable.ic_w_hourglass : R.drawable.ic_w_circle_dashed));
+        v.setInt(ico, "setColorFilter", color);
+        v.setTextViewText(txt, estado(c));
+        v.setTextColor(txt, color);
+    }
+
+    /** Últimos 7 días como puntos: estudiado, congelado, sin estudiar u hoy pendiente. */
+    static void semana(RemoteViews v, int[] ids, Stats.Curso c) {
         for (int i = 0; i < 7; i++) {
-            if (i > 0) sb.append(' ');
-            sb.append(c.semana[i] < 0 ? "❄" : c.semana[i] > 0 ? "●" : (i == 6 ? "◌" : "○"));
+            int d = c.semana[i] < 0 ? R.drawable.w_dot_frozen : c.semana[i] > 0 ? R.drawable.w_dot_done
+                : (i == 6 ? R.drawable.w_dot_today : R.drawable.w_dot_empty);
+            v.setImageViewResource(ids[i], d);
         }
-        return sb.toString();
     }
 
-    static String hielo(Stats.Curso c) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < c.congeladores; i++) sb.append("❄️");
-        return sb.length() == 0 ? "sin ❄️" : sb.toString();
+    static String extra(Stats.Curso c) {
+        String hielo = c.congeladores == 0 ? "sin congeladores" : c.congeladores + (c.congeladores == 1 ? " congelador" : " congeladores");
+        return hielo + "  ·  " + c.minutosHoy + " min";
+    }
+
+    /** Muestra el icono de estado del widget pequeño: check si ya estudiaste, reloj de arena si falta. */
+    static void marca(RemoteViews v, int id, Stats.Curso c) {
+        if (c.hoyActivo || c.racha > 0) {
+            v.setViewVisibility(id, android.view.View.VISIBLE);
+            v.setImageViewResource(id, c.hoyActivo ? R.drawable.ic_w_check : R.drawable.ic_w_hourglass);
+            v.setInt(id, "setColorFilter", c.hoyActivo ? OK : AVISO);
+        } else v.setViewVisibility(id, android.view.View.INVISIBLE);
     }
 
     static RemoteViews pequeno(Context ctx, Stats s) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_small);
         v.setTextViewText(R.id.it_racha, String.valueOf(s.it.racha));
         v.setTextViewText(R.id.eng_racha, String.valueOf(s.eng.racha));
-        v.setTextViewText(R.id.it_estado, s.it.hoyActivo ? "✓" : (s.it.racha > 0 ? "⏳" : ""));
-        v.setTextViewText(R.id.eng_estado, s.eng.hoyActivo ? "✓" : (s.eng.racha > 0 ? "⏳" : ""));
-        v.setTextViewText(R.id.pie, s.rachaEnRiesgo() ? "¡Estudia hoy!" : s.algoHoy() ? "⏱ " + s.minutosHoy() + " min hoy" : "Racha 🔥");
+        marca(v, R.id.it_estado, s.it);
+        marca(v, R.id.eng_estado, s.eng);
+        boolean riesgo = s.rachaEnRiesgo();
+        v.setTextViewText(R.id.pie, riesgo ? "Estudia hoy para no perderla" : s.algoHoy() ? s.minutosHoy() + " min hoy" : "Empieza hoy");
+        v.setTextColor(R.id.pie, riesgo ? AVISO : TENUE);
         v.setOnClickPendingIntent(R.id.fila_it, abrir(ctx, "italiano/index.html", 201));
         v.setOnClickPendingIntent(R.id.fila_eng, abrir(ctx, "english/index.html", 202));
         v.setOnClickPendingIntent(R.id.raiz, abrir(ctx, "index.html", 200));
@@ -61,20 +84,18 @@ public class WidgetUpdater {
 
     static RemoteViews grande(Context ctx, Stats s) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_wide);
-        v.setTextViewText(R.id.cabecera, "⏱ " + s.minutosHoy() + " min hoy  ·  📚 " + s.pendientes() + " por repasar");
+        v.setTextViewText(R.id.min_hoy, s.minutosHoy() + " min");
+        v.setTextViewText(R.id.por_repasar, s.pendientes() + " por repasar");
 
-        v.setTextViewText(R.id.it_racha, "🔥 " + s.it.racha);
-        v.setTextViewText(R.id.it_estado, estado(s.it));
-        v.setTextViewText(R.id.it_semana, semana(s.it));
-        v.setTextViewText(R.id.it_extra, hielo(s.it) + "  ·  " + s.it.minutosHoy + " min");
+        v.setTextViewText(R.id.it_racha, String.valueOf(s.it.racha));
+        estado(v, R.id.it_estado_ico, R.id.it_estado, s.it);
+        semana(v, DIAS_IT, s.it);
+        v.setTextViewText(R.id.it_extra, extra(s.it));
 
-        v.setTextViewText(R.id.eng_racha, "🔥 " + s.eng.racha);
-        v.setTextViewText(R.id.eng_estado, estado(s.eng));
-        v.setTextViewText(R.id.eng_semana, semana(s.eng));
-        v.setTextViewText(R.id.eng_extra, hielo(s.eng) + "  ·  " + s.eng.minutosHoy + " min");
-
-        v.setInt(R.id.it_estado, "setTextColor", s.it.hoyActivo ? 0xFF69DB7C : 0xFFFFA94D);
-        v.setInt(R.id.eng_estado, "setTextColor", s.eng.hoyActivo ? 0xFF69DB7C : 0xFFFFA94D);
+        v.setTextViewText(R.id.eng_racha, String.valueOf(s.eng.racha));
+        estado(v, R.id.eng_estado_ico, R.id.eng_estado, s.eng);
+        semana(v, DIAS_ENG, s.eng);
+        v.setTextViewText(R.id.eng_extra, extra(s.eng));
 
         v.setOnClickPendingIntent(R.id.col_it, abrir(ctx, "italiano/index.html", 211));
         v.setOnClickPendingIntent(R.id.col_eng, abrir(ctx, "english/index.html", 212));

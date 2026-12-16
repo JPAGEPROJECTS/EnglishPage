@@ -188,18 +188,60 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sincronizar(false); });
   setInterval(() => sincronizar(false), 60000);
 
+  // ================= Actualizaciones =================
+  // La versión de este APK la escribe scripts/publicar.mjs (fecha de compilación, p. ej. 202612151830).
+  // Se compara con descargas/version.json de la web publicada.
+  const VERSION_APP = '__APP_VERSION__';
+  const WEB = 'https://jpageprojects.github.io/EnglishPage/';
+  const URL_APK = WEB + 'descargas/Idiomas.apk';
+  window.IdiomasApp = {
+    version: /^\d{12}$/.test(VERSION_APP) ? VERSION_APP : '',
+    urlApk: URL_APK,
+    formatear(v) { const m = String(v || '').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}` : (v || '—'); },
+    async buscar() {
+      const r = await fetch(WEB + 'descargas/version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const publicada = String((await r.json()).version || '');
+      return { publicada, hayNueva: !!(publicada && this.version && publicada > this.version) };
+    },
+    descargar() { return N.openExternal({ url: URL_APK }); }
+  };
+
   // ================= Detalles de la app =================
-  // Botón de ajustes (notificaciones y widget) en la pantalla de inicio
   addEventListener('DOMContentLoaded', () => {
     const p = location.pathname.replace(/\/+$/, '/');
     if (p === '/' || p === '/index.html') {
+      // Botón de ajustes (notificaciones, widgets y actualizaciones)
       const a = document.createElement('a');
-      a.href = 'app-ajustes.html'; a.textContent = '⚙️'; a.title = 'Ajustes de la app';
+      a.href = 'app-ajustes.html'; a.title = 'Ajustes de la app';
       a.setAttribute('aria-label', 'Ajustes de la app');
-      a.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:50;width:44px;height:44px;' +
-        'border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;' +
-        'background:rgba(127,127,127,.15);backdrop-filter:blur(6px)';
+      a.innerHTML = '<svg class="ico" aria-hidden="true" style="width:22px;height:22px"><use href="#i-settings"></use></svg>';
+      a.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);right:16px;z-index:50;width:44px;height:44px;' +
+        'border-radius:12px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;' +
+        'border:1px solid color-mix(in srgb, currentColor 18%, transparent);background:color-mix(in srgb, Canvas 80%, transparent);backdrop-filter:blur(8px)';
       document.body.appendChild(a);
+
+      // Aviso de versión nueva (como mucho una consulta cada 6 horas)
+      const caja = document.getElementById('update');
+      if (caja && IdiomasApp.version) {
+        let ultima = 0;
+        try { ultima = +localStorage.getItem('app-update-check') || 0; } catch (e) {}
+        const mostrar = v => {
+          caja.hidden = false;
+          const t = document.getElementById('update-txt');
+          if (t) t.textContent = `Versión del ${IdiomasApp.formatear(v)}. Se descarga y la instalas encima: tu progreso se conserva.`;
+          document.getElementById('update-btn').onclick = () => IdiomasApp.descargar();
+        };
+        let guardada = null;
+        try { guardada = JSON.parse(localStorage.getItem('app-update') || 'null'); } catch (e) {}
+        if (guardada && guardada.publicada > IdiomasApp.version) mostrar(guardada.publicada);
+        if (Date.now() - ultima > 6 * 3600e3) {
+          IdiomasApp.buscar().then(r => {
+            try { localStorage.setItem('app-update-check', String(Date.now())); localStorage.setItem('app-update', JSON.stringify(r)); } catch (e) {}
+            if (r.hayNueva) mostrar(r.publicada); else caja.hidden = true;
+          }).catch(() => {});
+        }
+      }
     }
     // Enlaces externos: se abren en el navegador del teléfono
     document.addEventListener('click', e => {

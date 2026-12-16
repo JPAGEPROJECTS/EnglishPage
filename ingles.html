@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1d2730">
+<meta name="theme-color" content="#221d17">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +17,7 @@
 <style>
   .wrap { max-width: 680px; margin: 0 auto; padding: 24px 16px 56px; }
   .back { display: inline-flex; font-size: 13px; font-weight: 800; color: var(--muted); text-decoration: none; margin-bottom: 18px; }
-  .continue { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 16px 18px; border-radius: 18px; text-decoration: none; color: #fff; background: var(--text); }
+  .continue { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 16px 18px; border-radius: 18px; text-decoration: none; color: var(--on-ink); background: var(--ink); }
   .continue .ic { font-size: 1.8rem; }
   .continue div { flex: 1; }
   .continue small { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--yellow); }
@@ -27,10 +28,10 @@
   .step b { display: block; font-size: 1.4rem; margin-bottom: 2px; }
   h2.sec { font-family: 'Baloo 2', cursive; font-size: 1.35rem; font-weight: 800; margin: 30px 0 10px; }
   .list { display: flex; flex-direction: column; gap: 10px; }
-  .lvl { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 20px; background: var(--card); border: 2.5px solid var(--border); text-decoration: none; color: inherit; position: relative; overflow: hidden; transition: transform .18s, box-shadow .18s; }
-  .lvl:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.08); }
-  .lvl::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c); }
-  .lvl .bdg { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.5rem; color: #fff; background: var(--c); width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .lvl { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); text-decoration: none; color: inherit; position: relative; overflow: hidden; transition: transform .18s; }
+  .lvl:hover { transform: translateY(-3px);  }
+  .lvl:hover { border-color: var(--c); }
+  .lvl .bdg { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.5rem; color: var(--on-ink); background: var(--c); width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .lvl .info { flex: 1; min-width: 0; }
   .lvl .name { font-family: 'Baloo 2', cursive; font-size: 1.15rem; font-weight: 800; }
   .lvl .d { font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.4; }
@@ -39,7 +40,7 @@
   .lvl .pl { font-size: 12px; font-weight: 800; color: var(--c); margin-top: 4px; }
   .tool { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: var(--card); border: 2px solid var(--border); text-decoration: none; color: inherit; }
   .tool:hover { border-color: var(--blue); }
-  .tool .ti { font-size: 1.5rem; width: 44px; height: 44px; border-radius: 12px; background: #fff8e8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .tool .ti { font-size: 1.5rem; width: 44px; height: 44px; border-radius: 12px; background: var(--note-soft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .tool .info { flex: 1; }
   .tool .name { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.05rem; }
   .tool .d { font-size: 12px; color: var(--muted); font-weight: 600; }
@@ -49,7 +50,7 @@
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-title">🌟 Inglés en Familia</div></div>
+<div class="topbar"><div class="topbar-title"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"></use></svg> Inglés en Familia</div></div>
 
 <div class="wrap">
   <a class="back" href="index.html">← Cambiar idioma</a>
@@ -61,23 +62,23 @@
   <a class="continue" id="continue"></a>
 
   <div class="steps">
-    <div class="step"><b>📅</b>1 clase por semana</div>
-    <div class="step"><b>🎮</b>Juegos y tareas en familia</div>
-    <div class="step"><b>⏱️</b>15 min de repaso diario</div>
+    <div class="step"><b><svg class="ico" aria-hidden="true"><use href="#i-calendar"></use></svg></b>1 clase por semana</div>
+    <div class="step"><b><svg class="ico" aria-hidden="true"><use href="#i-gamepad-2"></use></svg></b>Juegos y tareas en familia</div>
+    <div class="step"><b><svg class="ico" aria-hidden="true"><use href="#i-timer"></use></svg></b>15 min de repaso diario</div>
   </div>
 
-  <h2 class="sec">📚 Niveles</h2>
+  <h2 class="sec"><svg class="ico" aria-hidden="true"><use href="#i-library-big"></use></svg> Niveles</h2>
   <div class="list" id="niveles"></div>
 
-  <h2 class="sec">🧰 Herramientas</h2>
+  <h2 class="sec"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg> Herramientas</h2>
   <div class="list">
-    <a class="tool" href="palabras.html"><div class="ti">📖</div><div class="info"><div class="name">Vocabulario</div><div class="d">220 palabras de A1 y A2 con pronunciación, audio y ejemplos</div></div>›</a>
-    <a class="tool" href="gramatica-ingles.html"><div class="ti">🧩</div><div class="info"><div class="name">Gramática básica</div><div class="d">Pronombres, to be, posesivos, preguntas… todo en una página</div></div>›</a>
-    <a class="tool" href="english/index.html" style="border-color:#c8deff"><div class="ti" style="background:#e4ecf9">🇬🇧</div><div class="info"><div class="name">English B1 → C1 (adultos)</div><div class="d">Curso avanzado personal: gramática, phrasal verbs, writing, speaking y ruta a C1</div></div>›</a>
-    <a class="tool" href="guia-ingles.html"><div class="ti">💡</div><div class="info"><div class="name">Guía para la familia</div><div class="d">Rutina semanal, consejos por edad, pronunciación y recursos</div></div>›</a>
+    <a class="tool" href="palabras.html"><div class="ti"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg></div><div class="info"><div class="name">Vocabulario</div><div class="d">220 palabras de A1 y A2 con pronunciación, audio y ejemplos</div></div>›</a>
+    <a class="tool" href="gramatica-ingles.html"><div class="ti"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"></use></svg></div><div class="info"><div class="name">Gramática básica</div><div class="d">Pronombres, to be, posesivos, preguntas… todo en una página</div></div>›</a>
+    <a class="tool" href="english/index.html" style="border-color:#c8deff"><div class="ti" style="background:#e4ecf9"><svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-GB"></use></svg></div><div class="info"><div class="name">English B1 → C1 (adultos)</div><div class="d">Curso avanzado personal: gramática, phrasal verbs, writing, speaking y ruta a C1</div></div>›</a>
+    <a class="tool" href="guia-ingles.html"><div class="ti"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg></div><div class="info"><div class="name">Guía para la familia</div><div class="d">Rutina semanal, consejos por edad, pronunciación y recursos</div></div>›</a>
   </div>
 
-  <h2 class="sec">🔜 Próximamente</h2>
+  <h2 class="sec"><svg class="ico" aria-hidden="true"><use href="#i-fast-forward"></use></svg> Próximamente</h2>
   <div class="soon">
     <span><b>B1</b>Intermedio</span>
     <span><b>B2</b>Intermedio alto</span>

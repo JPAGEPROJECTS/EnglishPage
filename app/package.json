@@ -6,11 +6,16 @@
   "scripts": {
     "web": "node scripts/build-web.mjs",
     "sync": "node scripts/build-web.mjs && npx cap sync android",
-    "apk": "node scripts/build-web.mjs && npx cap sync android && cd android && gradlew.bat assembleRelease"
+    "apk": "node scripts/build-web.mjs && npx cap sync android && cd android && gradlew.bat assembleRelease",
+    "iconos": "node scripts/iconos.mjs && node scripts/aplicar-iconos.mjs && node scripts/iconos-android.mjs",
+    "publicar": "node scripts/publicar.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
     "@capacitor/cli": "^9.2.0",
     "@capacitor/core": "^9.2.0"
+  },
+  "devDependencies": {
+    "lucide-static": "^0.460.0"
   }
 }

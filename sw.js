@@ -2,7 +2,7 @@
 // Estrategia: con internet, siempre descarga la versión más nueva (y la guarda);
 // sin internet, usa la copia guardada. Las fuentes de Google se sirven desde la copia.
 // Si agregas páginas nuevas, añádelas a ARCHIVOS y sube VERSION.
-const VERSION = 'v22';
+const VERSION = 'v23';
 const CACHE = 'idiomas-' + VERSION;
 const ARCHIVOS = [
   './',
@@ -19,6 +19,7 @@ const ARCHIVOS = [
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/iconos.js',
   './a1/menu.html',
   './a1/clase1_saludos.html',
   './a1/practica1.html',
@@ -81,6 +82,8 @@ self.addEventListener('fetch', e => {
   const propio = url.origin === location.origin;
   const fuentes = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (!propio && !fuentes) return;
+  // El APK y su version.json siempre se piden a la red (no se guardan)
+  if (url.pathname.includes('/descargas/')) return;
 
   e.respondWith(caches.open(CACHE).then(async cache => {
     // Una carpeta (".../italiano/") es lo mismo que su index.html.

@@ -2,230 +2,290 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="icons/iconos.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1d2730">
+<meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120e" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Idiomas">
 <title>Aprende Idiomas</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fraunces:ital,wght@0,700;1,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Inglés en familia (A1–A2), italiano A1→B1 e inglés B1→C1, con audio, repaso diario y racha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Inicio — papel cálido con tinta terracota. Cada curso conserva su color (bandera). */
   :root {
-    --bg: #faf7f0;
-    --card: #ffffff;
-    --border: #e8e1d2;
-    --text: #1d2022;
-    --muted: #6f7378;
+    color-scheme: light;
+    --bg: #fbf7ef; --surface: #ffffff; --surface-2: #f3ede2; --line: #e5dccc; --line-2: #d6cab6;
+    --text: #1f1b16; --muted: #6b6357; --accent: #b4502a; --accent-soft: #f6e3d8; --on-accent: #fffaf4;
+    --ok: #2f8a5c; --warn: #a8660b;
+    --it: #1f7a4d; --en: #1f4fa3; --fam: #b9770e;
+    --r-sm: 8px; --r: 14px; --r-lg: 20px;
+    --f-display: 'Fraunces', Georgia, serif; --f-body: 'Inter', system-ui, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #15181a; --card: #1e2225; --border: #33393d; --text: #eef0f2; --muted: #9aa1a8; }
+    :root {
+      color-scheme: dark;
+      --bg: #15120e; --surface: #1e1a15; --surface-2: #29231c; --line: #372f26; --line-2: #4a4034;
+      --text: #f3ece1; --muted: #a99f90; --accent: #ec8a5e; --accent-soft: #3a2519; --on-accent: #1a110b;
+      --ok: #5cc28e; --warn: #f0b04a;
+      --it: #4cc285; --en: #84aaf2; --fam: #f0b443;
+    }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: 'Nunito', system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
+    font: 16px/1.55 var(--f-body); background: var(--bg); color: var(--text);
+    min-height: 100vh; overflow-x: clip; -webkit-font-smoothing: antialiased;
   }
-  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 40px 16px 56px; }
-  .tag {
-    display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--muted);
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap {
+    max-width: 760px; margin: 0 auto;
+    padding: calc(env(safe-area-inset-top, 0px) + 20px) max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 40px) max(20px, env(safe-area-inset-left, 0px));
   }
+
+  /* Cabecera */
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -.01em; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .fecha { font-size: 13px; color: var(--muted); font-weight: 500; }
+  html.en-app .fecha { margin-right: 52px; }
+
+  /* Titular */
+  .hero { padding: 36px 0 8px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
   h1 {
-    font-family: 'Baloo 2', cursive; font-weight: 800;
-    font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1.05; margin-top: 6px;
+    font-family: var(--f-display); font-weight: 700; letter-spacing: -.02em;
+    font-size: clamp(2.3rem, 8vw, 3.4rem); line-height: 1.04; margin-top: 10px;
   }
-  .sub { color: var(--muted); font-size: 1.05rem; margin-top: 10px; font-weight: 600; }
+  h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
 
-  .langs {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px; margin-top: 32px;
+  /* Hoy: racha y minutos */
+  .hoy {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 26px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   }
-  .lang {
-    position: relative; overflow: hidden;
-    background: var(--card); border: 2px solid var(--border); border-radius: 22px;
-    padding: 26px 22px 22px; text-decoration: none; color: inherit;
-    display: flex; flex-direction: column; gap: 14px; min-height: 230px;
-    transition: transform .18s, box-shadow .18s, border-color .18s;
+  .dato { padding: 14px 4px 14px 0; display: flex; flex-direction: column; gap: 2px; }
+  .dato + .dato { padding-left: 14px; border-left: 1px solid var(--line); }
+  .dato b {
+    font-family: var(--f-display); font-weight: 700; font-size: 1.9rem; line-height: 1.1;
+    font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px;
   }
-  .lang:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0,0,0,.10); }
-  .lang .strip { position: absolute; top: 0; left: 0; right: 0; height: 6px; display: flex; }
-  .lang .strip i { flex: 1; }
-  .flag { font-size: 2.6rem; line-height: 1; }
-  .lang-name { font-size: 1.7rem; line-height: 1.1; }
-  .lang-desc { font-size: 14px; color: var(--muted); font-weight: 600; flex: 1; }
-  .lang-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .pill {
-    font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 99px;
-  }
-  .go { font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .dato b .ico { width: .7em; height: .7em; color: var(--accent); }
+  .dato span { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .dato span.ok { color: var(--ok); font-weight: 600; }
+  .dato span.warn { color: var(--warn); font-weight: 600; }
 
-  .en .lang-name { font-family: 'Baloo 2', cursive; font-weight: 800; }
-  .en:hover { border-color: #3c8cf4; }
-  .en .strip i:nth-child(1) { background: #f47c3c; }
-  .en .strip i:nth-child(2) { background: #f5c842; }
-  .en .strip i:nth-child(3) { background: #3cb87c; }
-  .en .strip i:nth-child(4) { background: #3c8cf4; }
-  .en .pill { background: #e6f0ff; color: #2a6fd0; }
-  .en .go { color: #3c8cf4; }
-
-  .uk .lang-name { font-family: 'Fraunces', Georgia, serif; font-weight: 700; }
-  .uk .lang-name em { color: #1f4fa3; }
-  .uk:hover { border-color: #1f4fa3; }
-  .uk .strip i:nth-child(1) { background: #1f3f8f; }
-  .uk .strip i:nth-child(2) { background: #f4f1ea; }
-  .uk .strip i:nth-child(3) { background: #c8102e; }
-  .uk .pill { background: #e4ecf9; color: #1f4fa3; }
-  .uk .go { color: #1f4fa3; }
-  @media (prefers-color-scheme: dark) { .uk .pill { background: #1d2a40; color: #9dbdf5; } .uk .lang-name em, .uk .go { color: #7aa7f0; } }
-
-  .it .lang-name { font-family: 'Fraunces', Georgia, serif; font-weight: 700; }
-  .it .lang-name em { color: #1f7a4d; }
-  .it:hover { border-color: #1f7a4d; }
-  .it .strip i:nth-child(1) { background: #1f7a4d; }
-  .it .strip i:nth-child(2) { background: #f4f1ea; }
-  .it .strip i:nth-child(3) { background: #c0392b; }
-  .it .pill { background: #e3f1e9; color: #1f7a4d; }
-  .it .go { color: #1f7a4d; }
-
-  .install {
-    display: none; margin-top: 22px; background: #1d2730; color: #fff;
-    border-radius: 18px; padding: 16px 18px; align-items: center; gap: 14px;
+  /* Cursos */
+  .sec { margin-top: 36px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sec h2 { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .cursos { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .curso {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center;
+    padding: 20px 18px; transition: background .15s;
   }
-  .install.on { display: flex; }
-  .install img { width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0; }
-  .install-text { flex: 1; font-size: 14px; font-weight: 600; color: #c9d1d8; }
-  .install-text strong { display: block; color: #fff; font-size: 15px; }
-  .install button {
-    font: inherit; font-weight: 800; font-size: 14px; border: none; border-radius: 10px;
-    padding: 10px 16px; background: #fff; color: #1d2730; cursor: pointer; flex-shrink: 0;
-  }
-  .install .close { background: none; color: #c9d1d8; padding: 6px; font-size: 18px; }
+  .curso + .curso { border-top: 1px solid var(--line); }
+  .curso:hover { background: var(--surface-2); }
+  .curso:active { background: var(--line); }
+  .bandera { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); }
+  .bandera .ico-flag { width: 30px; height: 20px; border-radius: 4px; }
+  .nombre { display: block; font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; line-height: 1.15; letter-spacing: -.01em; }
+  .nombre em { font-style: italic; font-weight: 600; }
+  .it .nombre em { color: var(--it); } .en .nombre em { color: var(--en); } .fam .nombre em { color: var(--fam); }
+  .desc { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .meta span { display: inline-flex; align-items: center; gap: 5px; }
+  .it .meta { color: var(--it); } .en .meta { color: var(--en); } .fam .meta { color: var(--fam); }
+  .ir { color: var(--muted); width: 22px; height: 22px; transition: transform .15s; }
+  .curso:hover .ir { color: var(--text); transform: translateX(2px); }
 
-  @media (prefers-color-scheme: dark) {
-    .en .pill { background: #1f2e45; color: #8bb8ff; }
-    .it .pill { background: #1f3529; color: #6fd29d; }
-    .it .lang-name em, .it .go { color: #4cc285; }
-    .it .strip i:nth-child(2) { background: #d9d4c8; }
+  /* App para Android / instalar */
+  .app {
+    margin-top: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center;
+    padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface-2);
   }
+  .app img { width: 52px; height: 52px; border-radius: 13px; }
+  .app h3 { font-size: 15px; font-weight: 700; }
+  .app p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .acciones { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+    border-radius: 12px; font: 600 15px var(--f-body); border: 1px solid transparent; cursor: pointer;
+    transition: background .15s, transform .15s, border-color .15s, filter .15s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-p { background: var(--accent); color: var(--on-accent); }
+  .btn-p:hover { filter: brightness(1.06); }
+  .btn-s { background: transparent; color: var(--text); border-color: var(--line-2); }
+  .btn-s:hover { background: var(--surface); }
+  .btn .ico { width: 18px; height: 18px; }
+  .app small { grid-column: 1 / -1; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  [hidden] { display: none !important; }
+
+  /* Aviso de actualización (solo dentro de la app; lo muestra app-native.js) */
+  .update {
+    margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px;
+    border-radius: var(--r); background: var(--accent-soft); border: 1px solid var(--line-2);
+  }
+  .update > .ico { width: 22px; height: 22px; color: var(--accent); flex: none; }
+  .update div { flex: 1 1 180px; font-size: 14px; color: var(--muted); }
+  .update strong { display: block; font-size: 15px; color: var(--text); }
+
+  footer { margin-top: 36px; font-size: 12px; color: var(--muted); text-align: center; }
+  html.en-app .solo-web { display: none !important; }
+
+  @media (max-width: 420px) {
+    .curso { padding: 18px 14px; gap: 12px; }
+    .bandera { width: 40px; height: 40px; }
+    .dato b { font-size: 1.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <span class="tag">¡Hola! · Hello! · Ciao!</span>
-  <h1>¿Qué idioma vamos<br>a practicar hoy?</h1>
-  <p class="sub">Elige un idioma para entrar a sus clases.</p>
+  <header class="head">
+    <div class="brand"><img src="icons/icon-192.png" alt="">Idiomas</div>
+    <span class="fecha" id="fecha"></span>
+  </header>
 
-  <div class="langs">
-    <a class="lang en" href="ingles.html">
-      <div class="strip"><i></i><i></i><i></i><i></i></div>
-      <div class="flag">🇺🇸</div>
-      <div class="lang-name">Inglés en Familia</div>
-      <div class="lang-desc">Clases para toda la familia, niveles A1 y A2: juegos, gramática fácil, vocabulario con audio y guía para practicar en casa.</div>
-      <div class="lang-foot">
-        <span class="pill">Familia · A1 + A2</span>
-        <span class="go">Entrar →</span>
-      </div>
-    </a>
+  <section class="hero">
+    <span class="label">Hola · Hello · Ciao</span>
+    <h1>¿Qué idioma practicamos <em>hoy?</em></h1>
+  </section>
 
-    <a class="lang it" href="italiano/index.html">
-      <div class="strip"><i></i><i></i><i></i></div>
-      <div class="flag">🇮🇹</div>
-      <div class="lang-name">Impariamo <em>l'italiano</em></div>
-      <div class="lang-desc">Mi curso personal del A1 al B1: conversación, gramática y vida real en Italia, con audio, repaso diario y práctica de pronunciación.</div>
-      <div class="lang-foot">
-        <span class="pill" id="it-progress">Personal · A1 → B1</span>
-        <span class="go">Entra →</span>
-      </div>
-    </a>
-
-    <a class="lang uk" href="english/index.html">
-      <div class="strip"><i></i><i></i><i></i></div>
-      <div class="flag">🇬🇧</div>
-      <div class="lang-name">English <em>B1 → C1</em></div>
-      <div class="lang-desc">Mi curso personal para llegar a avanzado: 22 clases, phrasal verbs, idioms, lecturas, writing y speaking lab, verbos irregulares y ruta a C1.</div>
-      <div class="lang-foot">
-        <span class="pill" id="en-progress">Personal · B1 → C1</span>
-        <span class="go">Let's go →</span>
-      </div>
-    </a>
+  <div class="hoy" aria-label="Tu progreso de hoy">
+    <div class="dato"><b id="r-it">0</b><span id="e-it">Italiano</span></div>
+    <div class="dato"><b id="r-en">0</b><span id="e-en">English</span></div>
+    <div class="dato"><b id="min">0</b><span>min hoy</span></div>
   </div>
 
-  <div class="install" id="install">
+  <div class="update" id="update" hidden>
+    <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>
+    <div><strong>Hay una versión nueva de la app</strong><span id="update-txt">Descárgala e instálala encima: tu progreso se conserva.</span></div>
+    <button class="btn btn-p" id="update-btn">Actualizar</button>
+  </div>
+
+  <div class="sec"><h2>Cursos</h2></div>
+  <nav class="cursos" aria-label="Cursos">
+    <a class="curso it" href="italiano/index.html">
+      <span class="bandera"><svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-IT"></use></svg></span>
+      <span>
+        <span class="nombre">Impariamo <em>l'italiano</em></span>
+        <span class="desc">Del A1 al B1: conversación, gramática y vida real en Italia, con audio y repaso diario.</span>
+        <span class="meta" id="it-prog"><span>A1 → B1</span></span>
+      </span>
+      <svg class="ico ir" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+    </a>
+    <a class="curso en" href="english/index.html">
+      <span class="bandera"><svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-GB"></use></svg></span>
+      <span>
+        <span class="nombre">English <em>B1 → C1</em></span>
+        <span class="desc">22 clases, phrasal verbs, lecturas, writing y speaking lab y ruta a C1.</span>
+        <span class="meta" id="en-prog"><span>B1 → C1</span></span>
+      </span>
+      <svg class="ico ir" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+    </a>
+    <a class="curso fam" href="ingles.html">
+      <span class="bandera"><svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-US"></use></svg></span>
+      <span>
+        <span class="nombre">Inglés en <em>familia</em></span>
+        <span class="desc">Niveles A1 y A2 para toda la familia: juegos, gramática fácil y vocabulario con audio.</span>
+        <span class="meta" id="fam-prog"><span>A1 + A2</span></span>
+      </span>
+      <svg class="ico ir" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+    </a>
+  </nav>
+
+  <!-- Descargar la app (solo en la web) -->
+  <section class="app solo-web" id="app">
     <img src="icons/icon-192.png" alt="">
-    <div class="install-text" id="install-text">
-      <strong>Instala la app</strong>
-      Ábrela desde tu pantalla de inicio y úsala sin internet.
+    <div>
+      <h3>App para Android</h3>
+      <p>Widgets de racha, recordatorios, voz y micrófono nativos. Funciona sin internet.</p>
     </div>
-    <button id="install-btn">Instalar</button>
-    <button class="close" id="install-close" aria-label="Cerrar">✕</button>
-  </div>
+    <div class="acciones">
+      <a class="btn btn-p" href="descargas/Idiomas.apk" download id="apk">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>Descargar app para Android
+      </a>
+      <button class="btn btn-s" id="instalar" hidden>
+        <svg class="ico" aria-hidden="true"><use href="#i-square-plus"></use></svg>Instalar como web app
+      </button>
+    </div>
+    <small id="apk-ver">Si ya la tienes, descárgala de nuevo para actualizar: tu progreso se conserva.</small>
+    <small id="ios" hidden>En iPhone: en Safari toca Compartir y luego “Agregar a inicio”.</small>
+  </section>
+
+  <footer>Tu progreso se guarda solo en este dispositivo.</footer>
 </div>
 
 <script>
-  // Botón "Instalar app"
-  (function () {
-    const box = document.getElementById('install');
-    const btn = document.getElementById('install-btn');
-    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-    let closed = false;
-    try { closed = localStorage.getItem('install-closed') === '1'; } catch (e) {}
-    if (standalone || closed) return;
+{
+  const $ = id => document.getElementById(id);
+  const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const z = n => String(n).padStart(2, '0');
+  const clave = d => `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+  const icono = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
 
-    let promptEvent = null;
-    // Android, Chrome y Edge: el navegador permite mostrar su propio diálogo de instalación
-    addEventListener('beforeinstallprompt', e => {
-      e.preventDefault();
-      promptEvent = e;
-      box.classList.add('on');
-    });
-    btn.onclick = async () => {
-      if (!promptEvent) return;
-      promptEvent.prompt();
-      await promptEvent.userChoice;
-      promptEvent = null;
-      box.classList.remove('on');
-    };
-    addEventListener('appinstalled', () => box.classList.remove('on'));
+  $('fecha').textContent = new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
 
-    // iPhone / iPad: Safari no tiene botón, hay que hacerlo desde "Compartir"
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (ios) {
-      document.getElementById('install-text').innerHTML =
-        '<strong>Instala la app</strong>En Safari toca <b>Compartir</b> (⬆️) y luego <b>“Agregar a inicio”</b>.';
-      btn.style.display = 'none';
-      box.classList.add('on');
+  // Racha con congeladores: misma regla que italiano/progreso.js y english/progress.js
+  function racha(kDias) {
+    const dias = leer(kDias, {}), fechas = Object.keys(dias).sort(), hoyK = clave(new Date());
+    let r = 0, cong = 2, cuenta = 0;
+    if (fechas.length) {
+      const [y, m, dd] = fechas[0].split('-').map(Number);
+      const d = new Date(y, m - 1, dd);
+      for (;;) {
+        const k = clave(d);
+        if (k in dias) { r++; cuenta++; if (cuenta >= 7) { if (cong < 2) cong++; cuenta = 0; } }
+        else if (k !== hoyK) { if (r > 0 && cong > 0) cong--; else if (r > 0) { r = 0; cuenta = 0; } }
+        if (k >= hoyK) break;
+        d.setDate(d.getDate() + 1);
+      }
     }
+    return { r, hoy: hoyK in dias, min: Math.round(dias[hoyK] || 0) };
+  }
+  const it = racha('it-dias'), en = racha('eng-dias');
+  const pintar = (id, est, nombre) => {
+    $('r-' + id).innerHTML = icono('flame') + est.r;
+    const e = $('e-' + id);
+    if (est.hoy) { e.textContent = nombre + ' · listo'; e.className = 'ok'; }
+    else if (est.r > 0) { e.textContent = nombre + ' · falta hoy'; e.className = 'warn'; }
+    else e.textContent = nombre;
+  };
+  pintar('it', it, 'Italiano');
+  pintar('en', en, 'English');
+  $('min').textContent = it.min + en.min;
 
-    document.getElementById('install-close').onclick = () => {
-      box.classList.remove('on');
-      try { localStorage.setItem('install-closed', '1'); } catch (e) {}
-    };
-  })();
-</script>
-<script src="italiano/lezioni.js"></script>
-<script src="italiano/progreso.js"></script>
-<script>
-  // Muestra tu progreso de italiano en la tarjeta
-  try {
-    const scores = JSON.parse(localStorage.getItem('it-scores') || '{}');
-    const done = LEZIONI.filter(l => scores[l.id] && scores[l.id].best >= 0.7).length;
-    const r = Progreso.racha();
-    document.getElementById('it-progress').textContent = `${done} / ${LEZIONI.length} clases` + (r ? ` · 🔥 ${r}` : '');
-  } catch (e) {}
-  // Progreso del curso English B1→C1
-  try {
-    const es = JSON.parse(localStorage.getItem('eng-scores') || '{}');
-    const n = Object.values(es).filter(s => s.best >= 0.7).length;
-    if (n) document.getElementById('en-progress').textContent = `${n} / 22 clases`;
-  } catch (e) {}
+  // Progreso por curso
+  const hechas = k => Object.values(leer(k, {})).filter(x => x && x.best >= 0.7).length;
+  const cuenta = k => Object.values(leer(k, {})).filter(Boolean).length;
+  const nIt = hechas('it-scores'), nEn = hechas('eng-scores'), nFam = cuenta('en-a1') + cuenta('en-a2');
+  if (nIt) $('it-prog').innerHTML = `<span>${icono('circle-check')}${nIt} clases</span><span>A1 → B1</span>`;
+  if (nEn) $('en-prog').innerHTML = `<span>${icono('circle-check')}${nEn} / 22 clases</span>`;
+  if (nFam) $('fam-prog').innerHTML = `<span>${icono('circle-check')}${nFam} clases</span><span>A1 + A2</span>`;
+
+  // Web: versión publicada del APK
+  fetch('descargas/version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
+    const m = v && String(v.version || '').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/);
+    if (m) $('apk-ver').textContent = `Versión del ${m[3]}/${m[2]}/${m[1]}. Si ya la tienes, descárgala de nuevo para actualizar: tu progreso se conserva.`;
+  }).catch(() => {});
+
+  // Instalar como web app (Chrome/Edge) o instrucciones en iPhone
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let aviso = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); aviso = e; if (!standalone) $('instalar').hidden = false; });
+  $('instalar').onclick = async () => { if (!aviso) return; aviso.prompt(); await aviso.userChoice; aviso = null; $('instalar').hidden = true; };
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && !standalone) { $('ios').hidden = false; $('apk').hidden = true; $('apk-ver').hidden = true; }
+}
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>

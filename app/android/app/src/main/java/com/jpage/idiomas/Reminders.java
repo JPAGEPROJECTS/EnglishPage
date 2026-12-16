@@ -119,10 +119,10 @@ public class Reminders extends BroadcastReceiver {
 
     static String rachas(Stats s) {
         StringBuilder sb = new StringBuilder();
-        if (s.it.racha > 0 && !s.it.hoyActivo) sb.append("🇮🇹 Italiano: ").append(s.it.racha).append(s.it.racha == 1 ? " día" : " días");
+        if (s.it.racha > 0 && !s.it.hoyActivo) sb.append("Italiano: ").append(s.it.racha).append(s.it.racha == 1 ? " día" : " días");
         if (s.eng.racha > 0 && !s.eng.hoyActivo) {
             if (sb.length() > 0) sb.append(" · ");
-            sb.append("🇬🇧 Inglés: ").append(s.eng.racha).append(s.eng.racha == 1 ? " día" : " días");
+            sb.append("Inglés: ").append(s.eng.racha).append(s.eng.racha == 1 ? " día" : " días");
         }
         return sb.toString();
     }
@@ -145,7 +145,7 @@ public class Reminders extends BroadcastReceiver {
                 rachas(s) + ". Unos minutos hoy bastan para que siga creciendo." + repaso, rutaSugerida(s));
         } else if (!s.algoHoy()) {
             String[] frases = {
-                "📚 ¿5 minutos de idiomas hoy?", "🗣️ Hoy es buen día para practicar", "✨ Un poquito cada día hace la diferencia"
+                "¿5 minutos de idiomas hoy?", "Hoy es buen día para practicar", "Un poquito cada día hace la diferencia"
             };
             String t = frases[Calendar.getInstance().get(Calendar.DAY_OF_YEAR) % frases.length];
             mostrar(ctx, ID_DIARIO, CH_RECORDATORIO, t,
@@ -163,16 +163,16 @@ public class Reminders extends BroadcastReceiver {
         int cong = Math.min(s.it.racha > 0 && !s.it.hoyActivo ? s.it.congeladores : 9,
                             s.eng.racha > 0 && !s.eng.hoyActivo ? s.eng.congeladores : 9);
         String extra = cong > 0
-            ? " Si no, se gastará un congelador ❄️ (te quedan " + cong + ")."
-            : " ¡Ya no te quedan congeladores ❄️, la racha volvería a 0!";
-        mostrar(ctx, ID_TARDE, CH_RECORDATORIO, "⏰ Últimas horas para tu racha", rachas(s) + "." + extra, rutaSugerida(s));
+            ? " Si no, se gastará un congelador (te quedan " + cong + ")."
+            : " ¡Ya no te quedan congeladores: la racha volvería a 0!";
+        mostrar(ctx, ID_TARDE, CH_RECORDATORIO, "Últimas horas para tu racha", rachas(s) + "." + extra, rutaSugerida(s));
     }
 
     /** Llamado cada vez que la web guarda progreso: celebra hitos nuevos de racha */
     static void revisarLogros(Context ctx, Stats s) {
         SharedPreferences p = prefs(ctx);
-        revisar(ctx, p, "it", "🇮🇹 ¡Fantastico!", "italiano", s.it.racha, "italiano/index.html");
-        revisar(ctx, p, "eng", "🇬🇧 Amazing!", "inglés", s.eng.racha, "english/index.html");
+        revisar(ctx, p, "it", "¡Fantastico!", "italiano", s.it.racha, "italiano/index.html");
+        revisar(ctx, p, "eng", "Amazing!", "inglés", s.eng.racha, "english/index.html");
     }
 
     private static void revisar(Context ctx, SharedPreferences p, String k, String titulo, String idioma, int racha, String ruta) {
@@ -182,7 +182,7 @@ public class Reminders extends BroadcastReceiver {
         if (racha < ya) { p.edit().putInt("hito_" + k, hito).apply(); return; } // racha reiniciada
         if (hito > ya) {
             p.edit().putInt("hito_" + k, hito).apply();
-            if (logros(ctx)) mostrar(ctx, ID_LOGRO, CH_LOGROS, titulo + " " + hito + " días de racha 🔥",
+            if (logros(ctx)) mostrar(ctx, ID_LOGRO, CH_LOGROS, titulo + " " + hito + " días de racha",
                 "Llevas " + racha + " días seguidos estudiando " + idioma + ". ¡Sigue así!", ruta);
         }
     }

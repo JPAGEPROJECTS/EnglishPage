@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#1d2730">
@@ -14,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="english.css">
 <style>
-  .continue { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); background: var(--verde); color: #fff; text-decoration: none; }
+  .continue { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); background: var(--verde); color: var(--on-verde); text-decoration: none; }
   .continue .ic { font-size: 1.5rem; }
   .continue div { flex: 1; }
   .continue small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: .85; }
@@ -30,7 +31,7 @@
 <div class="flag-strip"><i></i><i></i><i></i></div>
 <div class="top">
   <a href="../index.html">← Inicio</a>
-  <span class="brand">English B1→C1 🇬🇧</span>
+  <span class="brand">English B1→C1 <svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-GB"></use></svg></span>
 </div>
 
 <div class="wrap">
@@ -45,12 +46,12 @@
   <div class="stats" id="stats"></div>
   <a class="review-btn" id="review" href="review.html"></a>
 
-  <h2 class="sec">🧰 Herramientas</h2>
-  <a class="card guide-link" href="guide.html">🧭 <span><strong>Ruta a C1: plan, técnicas y recursos</strong><br><small>Cuántas horas, cómo estudiar cada habilidad, exámenes oficiales</small></span> ›</a>
-  <a class="card guide-link" href="grammar.html">🧩 <span><strong>Grammar B1 → C1</strong><br><small>Toda la gramática de nivel intermedio y avanzado en una página</small></span> ›</a>
-  <a class="card guide-link" href="verbs.html">🔁 <span><strong>Verbos irregulares y tiempos</strong><br><small>Lista completa con audio y práctica</small></span> ›</a>
-  <a class="card guide-link" href="writing.html">✍️ <span><strong>Writing lab</strong><br><small>Estructuras de emails, essays y reports, conectores y plantillas</small></span> ›</a>
-  <a class="card guide-link" href="speaking.html">🎤 <span><strong>Speaking lab</strong><br><small>Temas de conversación, frases para ganar tiempo y práctica con micrófono</small></span> ›</a>
+  <h2 class="sec"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg> Herramientas</h2>
+  <a class="card guide-link" href="guide.html"><svg class="ico" aria-hidden="true"><use href="#i-compass"></use></svg> <span><strong>Ruta a C1: plan, técnicas y recursos</strong><br><small>Cuántas horas, cómo estudiar cada habilidad, exámenes oficiales</small></span> ›</a>
+  <a class="card guide-link" href="grammar.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"></use></svg> <span><strong>Grammar B1 → C1</strong><br><small>Toda la gramática de nivel intermedio y avanzado en una página</small></span> ›</a>
+  <a class="card guide-link" href="verbs.html"><svg class="ico" aria-hidden="true"><use href="#i-repeat"></use></svg> <span><strong>Verbos irregulares y tiempos</strong><br><small>Lista completa con audio y práctica</small></span> ›</a>
+  <a class="card guide-link" href="writing.html"><svg class="ico" aria-hidden="true"><use href="#i-pen-line"></use></svg> <span><strong>Writing lab</strong><br><small>Estructuras de emails, essays y reports, conectores y plantillas</small></span> ›</a>
+  <a class="card guide-link" href="speaking.html"><svg class="ico" aria-hidden="true"><use href="#i-mic"></use></svg> <span><strong>Speaking lab</strong><br><small>Temas de conversación, frases para ganar tiempo y práctica con micrófono</small></span> ›</a>
 
   <div class="lesson-list" id="list"></div>
 </div>

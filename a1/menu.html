@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#1d2730">
+<meta name="theme-color" content="#221d17">
 <link rel="icon" type="image/png" href="../icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,11 +15,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
-  :root { --nivel: var(--green); --nivel-soft: #e6f8ef; --nivel-border: #c8f5e0; }
+  :root { --nivel: var(--green); --nivel-soft: var(--ok-soft); --nivel-border: var(--ok-line); }
   .wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 56px; }
   .back { display: inline-flex; font-size: 13px; font-weight: 800; color: var(--muted); text-decoration: none; margin-bottom: 18px; }
   .head { display: flex; align-items: center; gap: 14px; }
-  .badge { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; background: var(--nivel); color: #fff; width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .badge { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; background: var(--nivel); color: var(--on-ink); width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .kick { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
   .head h1 { font-family: 'Baloo 2', cursive; font-size: 1.9rem; font-weight: 800; line-height: 1.05; }
   .desc { color: var(--muted); font-weight: 600; margin-top: 10px; line-height: 1.5; }
@@ -27,7 +28,7 @@
   .progress-top b { color: var(--nivel); font-family: 'Baloo 2', cursive; font-size: 1rem; }
   .bar { height: 10px; border-radius: 99px; background: var(--border); overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--nivel); border-radius: 99px; transition: width .4s; }
-  .continue { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--nivel); color: #fff; text-decoration: none; }
+  .continue { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--nivel); color: var(--on-ink); text-decoration: none; }
   .continue .ic { font-size: 1.6rem; }
   .continue div { flex: 1; }
   .continue small { display: block; font-size: 12px; font-weight: 700; opacity: .85; text-transform: uppercase; letter-spacing: 1px; }
@@ -39,20 +40,20 @@
   .item:hover { transform: translateX(4px); border-color: var(--nivel); }
   .num { font-family: 'Baloo 2', cursive; font-weight: 800; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--nivel-soft); color: var(--nivel); font-size: 1.05rem; }
   .item.done { background: var(--nivel-soft); border-color: var(--nivel-border); }
-  .item.done .num { background: var(--nivel); color: #fff; }
-  .item.next { border-color: var(--nivel); box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+  .item.done .num { background: var(--nivel); color: var(--on-ink); }
+  .item.next { border-color: var(--nivel);  }
   .info { flex: 1; min-width: 0; }
   .title { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.05rem; }
   .sub { font-size: 12px; color: var(--muted); font-weight: 600; }
   .status { font-size: 1.1rem; flex-shrink: 0; }
-  .tag-next { font-size: 11px; font-weight: 800; color: #fff; background: var(--nivel); padding: 3px 8px; border-radius: 99px; }
-  .tools .num { background: #fff8e8; font-size: 1.3rem; }
-  .how { margin-top: 26px; background: #fff8e8; border: 2px solid #f5dfa0; border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.6; }
+  .tag-next { font-size: 11px; font-weight: 800; color: var(--on-ink); background: var(--nivel); padding: 3px 8px; border-radius: 99px; }
+  .tools .num { background: var(--note-soft); font-size: 1.3rem; }
+  .how { margin-top: 26px; background: var(--note-soft); border: 2px solid var(--note-line); border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.6; }
   .how ol { padding-left: 20px; margin-top: 6px; }
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-title">🌟 Inglés en Familia</div></div>
+<div class="topbar"><div class="topbar-title"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"></use></svg> Inglés en Familia</div></div>
 
 <div class="wrap">
   <a class="back" href="../ingles.html">← Inglés en Familia</a>
@@ -69,21 +70,21 @@
     <a class="continue" id="continue"></a>
   </div>
 
-  <h2 class="sec">📚 Clases <small id="count"></small></h2>
+  <h2 class="sec"><svg class="ico" aria-hidden="true"><use href="#i-library-big"></use></svg> Clases <small id="count"></small></h2>
   <div class="list" id="lista"></div>
 
-  <h2 class="sec">🧰 Para practicar más</h2>
+  <h2 class="sec"><svg class="ico" aria-hidden="true"><use href="#i-wrench"></use></svg> Para practicar más</h2>
   <div class="list tools" id="tools"></div>
 
   <div id="nextlevel"></div>
 
   <div class="how">
-    <strong>💡 Cómo seguir el curso:</strong>
+    <strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg> Cómo seguir el curso:</strong>
     <ol>
       <li>Hagan <strong>una clase por semana</strong>, en orden. Cada clase tiene 7 pasos: bienvenida, vocabulario, frases, gramática, juegos, práctica y tarea.</li>
       <li>Durante la semana, repasen con el <strong>vocabulario</strong> y hagan la tarea.</li>
       <li>Si algo no queda claro, búsquenlo en la <strong>gramática básica</strong>.</li>
-      <li>La clase se marca ✅ al aprobar su mini test o al llegar a la tarea.</li>
+      <li>La clase se marca <svg class="ico" aria-hidden="true"><use href="#i-circle-check"></use></svg> al aprobar su mini test o al llegar a la tarea.</li>
     </ol>
   </div>
 </div>

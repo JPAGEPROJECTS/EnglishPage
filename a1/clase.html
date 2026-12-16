@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
-<meta name="theme-color" content="#1d2730">
+<meta name="theme-color" content="#221d17">
 <link rel="icon" type="image/png" href="../icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,15 +16,15 @@
 <link rel="stylesheet" href="../styles.css">
 <style>
   .say {
-    border: none; background: #e6f0ff; color: var(--blue); width: 34px; height: 34px; border-radius: 50%;
+    border: none; background: var(--blue-soft); color: var(--blue); width: 34px; height: 34px; border-radius: 50%;
     cursor: pointer; font-size: 13px; flex-shrink: 0; margin-left: auto;
   }
-  .say:hover { background: var(--blue); color: #fff; }
+  .say:hover { background: var(--blue); color: var(--on-ink); }
   .vocab-card { position: relative; }
   .vocab-card .say { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; font-size: 11px; }
   .phrase-card { align-items: center; }
   .tip-box {
-    background: #fff8e8; border: 2px solid #f5dfa0; border-radius: 16px; padding: 14px 16px;
+    background: var(--note-soft); border: 2px solid var(--note-line); border-radius: 16px; padding: 14px 16px;
     font-size: 14px; line-height: 1.6; margin: 6px 0 20px;
   }
   .quiz-q { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
@@ -31,11 +32,11 @@
   .quiz-opts { display: grid; gap: 8px; }
   .quiz-opts button {
     font: inherit; font-weight: 700; text-align: left; padding: 10px 14px; border-radius: 12px; cursor: pointer;
-    border: 2px solid var(--border); background: #fff; color: var(--text);
+    border: 2px solid var(--border); background: var(--card); color: var(--text);
   }
   .quiz-opts button.sel { border-color: var(--blue); }
-  .quiz-opts button.ok { border-color: var(--green); background: #f0fff8; }
-  .quiz-opts button.bad { border-color: var(--pink); background: #fff0f6; }
+  .quiz-opts button.ok { border-color: var(--green); background: var(--ok-soft); }
+  .quiz-opts button.bad { border-color: var(--pink); background: var(--bad-soft); }
   .quiz-result { text-align: center; font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 800; margin: 10px 0; display: none; }
   .grammar-box { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 16px; font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
   .grammar-box p { margin: 8px 0; }
@@ -51,9 +52,9 @@
   .age-grid { display: grid; gap: 8px; }
   .age-card { background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
   .age-card b { display: block; font-family: 'Baloo 2', cursive; font-size: 1rem; margin-bottom: 2px; }
-  .fact-box { background: #f0f4ff; border: 2px solid #c8deff; border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.6; margin: 18px 0; }
+  .fact-box { background: var(--blue-soft); border: 2px solid var(--blue-line); border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.6; margin: 18px 0; }
   .practica-link { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 14px 16px; border-radius: 16px;
-    background: #f0f4ff; border: 2px solid #c8deff; text-decoration: none; color: var(--text); }
+    background: var(--blue-soft); border: 2px solid var(--blue-line); text-decoration: none; color: var(--text); }
   .practica-link span { font-size: 1.5rem; }
   .practica-link div { flex: 1; }
   .practica-link small { display: block; color: var(--muted); font-weight: 600; }
@@ -87,10 +88,10 @@
 <div class="section" id="sec1">
   <div class="timer-bar"><div class="timer-fill" style="width:20%"></div></div>
   <div class="section-label">Parte 1 · Vocabulario</div>
-  <h2 class="section-h">Las palabras de hoy 📚</h2>
+  <h2 class="section-h">Las palabras de hoy <svg class="ico" aria-hidden="true"><use href="#i-library-big"></use></svg></h2>
   <p class="section-desc">Toca cada tarjeta para ver la traducción y escuchar cómo suena. Repitan juntos en voz alta.</p>
   <div class="vocab-grid" id="vocab"></div>
-  <p class="vocab-hint">👆 Toca la tarjeta para ver la traducción · ▶ para escuchar</p>
+  <p class="vocab-hint"><svg class="ico" aria-hidden="true"><use href="#i-pointer"></use></svg> Toca la tarjeta para ver la traducción · <svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg> para escuchar</p>
   <div class="btn-row">
     <button class="btn btn-ghost" onclick="goTo(0)">← Atrás</button>
     <button class="btn btn-primary" onclick="goTo(2)">Siguiente: Frases →</button>
@@ -101,7 +102,7 @@
 <div class="section" id="sec2">
   <div class="timer-bar"><div class="timer-fill" style="width:40%"></div></div>
   <div class="section-label">Parte 2 · Frases</div>
-  <h2 class="section-h">Frases para usar 🗣️</h2>
+  <h2 class="section-h">Frases para usar <svg class="ico" aria-hidden="true"><use href="#i-speech"></use></svg></h2>
   <p class="section-desc">Escuchen cada frase y repítanla. Luego cada uno la dice con sus propios datos.</p>
   <div class="phrase-list" id="phrases"></div>
   <div class="tip-box" id="tip"></div>
@@ -115,18 +116,18 @@
 <div class="section" id="sec3">
   <div class="timer-bar"><div class="timer-fill" style="width:45%"></div></div>
   <div class="section-label">Parte 3 · Gramática y más</div>
-  <h2 class="section-h" id="g-title">Gramática fácil 🧩</h2>
+  <h2 class="section-h" id="g-title">Gramática fácil <svg class="ico" aria-hidden="true"><use href="#i-puzzle"></use></svg></h2>
   <div class="grammar-box" id="g-body"></div>
-  <h3 class="sub-h">⭐ Palabras extra</h3>
+  <h3 class="sub-h"><svg class="ico" aria-hidden="true"><use href="#i-star"></use></svg> Palabras extra</h3>
   <div class="vocab-grid" id="more"></div>
-  <h3 class="sub-h">🚫 Errores típicos</h3>
+  <h3 class="sub-h"><svg class="ico" aria-hidden="true"><use href="#i-ban"></use></svg> Errores típicos</h3>
   <div id="errores"></div>
-  <h3 class="sub-h">👨‍👩‍👦‍👦 Cómo practicar según la edad</h3>
+  <h3 class="sub-h"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg> Cómo practicar según la edad</h3>
   <div class="age-grid" id="ages"></div>
   <div class="fact-box" id="fact"></div>
   <div class="btn-row">
     <button class="btn btn-ghost" onclick="goTo(2)">← Atrás</button>
-    <button class="btn btn-primary" onclick="goTo(4)">Siguiente: ¡Juegos! 🎮 →</button>
+    <button class="btn btn-primary" onclick="goTo(4)">Siguiente: ¡Juegos! <svg class="ico" aria-hidden="true"><use href="#i-gamepad-2"></use></svg> →</button>
   </div>
 </div>
 
@@ -134,7 +135,7 @@
 <div class="section" id="sec4">
   <div class="timer-bar"><div class="timer-fill" style="width:60%"></div></div>
   <div class="section-label">Parte 4 · Juegos</div>
-  <h2 class="section-h">🎮 ¡Juego familiar!</h2>
+  <h2 class="section-h"><svg class="ico" aria-hidden="true"><use href="#i-gamepad-2"></use></svg> ¡Juego familiar!</h2>
   <p class="section-desc">Practiquen jugando. El que ría más aprende más.</p>
   <div id="games"></div>
   <div class="btn-row">
@@ -147,13 +148,13 @@
 <div class="section" id="sec5">
   <div class="timer-bar"><div class="timer-fill" style="width:80%"></div></div>
   <div class="section-label">Parte 5 · Práctica</div>
-  <h2 class="section-h">Role play + mini test 📝</h2>
+  <h2 class="section-h">Role play + mini test <svg class="ico" aria-hidden="true"><use href="#i-notebook-pen"></use></svg></h2>
   <div class="practice-card" style="border-color:var(--purple); margin-bottom:20px;">
     <h4 id="rp-title"></h4>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6">Practiquen en parejas y luego cambien de papel. Toquen ▶ para escuchar.</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6">Practiquen en parejas y luego cambien de papel. Toquen <svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg> para escuchar.</p>
     <ul id="roleplay"></ul>
   </div>
-  <h3 style="font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;margin-bottom:12px;">✅ Mini test</h3>
+  <h3 style="font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;margin-bottom:12px;"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"></use></svg> Mini test</h3>
   <div id="quiz"></div>
   <div class="quiz-result" id="quiz-result"></div>
   <div class="btn-row">
@@ -167,16 +168,16 @@
 <div class="section" id="sec6">
   <div class="timer-bar"><div class="timer-fill" style="width:100%"></div></div>
   <div class="section-label">Cierre</div>
-  <h2 class="section-h">Tarea de la semana 🏠</h2>
+  <h2 class="section-h">Tarea de la semana <svg class="ico" aria-hidden="true"><use href="#i-house"></use></svg></h2>
   <div class="hw-grid" id="homework"></div>
   <a class="practica-link" id="practica" style="display:none"></a>
   <div class="links-row">
-    <a href="../palabras.html" id="lk-vocab">📖 Vocabulario</a>
-    <a href="../gramatica-ingles.html">🧩 Gramática</a>
-    <a href="../guia-ingles.html">💡 Guía</a>
+    <a href="../palabras.html" id="lk-vocab"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg> Vocabulario</a>
+    <a href="../gramatica-ingles.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"></use></svg> Gramática</a>
+    <a href="../guia-ingles.html"><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg> Guía</a>
   </div>
   <div class="congrats">
-    <div style="margin-bottom:12px">🎉 <span class="confetti-emoji">⭐</span> 🎉</div>
+    <div style="margin-bottom:12px"><svg class="ico" aria-hidden="true"><use href="#i-party-popper"></use></svg> <span class="confetti-emoji"><svg class="ico" aria-hidden="true"><use href="#i-star"></use></svg></span> <svg class="ico" aria-hidden="true"><use href="#i-party-popper"></use></svg></div>
     <div style="font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;margin-bottom:6px" id="c-title"></div>
     <p style="font-size:14px;color:var(--muted);max-width:400px;margin:0 auto;line-height:1.6" id="c-text"></p>
   </div>

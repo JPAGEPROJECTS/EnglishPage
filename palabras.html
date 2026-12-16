@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1d2730">
+<meta name="theme-color" content="#221d17">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,8 +23,8 @@
     background: var(--card); border: 2.5px solid var(--border); font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.1rem;
   }
   .lv-switch a small { display: block; font-family: 'Nunito', sans-serif; font-size: 12px; color: var(--muted); }
-  .lv-switch a.on { border-color: var(--green); background: #f0fff8; }
-  .lv-switch a.on.a2 { border-color: var(--blue); background: #f2f7ff; }
+  .lv-switch a.on { border-color: var(--green); background: var(--ok-soft); }
+  .lv-switch a.on.a2 { border-color: var(--blue); background: var(--blue-soft); }
   .search {
     font: inherit; font-weight: 600; width: 100%; padding: 12px 16px; border-radius: 14px;
     border: 2.5px solid var(--border); background: var(--card); color: var(--text);
@@ -33,7 +34,7 @@
   .tools span { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--muted); }
   .cats { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; padding-bottom: 4px; scrollbar-width: none; }
   .cats button { flex-shrink: 0; font: inherit; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 99px; border: 2px solid var(--border); background: var(--card); cursor: pointer; color: var(--text); }
-  .cats button.on { background: var(--text); color: #fff; border-color: var(--text); }
+  .cats button.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
   .cat-title { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 800; margin: 26px 0 10px; }
   .w { background: var(--card); border: 2.5px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 10px; }
   .w-top { display: flex; align-items: center; gap: 12px; }
@@ -44,32 +45,32 @@
   .ex { margin-top: 10px; background: var(--bg); border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; }
   .ex-en { font-weight: 800; font-style: italic; }
   .ex-es { font-size: 13px; color: var(--muted); font-weight: 600; }
-  .say { border: none; background: #e6f0ff; color: var(--blue); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 13px; flex-shrink: 0; }
+  .say { border: none; background: var(--blue-soft); color: var(--blue); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 13px; flex-shrink: 0; }
   .ex .say { width: 30px; height: 30px; font-size: 11px; }
-  .say:hover { background: var(--blue); color: #fff; }
+  .say:hover { background: var(--blue); color: var(--on-ink); }
   .hide-es .w-es, .hide-es .ex-es { filter: blur(5px); cursor: pointer; }
   .hide-es .w.reveal .w-es, .hide-es .w.reveal .ex-es { filter: none; }
-  .tip { background: #fff8e8; border: 2px solid #f5dfa0; border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.6; margin-top: 24px; }
+  .tip { background: var(--note-soft); border: 2px solid var(--note-line); border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.6; margin-top: 24px; }
   .empty { display: none; text-align: center; color: var(--muted); padding: 30px 0; font-weight: 700; }
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-title">🌟 Inglés en Familia</div></div>
+<div class="topbar"><div class="topbar-title"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"></use></svg> Inglés en Familia</div></div>
 <div class="wrap">
   <a class="back" href="ingles.html">← Niveles de inglés</a>
   <div style="text-align:center"><span class="hero-tag" id="tag"></span></div>
-  <h1 class="big" style="text-align:center">Our <span>words</span> 📖</h1>
-  <p class="hero-sub">Las palabras más útiles del nivel, cada una con su pronunciación y un ejemplo para usarla. Toquen ▶ para escuchar.</p>
+  <h1 class="big" style="text-align:center">Our <span>words</span> <svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg></h1>
+  <p class="hero-sub">Las palabras más útiles del nivel, cada una con su pronunciación y un ejemplo para usarla. Toquen <svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg> para escuchar.</p>
 
   <div class="lv-switch" id="switch"></div>
-  <input class="search" id="search" type="search" placeholder="🔍 Buscar en inglés o español…" autocomplete="off">
-  <div class="tools"><button id="toggle">🙈 Ocultar español</button><span id="count"></span></div>
+  <input class="search" id="search" type="search" placeholder="Buscar en inglés o español…" autocomplete="off">
+  <div class="tools"><button id="toggle"><svg class="ico" aria-hidden="true"><use href="#i-eye-off"></use></svg> Ocultar español</button><span id="count"></span></div>
   <div class="cats" id="cats"></div>
 
   <div id="list"></div>
-  <div class="empty" id="empty">No encontramos esa palabra 🤔</div>
+  <div class="empty" id="empty">No encontramos esa palabra <svg class="ico" aria-hidden="true"><use href="#i-message-circle-question"></use></svg></div>
 
-  <div class="tip"><strong>💡 Cómo usar esta lista en familia:</strong> cada día elijan una categoría. Lean las palabras en voz alta, repitan los ejemplos y luego activen <em>“Ocultar español”</em> para ver quién se acuerda de más. Toquen una palabra para revelar su traducción.</div>
+  <div class="tip"><strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg> Cómo usar esta lista en familia:</strong> cada día elijan una categoría. Lean las palabras en voz alta, repitan los ejemplos y luego activen <em>“Ocultar español”</em> para ver quién se acuerda de más. Toquen una palabra para revelar su traducción.</div>
 </div>
 
 <script src="palabras.js"></script>

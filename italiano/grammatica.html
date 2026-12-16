@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#1d2730">
@@ -17,7 +18,7 @@
   .search { font: inherit; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); margin-top: 16px; }
   .bar2 { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
   .bar2 button { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 99px; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); }
-  .bar2 button.on { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .bar2 button.on { background: var(--verde); border-color: var(--verde); color: var(--on-verde); }
   .bar2 .count { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
   .gstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
   .gstats div { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; font-size: 12px; color: var(--muted); font-weight: 600; }
@@ -28,7 +29,7 @@
   details.topic > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
   details.topic > summary::-webkit-details-marker { display: none; }
   .t-ico { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; background: var(--verde-soft); color: var(--verde); }
-  .t-ico.done { background: var(--verde); color: #fff; font-size: 15px; }
+  .t-ico.done { background: var(--verde); color: var(--on-verde); font-size: 15px; }
   .t-main { flex: 1; min-width: 0; }
   .t-main b { display: block; }
   .t-main small { color: var(--muted); font-size: 13px; }
@@ -65,30 +66,30 @@
 <div class="flag-strip"><i></i><i></i><i></i></div>
 <div class="top">
   <a href="index.html">← Clases</a>
-  <span class="brand">Italiano 🇮🇹</span>
+  <span class="brand">Italiano <svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-IT"></use></svg></span>
 </div>
 
 <div class="wrap" id="inicio">
   <div class="kicker">Consulta completa · A1 → B1</div>
   <h1>Grammatica <em>completa</em></h1>
-  <p class="lead">Toda la gramática italiana que necesitas, explicada en español y comparada con lo que ya sabes. Cada tema tiene tablas, ejemplos con audio ▶ y mini ejercicios. Toca un tema para abrirlo.</p>
+  <p class="lead">Toda la gramática italiana que necesitas, explicada en español y comparada con lo que ya sabes. Cada tema tiene tablas, ejemplos con audio <svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg> y mini ejercicios. Toca un tema para abrirlo.</p>
 
   <div class="gstats" id="gstats"></div>
 
-  <input class="search" id="search" type="search" placeholder="🔍 Buscar: congiuntivo, ne, preposiciones, piacere…" autocomplete="off">
+  <input class="search" id="search" type="search" placeholder="Buscar: congiuntivo, ne, preposiciones, piacere…" autocomplete="off">
   <div class="bar2" id="levels">
     <button data-l="all" class="on">Todos</button><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button>
     <span class="count" id="count"></span>
   </div>
   <div class="bar2">
-    <button id="open-all">📖 Abrir todo</button><button id="close-all">📕 Cerrar todo</button>
+    <button id="open-all"><svg class="ico" aria-hidden="true"><use href="#i-book-open"></use></svg> Abrir todo</button><button id="close-all"><svg class="ico" aria-hidden="true"><use href="#i-book"></use></svg> Cerrar todo</button>
   </div>
 
   <div id="list"></div>
   <div class="empty" id="empty">No hay temas con esa búsqueda.</div>
 
   <div class="card tip" style="margin-top:24px">
-    <strong>💡 Cómo estudiar la gramática:</strong> no la leas de corrido. Abre un tema, escucha los ejemplos y repítelos en voz alta, haz los ejercicios y luego <strong>inventa 3 frases tuyas</strong> con esa regla. Cuando aciertes todos los ejercicios del tema, se marca con ✓. Para los verbos, usa también <a href="coniuga.html" style="color:var(--verde);font-weight:700">la práctica de verbos</a>.
+    <strong><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"></use></svg> Cómo estudiar la gramática:</strong> no la leas de corrido. Abre un tema, escucha los ejemplos y repítelos en voz alta, haz los ejercicios y luego <strong>inventa 3 frases tuyas</strong> con esa regla. Cuando aciertes todos los ejercicios del tema, se marca con ✓. Para los verbos, usa también <a href="coniuga.html" style="color:var(--verde);font-weight:700">la práctica de verbos</a>.
   </div>
   <div class="btn-row">
     <a class="btn ghost" href="index.html">← Volver a las clases</a>

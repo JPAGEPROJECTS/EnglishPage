@@ -1,37 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Widget "Racha" (2×2): racha de italiano e inglés y estado de hoy. Sin emojis: iconos vectoriales. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/raiz"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:gravity="center"
-    android:padding="12dp" android:background="@drawable/widget_bg">
+    android:orientation="vertical"
+    android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="12dp" android:paddingBottom="12dp"
+    android:background="@drawable/widget_bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="14dp" android:layout_height="14dp"
+            android:src="@drawable/ic_w_flame" android:tint="#FFEC8A5E" android:importantForAccessibility="no" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="6dp" android:text="RACHA" android:letterSpacing="0.12"
+            android:textSize="11sp" android:fontFamily="sans-serif-medium" android:textColor="#FFA99F90" />
+    </LinearLayout>
 
     <LinearLayout android:id="@+id/fila_it"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="4dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="🇮🇹" android:textSize="20sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="🔥" android:textSize="18sp" android:layout_marginStart="6dp" />
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="24dp" android:layout_height="16dp"
+            android:src="@drawable/flag_it" android:contentDescription="Italiano" />
         <TextView android:id="@+id/it_racha" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:text="0" android:textSize="26sp" android:textStyle="bold" android:textColor="#FFFFFFFF" android:layout_marginStart="4dp" />
-        <TextView android:id="@+id/it_estado" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="" android:textSize="16sp" android:textColor="#FF69DB7C" />
+            android:layout_marginStart="10dp" android:text="0" android:textSize="30sp" android:fontFamily="serif"
+            android:textStyle="bold" android:textColor="#FFF3ECE1" android:includeFontPadding="false" />
+        <ImageView android:id="@+id/it_estado" android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/ic_w_check" android:tint="#FF5CC28E" android:visibility="invisible" />
     </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1FF3ECE1" />
 
     <LinearLayout android:id="@+id/fila_eng"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="4dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="🇬🇧" android:textSize="20sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="🔥" android:textSize="18sp" android:layout_marginStart="6dp" />
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="24dp" android:layout_height="16dp"
+            android:src="@drawable/flag_gb" android:contentDescription="English" />
         <TextView android:id="@+id/eng_racha" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:text="0" android:textSize="26sp" android:textStyle="bold" android:textColor="#FFFFFFFF" android:layout_marginStart="4dp" />
-        <TextView android:id="@+id/eng_estado" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="" android:textSize="16sp" android:textColor="#FF69DB7C" />
+            android:layout_marginStart="10dp" android:text="0" android:textSize="30sp" android:fontFamily="serif"
+            android:textStyle="bold" android:textColor="#FFF3ECE1" android:includeFontPadding="false" />
+        <ImageView android:id="@+id/eng_estado" android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/ic_w_check" android:tint="#FF5CC28E" android:visibility="invisible" />
     </LinearLayout>
 
     <TextView android:id="@+id/pie" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center" android:text="Racha 🔥" android:textSize="12sp" android:textStyle="bold"
-        android:textColor="#FFFFA94D" android:maxLines="1" android:ellipsize="end" />
+        android:text="Empieza hoy" android:textSize="12sp" android:fontFamily="sans-serif-medium"
+        android:textColor="#FFA99F90" android:maxLines="1" android:ellipsize="end" />
 </LinearLayout>

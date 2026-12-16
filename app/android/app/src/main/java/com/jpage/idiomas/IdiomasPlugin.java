@@ -337,9 +337,9 @@ public class IdiomasPlugin extends Plugin {
     public void testNotification(PluginCall call) {
         Stats s = Stats.cargar(getContext());
         String texto = s.mejorRacha() > 0
-            ? "Así se verán tus avisos. Racha actual: 🇮🇹 " + s.it.racha + " · 🇬🇧 " + s.eng.racha + "."
+            ? "Así se verán tus avisos. Racha actual: italiano " + s.it.racha + " · inglés " + s.eng.racha + "."
             : "Así se verán tus avisos para no perder la racha.";
-        Reminders.mostrar(getContext(), Reminders.ID_PRUEBA, Reminders.CH_RECORDATORIO, "🔔 ¡Las notificaciones funcionan!", texto, "app-ajustes.html");
+        Reminders.mostrar(getContext(), Reminders.ID_PRUEBA, Reminders.CH_RECORDATORIO, "¡Las notificaciones funcionan!", texto, "app-ajustes.html");
         JSObject r = new JSObject();
         r.put("permission", Reminders.permiso(getContext()));
         call.resolve(r);

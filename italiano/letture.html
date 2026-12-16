@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#1d2730">
@@ -16,7 +17,7 @@
 <style>
   .level-switch { display: flex; gap: 8px; margin-top: 18px; }
   .level-switch a { flex: 1; text-align: center; text-decoration: none; font-weight: 700; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); }
-  .level-switch a.on { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .level-switch a.on { background: var(--verde); border-color: var(--verde); color: var(--on-verde); }
   .type { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--oro-soft); color: var(--oro); }
   .reading { font-size: 1.05rem; line-height: 1.75; }
   .reading p { margin: 0 0 12px; }
@@ -32,7 +33,7 @@
 <div class="flag-strip"><i></i><i></i><i></i></div>
 <div class="top">
   <a href="index.html" id="back">← Clases</a>
-  <span class="brand">Italiano 🇮🇹</span>
+  <span class="brand">Italiano <svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-IT"></use></svg></span>
 </div>
 
 <div class="wrap" id="app"></div>
