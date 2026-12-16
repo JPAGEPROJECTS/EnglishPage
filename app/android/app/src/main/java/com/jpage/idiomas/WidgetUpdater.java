@@ -23,6 +23,7 @@ public class WidgetUpdater {
         Stats s = Stats.cargar(ctx);
         for (int id : m.getAppWidgetIds(new ComponentName(ctx, WidgetSmall.class))) m.updateAppWidget(id, pequeno(ctx, s));
         for (int id : m.getAppWidgetIds(new ComponentName(ctx, WidgetWide.class))) m.updateAppWidget(id, grande(ctx, s));
+        WidgetWords.actualizar(ctx);
     }
 
     // Colores de res/values(-night)/colors_widget.xml: siguen el tema claro/oscuro del teléfono

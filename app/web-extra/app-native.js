@@ -156,12 +156,45 @@
   const leer = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } };
   const fechasRepaso = k => Object.values(leer(k, {})).map(c => c && c.due).filter(Boolean);
   const cuenta = k => Object.values(leer(k, {})).filter(Boolean).length;
+
+  // Vocabulario con ejemplos (italiano/parole.js y english/words.js) para el widget "Palabras".
+  const BASE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : './';
+  const vocab = { it: null, eng: null };
+  const cargarVocab = (l, archivo) => fetch(BASE + archivo).then(r => r.text())
+    .then(t => {
+      const P = new Function(t + ';return PAROLE;')();
+      const m = new Map(), lista = [];
+      Object.keys(P).forEach(nivel => (P[nivel] || []).forEach(c => (c.words || []).forEach(w => {
+        m.set(String(w[0]).trim().toLowerCase(), w); if (nivel === Object.keys(P)[0]) lista.push(w);
+      })));
+      vocab[l] = { m, lista };
+    }).catch(() => {});
+  // Palabras en repaso (con su fecha) y, si no hay, unas cuantas "del día" para que el widget nunca quede vacío.
+  function palabras(l, k) {
+    const v = vocab[l];
+    const item = (w, due) => {
+      const x = v && v.m.get(String(w.it || w[0]).trim().toLowerCase());
+      return { l, w: w.it || w[0], pr: w.pr || (x && x[1]) || '', es: w.es || (x && x[2]) || '',
+        ex: (x && x[3]) || '', exEs: (x && x[4]) || '', due: due || '' };
+    };
+    const rep = Object.values(leer(k, {})).filter(c => c && c.it).sort((a, b) => (a.due || '').localeCompare(b.due || ''))
+      .slice(0, 40).map(c => item(c, c.due));
+    let dia = [];
+    if (v && v.lista.length) {
+      const n = v.lista.length, h = new Date(), semilla = h.getFullYear() * 400 + h.getMonth() * 32 + h.getDate();
+      for (let i = 0; i < 8; i++) dia.push(item(v.lista[(semilla * 7 + i * 37) % n]));
+    }
+    return { rep, dia };
+  }
   let ultimo = '';
   function sincronizar(forzar) {
+    const pIt = palabras('it', 'it-srs'), pEng = palabras('eng', 'eng-srs');
     const datos = {
       it: { dias: leer('it-dias', {}), due: fechasRepaso('it-srs'), lecciones: Object.keys(leer('it-scores', {})).length },
       eng: { dias: leer('eng-dias', {}), due: fechasRepaso('eng-srs'), lecciones: Object.keys(leer('eng-scores', {})).length },
-      fam: { a1: cuenta('en-a1'), a2: cuenta('en-a2') }
+      fam: { a1: cuenta('en-a1'), a2: cuenta('en-a2') },
+      rep: pIt.rep.concat(pEng.rep),
+      dia: pIt.dia.concat(pEng.dia)
     };
     const json = JSON.stringify(datos);
     if (!forzar && json === ultimo) return;
@@ -177,6 +210,7 @@
   };
   addEventListener('load', () => {
     sincronizar(true);
+    Promise.all([cargarVocab('it', 'italiano/parole.js'), cargarVocab('eng', 'english/words.js')]).then(() => sincronizar(false));
     // La primera vez, pide permiso para los recordatorios (Android 13+)
     try {
       if (!localStorage.getItem('app-notif-pedido')) {

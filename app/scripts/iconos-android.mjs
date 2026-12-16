@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LUCIDE = path.join(APP, 'node_modules/lucide-static/icons');
 const RES = path.join(APP, 'android/app/src/main/res/drawable');
-const ICONOS = ['flame', 'check', 'hourglass', 'snowflake', 'play', 'library-big', 'timer', 'circle-dashed'];
+const ICONOS = ['flame', 'check', 'hourglass', 'snowflake', 'play', 'library-big', 'timer', 'circle-dashed', 'arrow-right', 'eye', 'book-open'];
 
 const num = (a, k) => parseFloat((a.match(new RegExp(`\\b${k}="([^"]+)"`)) || [])[1] || 0);
 function aPath(tag, a) {

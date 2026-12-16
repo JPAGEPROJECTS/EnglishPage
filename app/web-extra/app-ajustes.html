@@ -140,10 +140,11 @@
   <section>
     <h2><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"></use></svg>Widgets</h2>
     <div class="card">
-      <p>Pon tu racha en la pantalla de inicio. <b>Racha</b> (2×2) muestra los dos idiomas; <b>Resumen</b> (4×2) suma la semana, congeladores, minutos y botones para estudiar o repasar. También desde la pantalla de inicio: mantén presionado, Widgets, Idiomas.</p>
+      <p>Pon tu racha en la pantalla de inicio. <b>Racha</b> (2×2) muestra los dos idiomas; <b>Resumen</b> (4×2) suma la semana, congeladores, minutos y botones para estudiar o repasar; <b>Palabras</b> (4×2) te enseña una palabra pendiente de repaso: tócala para ver el significado y un ejemplo. También desde la pantalla de inicio: mantén presionado, Widgets, Idiomas.</p>
       <div class="botones">
         <button class="btn btn-s" id="w1"><svg class="ico" aria-hidden="true"><use href="#i-square-plus"></use></svg>Añadir widget Racha</button>
         <button class="btn btn-s" id="w2"><svg class="ico" aria-hidden="true"><use href="#i-square-plus"></use></svg>Añadir widget Resumen</button>
+        <button class="btn btn-s" id="w3"><svg class="ico" aria-hidden="true"><use href="#i-square-plus"></use></svg>Añadir widget Palabras</button>
         <div class="msg" id="msgw" role="status"></div>
       </div>
     </div>
@@ -193,6 +194,7 @@
       : aviso('msgw', 'Tu pantalla de inicio no permite añadirlo desde aquí: hazlo a mano (Widgets, Idiomas).', false));
     $('w1').onclick = () => pin('small');
     $('w2').onclick = () => pin('wide');
+    $('w3').onclick = () => pin('words');
     $('tts').onclick = () => N.openTtsSettings();
 
     N.getSummary().then(s => {

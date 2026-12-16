@@ -348,7 +348,8 @@ public class IdiomasPlugin extends Plugin {
     @PluginMethod
     public void pinWidget(PluginCall call) {
         AppWidgetManager m = AppWidgetManager.getInstance(getContext());
-        Class<?> cls = "wide".equals(call.getString("kind")) ? WidgetWide.class : WidgetSmall.class;
+        String kind = call.getString("kind", "small");
+        Class<?> cls = "wide".equals(kind) ? WidgetWide.class : "words".equals(kind) ? WidgetWords.class : WidgetSmall.class;
         boolean ok = false;
         if (m.isRequestPinAppWidgetSupported()) ok = m.requestPinAppWidget(new ComponentName(getContext(), cls), null, null);
         JSObject r = new JSObject();
