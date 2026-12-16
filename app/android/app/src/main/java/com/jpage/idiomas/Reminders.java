@@ -21,8 +21,9 @@ import java.util.Calendar;
 /** Recordatorios diarios, aviso de última hora, logros y el refresco de medianoche del widget. */
 public class Reminders extends BroadcastReceiver {
     static final String CH_RECORDATORIO = "recordatorio", CH_LOGROS = "logros";
-    static final String A_DIARIO = "com.jpage.idiomas.DIARIO", A_TARDE = "com.jpage.idiomas.TARDE", A_MEDIANOCHE = "com.jpage.idiomas.MEDIANOCHE";
-    static final int ID_DIARIO = 1, ID_TARDE = 2, ID_LOGRO = 3, ID_PRUEBA = 4;
+    static final String A_DIARIO = "com.jpage.idiomas.DIARIO", A_TARDE = "com.jpage.idiomas.TARDE", A_MEDIANOCHE = "com.jpage.idiomas.MEDIANOCHE",
+        A_INSISTIR = "com.jpage.idiomas.INSISTIR";
+    static final int ID_DIARIO = 1, ID_TARDE = 2, ID_LOGRO = 3, ID_PRUEBA = 4, ID_INSISTIR = 5;
     static final int[] HITOS = {3, 7, 14, 30, 50, 100, 150, 200, 365, 500, 1000};
 
     // ---------- Ajustes ----------
@@ -32,6 +33,10 @@ public class Reminders extends BroadcastReceiver {
     static boolean logros(Context c) { return prefs(c).getBoolean("rem_milestones", true); }
     static int hora(Context c) { return prefs(c).getInt("rem_hour", 19); }
     static int minuto(Context c) { return prefs(c).getInt("rem_min", 0); }
+    /** Insistir cada N horas mientras no hayas estudiado hoy (fuera de las horas de silencio). */
+    static boolean insistir(Context c) { return prefs(c).getBoolean("rem_insist", true); }
+    static int cadaHoras(Context c) { return Math.max(1, Math.min(12, prefs(c).getInt("rem_every", 3))); }
+    static final int SILENCIO_DESDE = 23, SILENCIO_HASTA = 8; // no molestar de 23:00 a 8:00
 
     @Override
     public void onReceive(Context ctx, Intent intent) {
@@ -41,6 +46,7 @@ public class Reminders extends BroadcastReceiver {
             case A_DIARIO: avisoDiario(ctx); break;
             case A_TARDE: avisoTarde(ctx); break;
             case A_MEDIANOCHE: WidgetUpdater.actualizarTodo(ctx); break;
+            case A_INSISTIR: prefs(ctx).edit().remove("ins_next").apply(); avisoInsistente(ctx); break;
             default: break; // BOOT_COMPLETED, actualización de la app, cambio de hora
         }
         programar(ctx);
@@ -83,6 +89,26 @@ public class Reminders extends BroadcastReceiver {
         if (tarde(ctx)) alarma(ctx, proxima(21, 30), pi(ctx, A_TARDE, 11));
         else cancelar(ctx, pi(ctx, A_TARDE, 11));
         alarma(ctx, proxima(0, 1), pi(ctx, A_MEDIANOCHE, 12));
+        programarInsistencia(ctx, false);
+    }
+
+    /** Siguiente aviso insistente: dentro de N horas; si cae en horas de silencio, a las 8:00. */
+    static void programarInsistencia(Context ctx, boolean reiniciar) {
+        SharedPreferences p = prefs(ctx);
+        PendingIntent pi = pi(ctx, A_INSISTIR, 13);
+        if (!insistir(ctx)) { cancelar(ctx, pi); p.edit().remove("ins_next").apply(); return; }
+        long ahora = System.currentTimeMillis(), guardada = p.getLong("ins_next", 0);
+        // Si ya hay uno programado en el futuro, se respeta (abrir la app no debe ir retrasándolo).
+        if (!reiniciar && guardada > ahora && guardada - ahora <= cadaHoras(ctx) * 3600_000L) { alarma(ctx, guardada, pi); return; }
+        Calendar c = Calendar.getInstance();
+        c.add(Calendar.HOUR_OF_DAY, cadaHoras(ctx));
+        int h = c.get(Calendar.HOUR_OF_DAY);
+        if (h >= SILENCIO_DESDE || h < SILENCIO_HASTA) {
+            if (h >= SILENCIO_DESDE) c.add(Calendar.DAY_OF_MONTH, 1);
+            c.set(Calendar.HOUR_OF_DAY, SILENCIO_HASTA); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0);
+        }
+        p.edit().putLong("ins_next", c.getTimeInMillis()).apply();
+        alarma(ctx, c.getTimeInMillis(), pi);
     }
 
     // ---------- Notificaciones ----------
@@ -141,7 +167,7 @@ public class Reminders extends BroadcastReceiver {
         Stats s = Stats.cargar(ctx);
         String repaso = s.pendientes() > 0 ? " Tienes " + s.pendientes() + (s.pendientes() == 1 ? " palabra" : " palabras") + " para repasar." : "";
         if (s.rachaEnRiesgo()) {
-            mostrar(ctx, ID_DIARIO, CH_RECORDATORIO, "🔥 ¡Cuida tu racha!",
+            mostrar(ctx, ID_DIARIO, CH_RECORDATORIO, "¡Cuida tu racha!",
                 rachas(s) + ". Unos minutos hoy bastan para que siga creciendo." + repaso, rutaSugerida(s));
         } else if (!s.algoHoy()) {
             String[] frases = {
@@ -151,9 +177,50 @@ public class Reminders extends BroadcastReceiver {
             mostrar(ctx, ID_DIARIO, CH_RECORDATORIO, t,
                 "Abre una clase, escucha unas frases o repasa vocabulario." + repaso, rutaSugerida(s));
         } else if (s.pendientes() >= 10) {
-            mostrar(ctx, ID_DIARIO, CH_RECORDATORIO, "📚 Repaso pendiente",
+            mostrar(ctx, ID_DIARIO, CH_RECORDATORIO, "Repaso pendiente",
                 "¡Ya estudiaste hoy! Si te sobran 3 minutos, tienes " + s.pendientes() + " palabras esperando.", rutaSugerida(s));
         }
+    }
+
+    /** Frases para rogarte que estudies. Título y texto. */
+    static final String[][] RUEGOS = {
+        {"Por favor papoi", "Unos minutitos de idiomas y te dejo en paz. Lo prometo."},
+        {"Hazlo por mí, skibidi sigma", "Un sigma no deja la racha para mañana."},
+        {"No es apropiado de un JoJo", "Un JoJo de verdad ya habría hecho su lección. ORA ORA ORA."},
+        {"Una diva nunca perdería su racha", "Las divas estudian, se hidratan y siguen brillando."},
+        {"Olha a mensagem, caraio", "Bora estudar, a racha não se cuida sozinha."},
+        {"Papoi, te lo ruego", "Estoy de rodillas. Cinco minutos nada más."},
+        {"Bro, la racha", "La racha está temblando. Haz algo."},
+        {"Mamma mia, ancora niente?", "Ni una palabra en todo el día. Il tuo italiano piange."},
+        {"Me estás ignorando, ¿verdad?", "Ya van varios avisos. La racha no se cuida sola."},
+        {"Aura -1000", "Perder la racha baja el aura. Recupérala en cinco minutos."},
+        {"Esto no es muy sigma de tu parte", "Los sigmas estudian en silencio. Te toca."},
+        {"La racha te extraña", "Te está esperando con flores. No la dejes plantada."},
+        {"Yare yare daze", "Otra vez sin estudiar. Una lección rapidita y listo."},
+        {"Eres mi villano favorito, pero estudia", "Hasta los villanos repasan vocabulario."},
+        {"Slay, pero primero la lección", "Servir aura requiere constancia. Cinco minutos."},
+        {"No me hagas esto", "He visto rachas morir por menos. Abre la app."},
+        {"POV: tu racha a punto de morir", "Y tú scrolleando. Una lección y la salvas."},
+        {"Che cosa fai?", "La tua serie è in pericolo. Andiamo."},
+        {"Bestie, la racha", "Te lo digo con cariño: estudia ya."},
+        {"Te queda poquito", "Pero hoy todavía no cuenta. Una clase y a dormir tranquilo."},
+        {"Ni el más NPC deja la racha", "Demuestra que eres el personaje principal."},
+        {"Papoi, no seas así", "Cinco minutos y te mando memes en vez de súplicas."},
+        {"Es tu momento, rey", "La corona se gana practicando. Hoy toca."},
+        {"Skibidi estudio time", "Abre la app, haz una lección y listo el pollo."},
+    };
+
+    static void avisoInsistente(Context ctx) {
+        if (!insistir(ctx)) return;
+        Stats s = Stats.cargar(ctx);
+        if (!s.rachaEnRiesgo() && s.algoHoy()) return; // ya estudiaste hoy
+        SharedPreferences p = prefs(ctx);
+        int ultimo = p.getInt("ruego_ultimo", -1), i;
+        do { i = (int) (Math.random() * RUEGOS.length); } while (i == ultimo && RUEGOS.length > 1);
+        p.edit().putInt("ruego_ultimo", i).apply();
+        String r = rachas(s);
+        String texto = RUEGOS[i][1] + (r.isEmpty() ? "" : " (" + r + ")");
+        mostrar(ctx, ID_INSISTIR, CH_RECORDATORIO, RUEGOS[i][0], texto, rutaSugerida(s));
     }
 
     static void avisoTarde(Context ctx) {

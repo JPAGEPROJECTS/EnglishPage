@@ -277,6 +277,7 @@ public class IdiomasPlugin extends Plugin {
             NotificationManagerCompat nm = NotificationManagerCompat.from(getContext());
             nm.cancel(Reminders.ID_DIARIO);
             nm.cancel(Reminders.ID_TARDE);
+            nm.cancel(Reminders.ID_INSISTIR);
         }
         call.resolve();
     }
@@ -299,13 +300,18 @@ public class IdiomasPlugin extends Plugin {
         r.put("milestones", Reminders.logros(getContext()));
         r.put("hour", Reminders.hora(getContext()));
         r.put("minute", Reminders.minuto(getContext()));
+        r.put("insist", Reminders.insistir(getContext()));
+        r.put("every", Reminders.cadaHoras(getContext()));
         r.put("permission", Reminders.permiso(getContext()));
         call.resolve(r);
     }
 
     @PluginMethod
     public void setSettings(PluginCall call) {
+        boolean cambioIntervalo = call.getInt("every", Reminders.cadaHoras(getContext())) != Reminders.cadaHoras(getContext());
         Reminders.prefs(getContext()).edit()
+            .putBoolean("rem_insist", Boolean.TRUE.equals(call.getBoolean("insist", true)))
+            .putInt("rem_every", call.getInt("every", 3))
             .putBoolean("rem_on", Boolean.TRUE.equals(call.getBoolean("enabled", true)))
             .putBoolean("rem_late", Boolean.TRUE.equals(call.getBoolean("late", true)))
             .putBoolean("rem_milestones", Boolean.TRUE.equals(call.getBoolean("milestones", true)))
@@ -313,6 +319,7 @@ public class IdiomasPlugin extends Plugin {
             .putInt("rem_min", call.getInt("minute", 0))
             .apply();
         Reminders.programar(getContext());
+        if (cambioIntervalo) Reminders.programarInsistencia(getContext(), true);
         requestNotifications(call);
     }
 
