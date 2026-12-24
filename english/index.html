@@ -43,6 +43,8 @@
 
   <div class="levels-bar" id="levels-bar"></div>
 
+  <a class="review-btn" id="train" href="train.html"><svg class="ico" aria-hidden="true"><use href="#i-dumbbell"></use></svg> <span>Entrenamiento de hoy<small id="train-sub">Sesiones cortas, misiones, conversaciones y pronunciación</small></span> ›</a>
+  <script>{ try { const j = JSON.parse(localStorage.getItem('eng-juego') || 'null'); if (j) { const d = new Date(), z = n => String(n).padStart(2, '0'); const h = (j.dias || {})[d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate())]; document.getElementById('train-sub').textContent = (h ? h.xp : 0) + ' de ' + j.meta + ' XP hoy'; } } catch (e) {} }</script>
   <div class="stats" id="stats"></div>
   <a class="review-btn" id="review" href="review.html"></a>
 

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="../icons/iconos.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#1f4fa3">
+<link rel="icon" type="image/png" href="../icons/favicon-32.png">
+<title>Entrenamiento — English</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="english.css">
+<link rel="stylesheet" href="../juego/juego.css">
+</head>
+<body>
+<div class="flag-strip"><i></i><i></i><i></i></div>
+<div class="top">
+  <a href="index.html">← Curso</a>
+  <span class="brand">English B1→C1 <svg class="ico ico-flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#f-GB"></use></svg></span>
+</div>
+<main class="wrap" id="juego"></main>
+<script src="lessons.js"></script>
+<script src="words.js"></script>
+<script src="progress.js"></script>
+<script src="../juego/escenas-en.js"></script>
+<script>window.JUEGO_CFG = { key: 'eng', lang: 'en-US', nombre: 'inglés', lessonUrl: i => `lesson.html?n=${i + 1}` };</script>
+<script src="../juego/motor.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});</script>
+</body>
+</html>

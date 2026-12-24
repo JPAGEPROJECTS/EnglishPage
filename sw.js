@@ -2,7 +2,7 @@
 // Estrategia: con internet, siempre descarga la versión más nueva (y la guarda);
 // sin internet, usa la copia guardada. Las fuentes de Google se sirven desde la copia.
 // Si agregas páginas nuevas, añádelas a ARCHIVOS y sube VERSION.
-const VERSION = 'v23';
+const VERSION = 'v24';
 const CACHE = 'idiomas-' + VERSION;
 const ARCHIVOS = [
   './',
@@ -60,7 +60,13 @@ const ARCHIVOS = [
   './italiano/progreso.js',
   './italiano/repaso.html',
   './italiano/esame.html',
-  './italiano/italiano.css'
+  './italiano/italiano.css',
+  './juego/motor.js',
+  './juego/juego.css',
+  './juego/escenas-en.js',
+  './juego/escenas-it.js',
+  './english/train.html',
+  './italiano/allenamento.html'
 ];
 
 self.addEventListener('install', e => {

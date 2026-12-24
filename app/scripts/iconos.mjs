@@ -92,7 +92,9 @@ const BANDERAS = {
 // Iconos que usan las propias páginas aunque no vengan de un emoji
 const EXTRA = ['download', 'x', 'check', 'arrow-left', 'arrow-right', 'chevron-right', 'settings', 'refresh-cw',
   'smartphone', 'flame', 'snowflake', 'timer', 'library-big', 'bell', 'layout-grid', 'info', 'circle-check',
-  'triangle-alert', 'share', 'square-plus', 'languages', 'volume-2', 'mic', 'play', 'book-open'];
+  'triangle-alert', 'share', 'square-plus', 'languages', 'volume-2', 'mic', 'play', 'book-open',
+  'dumbbell', 'turtle', 'gift', 'lock', 'rotate-ccw', 'crown', 'ear', 'message-circle', 'target', 'zap', 'star', 'trophy', 'medal', 'brain',
+  'sparkles', 'lightbulb', 'party-popper', 'briefcase', 'utensils', 'plane', 'stethoscope', 'users', 'phone', 'banknote', 'coffee', 'bed-double', 'signpost', 'pill'];
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const nombres = [...new Set([...Object.values(MAPA), ...EXTRA])].sort();

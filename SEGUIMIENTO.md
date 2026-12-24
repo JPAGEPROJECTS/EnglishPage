@@ -3,6 +3,18 @@
 Pendientes y estado de tareas abiertas. Lo más reciente arriba.
 Para publicar una versión: `cd app && node scripts/publicar.mjs`, luego commit + push a `origin/main`.
 
+## Hecho el 2026-12-24: entrenamiento diario (English e Italiano)
+
+- [x] `english/train.html` e `italiano/allenamento.html`, con motor común en `juego/`.
+- [x] Sesión diaria adaptativa (repaso, errores y contenido nuevo) con 9 tipos de ejercicio.
+- [x] XP, niveles, meta diaria, 3 misiones con cofre, combos, logros y semana contra ti mismo.
+- [x] Camino de unidades con 3 coronas, cuaderno de errores, contrarreloj y solo oído.
+- [x] Laboratorio de pronunciación y conversaciones (8 en inglés, 6 en italiano).
+- [x] Probado en Chrome sin interfaz a 390x844.
+- [ ] Probar en el teléfono la voz y el micrófono dentro de la app (la nota de pronunciación no se ha probado con voz real).
+- [ ] Revisar las frases de las conversaciones (redactadas por Claude).
+- [ ] Posible siguiente paso: mostrar XP y meta del día en los widgets.
+
 ## Hecho el 2026-12-16
 
 - [x] Rediseño sin emojis: iconos Lucide en sprite (`icons/iconos.js`, generado por `app/scripts/iconos.mjs`), hub nuevo "papel cálido con tinta terracota", tokens y modo oscuro en Family, Italiano y English.
