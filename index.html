@@ -80,6 +80,18 @@
   .dato b .ico { width: .7em; height: .7em; color: var(--accent); }
   .dato span { font-size: 13px; color: var(--muted); font-weight: 500; }
   .dato span.ok { color: var(--ok); font-weight: 600; }
+  .llama { width: .8em; height: .8em; fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+  .llama.apagada { color: var(--muted); opacity: .45; }
+  .llama.base { color: #e8700c; }
+  .llama.viva { color: #e8440c; }
+  .llama.oro { color: #d69700; }
+  .sem { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 14px 0 0; padding: 0; }
+  .sem li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .sem i { display: grid; place-items: center; width: 100%; max-width: 34px; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--line-2, var(--line)); }
+  .sem .hecho i { background: #e8700c; border-color: #e8700c; color: #fff; }
+  .sem .hoy i { border: 2px dashed #e8700c; }
+  .sem .futuro i { opacity: .5; }
+  .sem svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .dato span.warn { color: var(--warn); font-weight: 600; }
 
   /* Cursos */
@@ -165,6 +177,7 @@
     <div class="dato"><b id="r-en">0</b><span id="e-en">English</span></div>
     <div class="dato"><b id="min">0</b><span>min hoy</span></div>
   </div>
+  <ol class="sem" id="sem" aria-label="Tu semana, de lunes a domingo"></ol>
 
   <div class="update" id="update" hidden>
     <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg>
@@ -222,6 +235,8 @@
     <small id="ios" hidden>En iPhone: en Safari toca Compartir y luego “Agregar a inicio”.</small>
   </section>
 
+  <div id="apps-hueco"></div>
+
   <footer>Tu progreso se guarda solo en este dispositivo.</footer>
 </div>
 
@@ -254,7 +269,8 @@
   }
   const it = racha('it-dias'), en = racha('eng-dias');
   const pintar = (id, est, nombre) => {
-    $('r-' + id).innerHTML = icono('flame') + est.r;
+    const tono = !est.hoy ? 'apagada' : est.r >= 30 ? 'oro' : est.r >= 7 ? 'viva' : 'base';
+    $('r-' + id).innerHTML = `<svg class="llama ${tono}" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>` + est.r;
     const e = $('e-' + id);
     if (est.hoy) { e.textContent = nombre + ' · listo'; e.className = 'ok'; }
     else if (est.r > 0) { e.textContent = nombre + ' · falta hoy'; e.className = 'warn'; }
@@ -263,6 +279,17 @@
   pintar('it', it, 'Italiano');
   pintar('en', en, 'English');
   $('min').textContent = it.min + en.min;
+
+  // Semana de lunes a domingo: cuenta si estudiaste cualquiera de los dos idiomas
+  const estudiados = Object.assign({}, leer('it-dias', {}), leer('eng-dias', {}));
+  const d = new Date(), hoyK = clave(d);
+  d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+  $('sem').innerHTML = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(dia => {
+    const k = clave(d);
+    d.setDate(d.getDate() + 1);
+    const est = k in estudiados ? 'hecho' : k === hoyK ? 'hoy' : k > hoyK ? 'futuro' : '';
+    return `<li class="${est}" aria-label="${dia}: ${est === 'hecho' ? 'estudiado' : est === 'hoy' ? 'pendiente' : 'sin estudiar'}">${dia}<i>${est === 'hecho' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : ''}</i></li>`;
+  }).join('');
 
   // Progreso por curso
   const hechas = k => Object.values(leer(k, {})).filter(x => x && x.best >= 0.7).length;
@@ -287,6 +314,8 @@
   if (ios && !standalone) { $('ios').hidden = false; $('apk').hidden = true; $('apk-ver').hidden = true; }
 }
 </script>
+<script src="estandar-apps.js"></script>
+<script>window.EstandarApps?.mount(document.getElementById('apps-hueco'));</script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

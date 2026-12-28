@@ -28,3 +28,14 @@ Para publicar una versión: `cd app && node scripts/publicar.mjs`, luego commit 
 - [ ] Probar en el teléfono los tres widgets (Racha, Resumen, Palabras) y los avisos insistentes: nada de esto se ha visto en un dispositivo real.
 - [ ] Instalar una vez la APK nueva desde la web (la versión vieja no tenía el buscador de actualizaciones). Si un widget queda en blanco, quitarlo y volver a ponerlo.
 - [ ] Revisar si el aviso insistente llega a la hora en teléfonos con ahorro de batería agresivo (sin permiso de alarmas exactas usa alarmas inexactas, con hasta 15 min de margen).
+
+## 28/12/2026 — Racha visual, avisos nuevos y estándar de apps
+
+- Semana de lunes a domingo con checks: inicio, estadísticas de cada curso, widgets y notificaciones.
+- Llama rellena: gris si falta hoy; naranja, roja (7 días) u oro (30 días).
+- Metas y medallas (3 a 365 días) y celebración con la primera actividad del día.
+- El protector de racha son los congeladores que ya existían (máximo 2).
+- Avisos con llama, racha y semana; tono a elegir en Ajustes (amable, motivador, estricto, con memes). Por defecto: motivador.
+- Botón de actualizar y "Más apps nuestras" (`estandar-apps.js`, ver `C:/JPROJECTS/ESTANDAR_APK.md`).
+
+Pendiente: probar en el S25; commit y push para que GitHub Pages publique el APK y la web.

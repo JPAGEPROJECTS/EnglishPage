@@ -24,6 +24,7 @@
         <TextView android:id="@+id/it_racha" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginStart="10dp" android:text="0" android:textSize="30sp" android:fontFamily="serif"
             android:textStyle="bold" android:textColor="@color/w_text" android:includeFontPadding="false" />
+        <ImageView android:id="@+id/it_llama" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginStart="4dp" android:src="@drawable/ic_w_flame_fill" android:importantForAccessibility="no" />
         <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
             android:layout_marginStart="5dp" android:text="días" android:textSize="12sp" android:textColor="@color/w_muted" />
         <ImageView android:id="@+id/it_estado" android:layout_width="20dp" android:layout_height="20dp"
@@ -40,11 +41,43 @@
         <TextView android:id="@+id/eng_racha" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginStart="10dp" android:text="0" android:textSize="30sp" android:fontFamily="serif"
             android:textStyle="bold" android:textColor="@color/w_text" android:includeFontPadding="false" />
+        <ImageView android:id="@+id/eng_llama" android:layout_width="20dp" android:layout_height="20dp" android:layout_marginStart="4dp" android:src="@drawable/ic_w_flame_fill" android:importantForAccessibility="no" />
         <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
             android:layout_marginStart="5dp" android:text="días" android:textSize="12sp" android:textColor="@color/w_muted" />
         <ImageView android:id="@+id/eng_estado" android:layout_width="20dp" android:layout_height="20dp"
             android:src="@drawable/ic_w_check" android:tint="@color/w_ok" android:visibility="invisible" />
     </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="2dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="L" android:textSize="9sp" android:textColor="@color/w_muted" android:includeFontPadding="false" />
+            <ImageView android:id="@+id/t_d0" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="2dp" android:src="@drawable/w_day_future" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="M" android:textSize="9sp" android:textColor="@color/w_muted" android:includeFontPadding="false" />
+            <ImageView android:id="@+id/t_d1" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="2dp" android:src="@drawable/w_day_future" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="M" android:textSize="9sp" android:textColor="@color/w_muted" android:includeFontPadding="false" />
+            <ImageView android:id="@+id/t_d2" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="2dp" android:src="@drawable/w_day_future" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="J" android:textSize="9sp" android:textColor="@color/w_muted" android:includeFontPadding="false" />
+            <ImageView android:id="@+id/t_d3" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="2dp" android:src="@drawable/w_day_future" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="V" android:textSize="9sp" android:textColor="@color/w_muted" android:includeFontPadding="false" />
+            <ImageView android:id="@+id/t_d4" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="2dp" android:src="@drawable/w_day_future" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="S" android:textSize="9sp" android:textColor="@color/w_muted" android:includeFontPadding="false" />
+            <ImageView android:id="@+id/t_d5" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="2dp" android:src="@drawable/w_day_future" android:importantForAccessibility="no" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="D" android:textSize="9sp" android:textColor="@color/w_muted" android:includeFontPadding="false" />
+            <ImageView android:id="@+id/t_d6" android:layout_width="14dp" android:layout_height="14dp" android:layout_marginTop="2dp" android:src="@drawable/w_day_future" android:importantForAccessibility="no" />
+        </LinearLayout>
+        </LinearLayout>
 
     <TextView android:id="@+id/pie" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="Empieza hoy" android:textSize="12sp" android:fontFamily="sans-serif-medium"

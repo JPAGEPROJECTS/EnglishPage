@@ -26,9 +26,11 @@ public class Stats {
     public static class Curso {
         public int racha, mejor, congeladores = MAX_CONG, minutosHoy, minutosTotal, pendientes, lecciones;
         public boolean hoyActivo, empezado;
-        /** últimos 7 días (índice 6 = hoy): minutos, o -1 si fue un día congelado */
+        /** semana actual de lunes (0) a domingo (6): estado de cada día */
         public int[] semana = new int[7];
     }
+
+    public static final int FALLADO = 0, HECHO = 1, CONGELADO = 2, HOY = 3, FUTURO = 4;
 
     public Curso it = new Curso(), eng = new Curso();
     public int famA1, famA2;
@@ -98,10 +100,11 @@ public class Stats {
             c.racha = racha; c.mejor = mejor; c.congeladores = cong;
         }
         Calendar d = Calendar.getInstance();
-        d.add(Calendar.DAY_OF_MONTH, -6);
+        d.add(Calendar.DAY_OF_MONTH, -((d.get(Calendar.DAY_OF_WEEK) + 5) % 7));
         for (int i = 0; i < 7; i++) {
             String k = hoy(d);
-            c.semana[i] = congelados.contains(k) ? -1 : (int) Math.round(min.containsKey(k) ? min.get(k) : 0);
+            c.semana[i] = min.containsKey(k) ? HECHO : congelados.contains(k) ? CONGELADO
+                : k.equals(hoyK) ? HOY : k.compareTo(hoyK) > 0 ? FUTURO : FALLADO;
             d.add(Calendar.DAY_OF_MONTH, 1);
         }
         JSONArray due = o.optJSONArray("due");
@@ -116,6 +119,16 @@ public class Stats {
         c.clear();
         c.set(Integer.parseInt(p[0]), Integer.parseInt(p[1]) - 1, Integer.parseInt(p[2]));
         return c;
+    }
+
+    /** Semana de cualquiera de los dos idiomas: basta uno para marcar el día. */
+    public int[] semanaTotal() {
+        int[] s = new int[7];
+        for (int i = 0; i < 7; i++) {
+            int a = it.semana[i], b = eng.semana[i];
+            s[i] = a == HECHO || b == HECHO ? HECHO : a == CONGELADO || b == CONGELADO ? CONGELADO : it.empezado ? a : b;
+        }
+        return s;
     }
 
     public int minutosHoy() { return it.minutosHoy + eng.minutosHoy; }

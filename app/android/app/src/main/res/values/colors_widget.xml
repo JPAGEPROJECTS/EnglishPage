@@ -13,4 +13,8 @@
     <color name="w_warn">#FFA8660B</color>
     <color name="w_frozen">#FF2F6BC4</color>
     <color name="w_dot_empty">#591F1B16</color>
+    <color name="w_flame">#FFE8590C</color>
+    <color name="w_flame_hot">#FFE03131</color>
+    <color name="w_flame_gold">#FFD69700</color>
+    <color name="w_flame_off">#66756D62</color>
 </resources>

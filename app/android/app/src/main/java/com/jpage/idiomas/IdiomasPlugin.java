@@ -302,6 +302,7 @@ public class IdiomasPlugin extends Plugin {
         r.put("minute", Reminders.minuto(getContext()));
         r.put("insist", Reminders.insistir(getContext()));
         r.put("every", Reminders.cadaHoras(getContext()));
+        r.put("tone", Reminders.tono(getContext()));
         r.put("permission", Reminders.permiso(getContext()));
         call.resolve(r);
     }
@@ -312,6 +313,7 @@ public class IdiomasPlugin extends Plugin {
         Reminders.prefs(getContext()).edit()
             .putBoolean("rem_insist", Boolean.TRUE.equals(call.getBoolean("insist", true)))
             .putInt("rem_every", call.getInt("every", 3))
+            .putString("rem_tone", call.getString("tone", "motivador"))
             .putBoolean("rem_on", Boolean.TRUE.equals(call.getBoolean("enabled", true)))
             .putBoolean("rem_late", Boolean.TRUE.equals(call.getBoolean("late", true)))
             .putBoolean("rem_milestones", Boolean.TRUE.equals(call.getBoolean("milestones", true)))
@@ -343,10 +345,8 @@ public class IdiomasPlugin extends Plugin {
     @PluginMethod
     public void testNotification(PluginCall call) {
         Stats s = Stats.cargar(getContext());
-        String texto = s.mejorRacha() > 0
-            ? "Así se verán tus avisos. Racha actual: italiano " + s.it.racha + " · inglés " + s.eng.racha + "."
-            : "Así se verán tus avisos para no perder la racha.";
-        Reminders.mostrar(getContext(), Reminders.ID_PRUEBA, Reminders.CH_RECORDATORIO, "¡Las notificaciones funcionan!", texto, "app-ajustes.html");
+        String[] m = Reminders.mensaje(getContext(), s);
+        Reminders.mostrar(getContext(), Reminders.ID_PRUEBA, Reminders.CH_RECORDATORIO, m[0], m[1], "app-ajustes.html");
         JSObject r = new JSObject();
         r.put("permission", Reminders.permiso(getContext()));
         call.resolve(r);

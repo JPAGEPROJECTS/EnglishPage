@@ -2,7 +2,7 @@
 // Estrategia: con internet, siempre descarga la versión más nueva (y la guarda);
 // sin internet, usa la copia guardada. Las fuentes de Google se sirven desde la copia.
 // Si agregas páginas nuevas, añádelas a ARCHIVOS y sube VERSION.
-const VERSION = 'v24';
+const VERSION = 'v25';
 const CACHE = 'idiomas-' + VERSION;
 const ARCHIVOS = [
   './',
@@ -42,6 +42,7 @@ const ARCHIVOS = [
   './english/lesson.html',
   './english/lessons.js',
   './english/method.js',
+  './estandar-apps.js',
   './english/progress.js',
   './english/english.css',
   './english/review.html',

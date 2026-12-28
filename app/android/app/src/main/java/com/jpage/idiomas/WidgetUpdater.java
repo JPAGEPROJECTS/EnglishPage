@@ -49,13 +49,21 @@ public class WidgetUpdater {
         v.setTextColor(txt, color);
     }
 
-    /** Últimos 7 días como puntos: estudiado, congelado, sin estudiar u hoy pendiente. */
-    static void semana(RemoteViews v, int[] ids, Stats.Curso c) {
-        for (int i = 0; i < 7; i++) {
-            int d = c.semana[i] < 0 ? R.drawable.w_dot_frozen : c.semana[i] > 0 ? R.drawable.w_dot_done
-                : (i == 6 ? R.drawable.w_dot_today : R.drawable.w_dot_empty);
-            v.setImageViewResource(ids[i], d);
-        }
+    static final int[] DIAS_TOTAL = { R.id.t_d0, R.id.t_d1, R.id.t_d2, R.id.t_d3, R.id.t_d4, R.id.t_d5, R.id.t_d6 };
+    static final int[] DIBUJO = { R.drawable.w_day_missed, R.drawable.w_day_done, R.drawable.w_day_frozen, R.drawable.w_day_today, R.drawable.w_day_future };
+
+    /** Semana de lunes a domingo, de izquierda a derecha. */
+    static void semana(RemoteViews v, int[] ids, int[] dias) {
+        for (int i = 0; i < 7; i++) v.setImageViewResource(ids[i], DIBUJO[dias[i]]);
+    }
+
+    /** Gris mientras falte hoy; naranja, rojo u oro según lo larga que sea la racha. */
+    static int colorLlama(int racha, boolean hecha) {
+        return !hecha ? R.color.w_flame_off : racha >= 30 ? R.color.w_flame_gold : racha >= 7 ? R.color.w_flame_hot : R.color.w_flame;
+    }
+
+    static void llama(Context ctx, RemoteViews v, int id, Stats.Curso c) {
+        v.setInt(id, "setColorFilter", ctx.getColor(colorLlama(c.racha, c.hoyActivo)));
     }
 
     static String extra(Stats.Curso c) {
@@ -79,6 +87,9 @@ public class WidgetUpdater {
         v.setTextViewText(R.id.eng_racha, String.valueOf(s.eng.racha));
         marca(v, R.id.it_estado, s.it);
         marca(v, R.id.eng_estado, s.eng);
+        llama(ctx, v, R.id.it_llama, s.it);
+        llama(ctx, v, R.id.eng_llama, s.eng);
+        semana(v, DIAS_TOTAL, s.semanaTotal());
         boolean riesgo = s.rachaEnRiesgo();
         v.setTextViewText(R.id.pie, riesgo ? "Estudia hoy para no perderla" : s.algoHoy() ? s.minutosHoy() + " min hoy" : "Empieza hoy");
         v.setTextColor(R.id.pie, riesgo ? AVISO : TENUE);
@@ -96,12 +107,14 @@ public class WidgetUpdater {
 
         v.setTextViewText(R.id.it_racha, String.valueOf(s.it.racha));
         estado(v, R.id.it_estado_ico, R.id.it_estado, s.it);
-        semana(v, DIAS_IT, s.it);
+        semana(v, DIAS_IT, s.it.semana);
+        llama(ctx, v, R.id.it_llama, s.it);
         v.setTextViewText(R.id.it_extra, extra(s.it));
 
         v.setTextViewText(R.id.eng_racha, String.valueOf(s.eng.racha));
         estado(v, R.id.eng_estado_ico, R.id.eng_estado, s.eng);
-        semana(v, DIAS_ENG, s.eng);
+        semana(v, DIAS_ENG, s.eng.semana);
+        llama(ctx, v, R.id.eng_llama, s.eng);
         v.setTextViewText(R.id.eng_extra, extra(s.eng));
 
         v.setOnClickPendingIntent(R.id.col_it, abrir(ctx, "italiano/index.html", 211));

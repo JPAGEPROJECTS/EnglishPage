@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.widget.RemoteViews;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
@@ -132,15 +133,65 @@ public class Reminders extends BroadcastReceiver {
     static void mostrar(Context ctx, int id, String canal, String titulo, String texto, String ruta) {
         if (!permiso(ctx)) return;
         crearCanales(ctx);
+        Stats s = Stats.cargar(ctx);
         NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, canal)
             .setSmallIcon(R.drawable.ic_stat_idiomas)
             .setColor(0xFFE8590C)
             .setContentTitle(titulo)
             .setContentText(texto)
-            .setStyle(new NotificationCompat.BigTextStyle().bigText(texto))
+            .setStyle(new NotificationCompat.DecoratedCustomViewStyle())
+            .setCustomContentView(vista(ctx, R.layout.n_racha, s, titulo, texto))
+            .setCustomBigContentView(vista(ctx, R.layout.n_racha_big, s, titulo, texto))
             .setAutoCancel(true)
             .setContentIntent(WidgetUpdater.abrir(ctx, ruta, 100 + id));
         try { NotificationManagerCompat.from(ctx).notify(id, b.build()); } catch (SecurityException ignored) { }
+    }
+
+    /** Llama con la racha, el mensaje y, desplegada, la semana de lunes a domingo. */
+    static RemoteViews vista(Context ctx, int layout, Stats s, String titulo, String texto) {
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), layout);
+        Stats.Curso c = s.it.racha >= s.eng.racha ? s.it : s.eng;
+        v.setTextViewText(R.id.n_racha, String.valueOf(c.racha));
+        v.setInt(R.id.n_llama, "setColorFilter", ctx.getColor(WidgetUpdater.colorLlama(c.racha, c.hoyActivo)));
+        v.setTextViewText(R.id.n_titulo, titulo);
+        v.setTextViewText(R.id.n_texto, texto);
+        if (layout == R.layout.n_racha_big) WidgetUpdater.semana(v, WidgetUpdater.DIAS_TOTAL, s.semanaTotal());
+        return v;
+    }
+
+    /** "amable", "motivador", "estricto" o "memes". */
+    static String tono(Context c) { return prefs(c).getString("rem_tone", "motivador"); }
+
+    /** Título y texto según el tono; %d es la racha más larga en juego. */
+    static final String[][][] MENSAJES = {
+        { // amable
+            {"Un ratito de idiomas", "Cuando puedas, cinco minutos. Tu racha de %d te espera."},
+            {"Sin prisa, pero hoy", "Una clase corta basta para mantener los %d días."},
+            {"Aquí sigo", "Un repaso rápido y queda guardado el día."},
+        },
+        { // motivador
+            {"Vas por %d, no pares", "Cinco minutos y la llama se enciende otra vez."},
+            {"Hoy puede ser el día %d más uno", "Ya hiciste lo difícil: empezar. Sigue."},
+            {"Poco a poco se habla", "Una lección ahora y esta semana se ve completa."},
+        },
+        { // estricto
+            {"Todavía no estudiaste", "Tu racha de %d se pierde si lo dejas. Hazlo ahora."},
+            {"Sin excusas", "Son cinco minutos. Abre la clase."},
+            {"Último recordatorio amable", "%d días de trabajo no se tiran por pereza."},
+        },
+    };
+
+    static String[] mensaje(Context ctx, Stats s) {
+        SharedPreferences p = prefs(ctx);
+        String tono = tono(ctx);
+        String[][] lista = tono.equals("memes") ? RUEGOS : MENSAJES[tono.equals("amable") ? 0 : tono.equals("estricto") ? 2 : 1];
+        int ultimo = p.getInt("ruego_ultimo", -1), i;
+        do { i = (int) (Math.random() * lista.length); } while (i == ultimo && lista.length > 1);
+        p.edit().putInt("ruego_ultimo", i).apply();
+        int racha = Math.max(s.it.racha, s.eng.racha);
+        if (racha == 0 && !tono.equals("memes")) return new String[] { "Empieza tu racha hoy", "Una clase de cinco minutos enciende la llama." };
+        String n = String.valueOf(racha);
+        return new String[] { lista[i][0].replace("%d", n), lista[i][1].replace("%d", n) };
     }
 
     static String rachas(Stats s) {
@@ -167,8 +218,8 @@ public class Reminders extends BroadcastReceiver {
         Stats s = Stats.cargar(ctx);
         String repaso = s.pendientes() > 0 ? " Tienes " + s.pendientes() + (s.pendientes() == 1 ? " palabra" : " palabras") + " para repasar." : "";
         if (s.rachaEnRiesgo()) {
-            mostrar(ctx, ID_DIARIO, CH_RECORDATORIO, "¡Cuida tu racha!",
-                rachas(s) + ". Unos minutos hoy bastan para que siga creciendo." + repaso, rutaSugerida(s));
+            String[] m = mensaje(ctx, s);
+            mostrar(ctx, ID_DIARIO, CH_RECORDATORIO, m[0], m[1] + " " + rachas(s) + "." + repaso, rutaSugerida(s));
         } else if (!s.algoHoy()) {
             String[] frases = {
                 "¿5 minutos de idiomas hoy?", "Hoy es buen día para practicar", "Un poquito cada día hace la diferencia"
@@ -214,13 +265,9 @@ public class Reminders extends BroadcastReceiver {
         if (!insistir(ctx)) return;
         Stats s = Stats.cargar(ctx);
         if (!s.rachaEnRiesgo() && s.algoHoy()) return; // ya estudiaste hoy
-        SharedPreferences p = prefs(ctx);
-        int ultimo = p.getInt("ruego_ultimo", -1), i;
-        do { i = (int) (Math.random() * RUEGOS.length); } while (i == ultimo && RUEGOS.length > 1);
-        p.edit().putInt("ruego_ultimo", i).apply();
+        String[] m = mensaje(ctx, s);
         String r = rachas(s);
-        String texto = RUEGOS[i][1] + (r.isEmpty() ? "" : " (" + r + ")");
-        mostrar(ctx, ID_INSISTIR, CH_RECORDATORIO, RUEGOS[i][0], texto, rutaSugerida(s));
+        mostrar(ctx, ID_INSISTIR, CH_RECORDATORIO, m[0], m[1] + (r.isEmpty() ? "" : " (" + r + ")"), rutaSugerida(s));
     }
 
     static void avisoTarde(Context ctx) {

@@ -123,11 +123,20 @@
         <input type="time" id="hora" value="19:00">
       </div>
       <div class="row">
+        <label for="tono">Tono de los avisos</label>
+        <select id="tono">
+          <option value="amable">Amable</option>
+          <option value="motivador">Motivador</option>
+          <option value="estricto">Estricto</option>
+          <option value="memes">Con memes</option>
+        </select>
+      </div>
+      <div class="row">
         <label for="tarde">Último aviso de la noche<small>A las 21:30 si tu racha está en riesgo</small></label>
         <label class="sw"><input type="checkbox" id="tarde" aria-label="Último aviso de la noche"><span></span></label>
       </div>
       <div class="row">
-        <label for="insistir">Insistir hasta que estudies<small>Te ruega (con memes) mientras no hagas la racha. En silencio de 23:00 a 8:00</small></label>
+        <label for="insistir">Insistir hasta que estudies<small>Te avisa mientras no hagas la racha. En silencio de 23:00 a 8:00</small></label>
         <label class="sw"><input type="checkbox" id="insistir" aria-label="Insistir hasta que estudies"><span></span></label>
       </div>
       <div class="row">
@@ -165,6 +174,11 @@
   </section>
 
   <section>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"></use></svg>Nuestras apps</h2>
+    <div id="apps-hueco"></div>
+  </section>
+
+  <section>
     <h2><svg class="ico" aria-hidden="true"><use href="#i-info"></use></svg>Sobre la app</h2>
     <div class="card">
       <p>Tu progreso se guarda solo en este teléfono. La voz y el micrófono usan los del sistema: si una voz suena rara, instala el idioma en Ajustes de Android, Sistema, Idiomas, Salida de texto a voz.</p>
@@ -172,6 +186,8 @@
     </div>
   </section>
 </div>
+<script src="estandar-apps.js"></script>
+<script>window.EstandarApps?.mount(document.getElementById('apps-hueco'));</script>
 <script>
 {
   const N = window.IdiomasNative, A = window.IdiomasApp;
@@ -191,19 +207,20 @@
     N.getSettings().then(s => {
       $('on').checked = s.enabled; $('tarde').checked = s.late; $('logros').checked = s.milestones;
       $('insistir').checked = s.insist !== false; $('cada').value = String(s.every || 3); $('cada').disabled = !$('insistir').checked;
+      $('tono').value = s.tone || 'motivador';
       $('hora').value = `${z(s.hour)}:${z(s.minute)}`;
     });
     const guardar = () => {
       $('cada').disabled = !$('insistir').checked;
       const [h, m] = ($('hora').value || '19:00').split(':').map(Number);
       N.setSettings({ enabled: $('on').checked, late: $('tarde').checked, milestones: $('logros').checked, hour: h, minute: m,
-        insist: $('insistir').checked, every: Number($('cada').value) })
+        insist: $('insistir').checked, every: Number($('cada').value), tone: $('tono').value })
         .then(r => {
           if (r.permission === false) aviso('msg', 'Activa las notificaciones de la app en Ajustes de Android.', false);
           else { aviso('msg', 'Guardado'); setTimeout(() => aviso('msg', ''), 2500); }
         });
     };
-    ['on', 'tarde', 'logros', 'hora', 'insistir', 'cada'].forEach(id => $(id).addEventListener('change', guardar));
+    ['on', 'tarde', 'logros', 'hora', 'insistir', 'cada', 'tono'].forEach(id => $(id).addEventListener('change', guardar));
     $('probar').onclick = () => N.testNotification().then(r =>
       r.permission === false ? aviso('msg', 'La app no tiene permiso para notificar.', false) : aviso('msg', 'Enviada'));
     const pin = kind => N.pinWidget({ kind }).then(r => r.ok

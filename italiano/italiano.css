@@ -271,3 +271,34 @@ h3 { font-size: 1.1rem; margin-bottom: 8px; }
 .play, .mic { position: relative; }
 .play::after, .mic::after { content: ""; position: absolute; inset: -6px; }
 .ico { color: inherit; }
+
+/* Racha: llama rellena, semana de lunes a domingo, metas y celebración */
+.llama { width: 1em; height: 1em; fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; vertical-align: -.12em; }
+.llama.apagada { color: var(--muted); opacity: .45; }
+.llama.base { color: #e8700c; }
+.llama.viva { color: #e8440c; }
+.llama.oro { color: #e0a000; }
+.sem { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 8px; }
+.sem-d { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.sem-d small { font-size: 11px; font-weight: 700; color: var(--muted); }
+.sem-d.es-hoy small { color: var(--text); }
+.sem-d i { display: grid; place-items: center; width: 100%; max-width: 30px; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--border); }
+.sem-d.hecho i { background: #e8700c; border-color: #e8700c; color: #fff; }
+.sem-d.hielo i { background: var(--blue, #2f6bc4); border-color: var(--blue, #2f6bc4); color: #fff; }
+.sem-d.hoy i { border: 2px dashed #e8700c; }
+.sem-d.futuro i { opacity: .5; }
+.sem-d .marca { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.meta-racha { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 13px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.meta-racha .barra { width: 100%; height: 8px; border-radius: 99px; background: var(--surface-2, var(--border)); overflow: hidden; }
+.meta-racha .barra i { display: block; height: 100%; background: #e8700c; border-radius: 99px; }
+.medallas { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; width: 100%; margin: 4px 0 0; padding: 0; }
+.medallas li { min-width: 34px; height: 34px; padding: 0 4px; display: grid; place-items: center; border-radius: 99px; border: 2px dashed var(--border); font-weight: 700; font-size: 12px; font-variant-numeric: tabular-nums; }
+.medallas li.ganada { border: 2px solid #e0a000; background: #e0a000; color: #1f1b16; }
+.festejo { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(20, 16, 12, .6); }
+.festejo-caja { width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; background: var(--card); color: var(--text); border-radius: var(--r-lg, 20px); padding: 24px 18px; animation: festejo .2s ease-out; }
+.festejo-caja > .llama { width: 88px; height: 88px; }
+.festejo-caja > b { font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.festejo-caja .sem { align-self: stretch; margin: 8px 0; }
+.festejo-caja button { align-self: stretch; min-height: 48px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; background: var(--text); color: var(--card); cursor: pointer; }
+@keyframes festejo { from { opacity: 0; transform: scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .festejo-caja { animation: none; } }
