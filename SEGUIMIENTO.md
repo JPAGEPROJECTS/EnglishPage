@@ -38,4 +38,4 @@ Para publicar una versión: `cd app && node scripts/publicar.mjs`, luego commit 
 - Avisos con llama, racha y semana; tono a elegir en Ajustes (amable, motivador, estricto, con memes). Por defecto: motivador.
 - Botón de actualizar y "Más apps nuestras" (`estandar-apps.js`, ver `C:/JPROJECTS/ESTANDAR_APK.md`).
 
-Pendiente: probar en el S25; commit y push para que GitHub Pages publique el APK y la web.
+Publicado en GitHub Pages. Pendiente: probar en el S25.
