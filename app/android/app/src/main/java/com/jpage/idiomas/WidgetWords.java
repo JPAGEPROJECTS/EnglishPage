@@ -82,7 +82,7 @@ public class WidgetWords extends AppWidgetProvider {
             dia = leer(o.optJSONArray("dia"));
         } catch (Exception ignored) { }
 
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_words);
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), Noche.activa(ctx) ? R.layout.widget_words_noche : R.layout.widget_words);
         boolean pendientes = !rep.isEmpty();
         List<Palabra> lista = pendientes ? rep : dia;
         v.setOnClickPendingIntent(R.id.btn_repasar, WidgetUpdater.abrir(ctx, "index.html", 230));

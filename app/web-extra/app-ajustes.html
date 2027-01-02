@@ -78,6 +78,7 @@
   .ver dd { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
+<script src="noche.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -108,6 +109,11 @@
         <div class="msg" id="msgu" role="status"></div>
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2><svg class="ico" aria-hidden="true"><use href="#i-settings"></use></svg>Apariencia</h2>
+    <div id="noche-hueco"></div>
   </section>
 
   <section>
@@ -187,6 +193,7 @@
   </section>
 </div>
 <script src="estandar-apps.js"></script>
+<script>window.Noche?.montar(document.getElementById('noche-hueco'));</script>
 <script>window.EstandarApps?.mount(document.getElementById('apps-hueco'));</script>
 <script>
 {

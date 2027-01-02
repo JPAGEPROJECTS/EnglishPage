@@ -3,6 +3,13 @@
 Pendientes y estado de tareas abiertas. Lo más reciente arriba.
 Para publicar una versión: `cd app && node scripts/publicar.mjs`, luego commit + push a `origin/main`.
 
+## 02/01/2027 — Oscuro de noche
+
+- Opción en Ajustes, Apariencia (en la web, al final del inicio). Apagada de fábrica; de 20:00 a 6:00, horas editables.
+- Lógica web en `noche.js` (toda página nueva debe cargarlo al final del `<head>`); en Android, `Noche.java` para barras y widgets.
+- Los widgets usan copias `*_noche` generadas por `app/scripts/noche-android.mjs` (lo corre `publicar.mjs`; no editarlas a mano).
+- APK versionCode 8 compilado, sin publicar. Pendiente: commit + push y probar en el teléfono (barras, widgets, alarmas).
+
 ## Hecho el 2026-12-24: entrenamiento diario (English e Italiano)
 
 - [x] `english/train.html` e `italiano/allenamento.html`, con motor común en `juego/`.

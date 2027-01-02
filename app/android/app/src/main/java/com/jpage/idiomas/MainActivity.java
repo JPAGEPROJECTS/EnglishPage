@@ -1,12 +1,15 @@
 package com.jpage.idiomas;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.BridgeActivity;
 
@@ -18,6 +21,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(IdiomasPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        aplicarNoche();
 
         // Atrás: vuelve a la página anterior; en el inicio, sale de la app.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -38,6 +42,30 @@ public class MainActivity extends BridgeActivity {
         super.onNewIntent(intent);
         setIntent(intent);
         abrirRuta(intent);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        aplicarNoche();
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration nueva) {
+        super.onConfigurationChanged(nueva);
+        aplicarNoche();
+    }
+
+    /** "Oscuro de noche": iconos claros en las barras y fondo oscuro del WebView (sin destello al navegar). */
+    void aplicarNoche() {
+        boolean noche = Noche.activa(this);
+        boolean sistemaOscuro = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+            == Configuration.UI_MODE_NIGHT_YES;
+        WindowInsetsControllerCompat barras = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        barras.setAppearanceLightStatusBars(!noche && !sistemaOscuro);
+        barras.setAppearanceLightNavigationBars(!noche && !sistemaOscuro);
+        WebView w = getBridge() != null ? getBridge().getWebView() : null;
+        if (w != null) w.setBackgroundColor(noche ? 0xFF15120E : 0xFFFAF7F0);
     }
 
     @Override

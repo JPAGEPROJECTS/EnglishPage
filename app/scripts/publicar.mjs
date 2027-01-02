@@ -30,6 +30,8 @@ console.log(`Versión ${version} (versionCode ${code})`);
 // 3. Iconos, sitio → www y proyecto Android
 correr('node scripts/iconos.mjs');
 correr('node scripts/iconos-android.mjs');
+correr('node scripts/noche-android.mjs');
+correr('node scripts/noche.test.mjs');
 correr('node scripts/build-web.mjs', { env: { ...process.env, APP_VERSION: version } });
 correr('npx cap sync android');
 

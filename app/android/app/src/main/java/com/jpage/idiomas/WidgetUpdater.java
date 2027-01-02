@@ -26,10 +26,15 @@ public class WidgetUpdater {
         WidgetWords.actualizar(ctx);
     }
 
-    // Colores de res/values(-night)/colors_widget.xml: siguen el tema claro/oscuro del teléfono
+    // Colores de res/values(-night)/colors_widget.xml: siguen el tema claro/oscuro del teléfono.
+    // Con "Oscuro de noche" activo se usan las variantes *_noche (ver scripts/noche-android.mjs).
     static int OK, AVISO, TENUE;
+    static boolean NOCHE;
     static void colores(Context ctx) {
-        OK = ctx.getColor(R.color.w_ok); AVISO = ctx.getColor(R.color.w_warn); TENUE = ctx.getColor(R.color.w_muted);
+        NOCHE = Noche.activa(ctx);
+        OK = ctx.getColor(NOCHE ? R.color.wn_ok : R.color.w_ok);
+        AVISO = ctx.getColor(NOCHE ? R.color.wn_warn : R.color.w_warn);
+        TENUE = ctx.getColor(NOCHE ? R.color.wn_muted : R.color.w_muted);
     }
     static final int[] DIAS_IT = { R.id.it_d0, R.id.it_d1, R.id.it_d2, R.id.it_d3, R.id.it_d4, R.id.it_d5, R.id.it_d6 };
     static final int[] DIAS_ENG = { R.id.eng_d0, R.id.eng_d1, R.id.eng_d2, R.id.eng_d3, R.id.eng_d4, R.id.eng_d5, R.id.eng_d6 };
@@ -51,10 +56,14 @@ public class WidgetUpdater {
 
     static final int[] DIAS_TOTAL = { R.id.t_d0, R.id.t_d1, R.id.t_d2, R.id.t_d3, R.id.t_d4, R.id.t_d5, R.id.t_d6 };
     static final int[] DIBUJO = { R.drawable.w_day_missed, R.drawable.w_day_done, R.drawable.w_day_frozen, R.drawable.w_day_today, R.drawable.w_day_future };
+    static final int[] DIBUJO_NOCHE = { R.drawable.w_day_missed_noche, R.drawable.w_day_done_noche, R.drawable.w_day_frozen_noche,
+        R.drawable.w_day_today_noche, R.drawable.w_day_future_noche };
 
     /** Semana de lunes a domingo, de izquierda a derecha. */
-    static void semana(RemoteViews v, int[] ids, int[] dias) {
-        for (int i = 0; i < 7; i++) v.setImageViewResource(ids[i], DIBUJO[dias[i]]);
+    static void semana(RemoteViews v, int[] ids, int[] dias) { semana(v, ids, dias, false); }
+
+    static void semana(RemoteViews v, int[] ids, int[] dias, boolean noche) {
+        for (int i = 0; i < 7; i++) v.setImageViewResource(ids[i], (noche ? DIBUJO_NOCHE : DIBUJO)[dias[i]]);
     }
 
     /** Gris mientras falte hoy; naranja, rojo u oro según lo larga que sea la racha. */
@@ -63,7 +72,10 @@ public class WidgetUpdater {
     }
 
     static void llama(Context ctx, RemoteViews v, int id, Stats.Curso c) {
-        v.setInt(id, "setColorFilter", ctx.getColor(colorLlama(c.racha, c.hoyActivo)));
+        int color = colorLlama(c.racha, c.hoyActivo);
+        if (NOCHE) color = color == R.color.w_flame_off ? R.color.wn_flame_off : color == R.color.w_flame_gold ? R.color.wn_flame_gold
+            : color == R.color.w_flame_hot ? R.color.wn_flame_hot : R.color.wn_flame;
+        v.setInt(id, "setColorFilter", ctx.getColor(color));
     }
 
     static String extra(Stats.Curso c) {
@@ -82,14 +94,14 @@ public class WidgetUpdater {
 
     static RemoteViews pequeno(Context ctx, Stats s) {
         colores(ctx);
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_small);
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), NOCHE ? R.layout.widget_small_noche : R.layout.widget_small);
         v.setTextViewText(R.id.it_racha, String.valueOf(s.it.racha));
         v.setTextViewText(R.id.eng_racha, String.valueOf(s.eng.racha));
         marca(v, R.id.it_estado, s.it);
         marca(v, R.id.eng_estado, s.eng);
         llama(ctx, v, R.id.it_llama, s.it);
         llama(ctx, v, R.id.eng_llama, s.eng);
-        semana(v, DIAS_TOTAL, s.semanaTotal());
+        semana(v, DIAS_TOTAL, s.semanaTotal(), NOCHE);
         boolean riesgo = s.rachaEnRiesgo();
         v.setTextViewText(R.id.pie, riesgo ? "Estudia hoy para no perderla" : s.algoHoy() ? s.minutosHoy() + " min hoy" : "Empieza hoy");
         v.setTextColor(R.id.pie, riesgo ? AVISO : TENUE);
@@ -101,19 +113,19 @@ public class WidgetUpdater {
 
     static RemoteViews grande(Context ctx, Stats s) {
         colores(ctx);
-        RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_wide);
+        RemoteViews v = new RemoteViews(ctx.getPackageName(), NOCHE ? R.layout.widget_wide_noche : R.layout.widget_wide);
         v.setTextViewText(R.id.min_hoy, s.minutosHoy() + " min");
         v.setTextViewText(R.id.por_repasar, s.pendientes() + " por repasar");
 
         v.setTextViewText(R.id.it_racha, String.valueOf(s.it.racha));
         estado(v, R.id.it_estado_ico, R.id.it_estado, s.it);
-        semana(v, DIAS_IT, s.it.semana);
+        semana(v, DIAS_IT, s.it.semana, NOCHE);
         llama(ctx, v, R.id.it_llama, s.it);
         v.setTextViewText(R.id.it_extra, extra(s.it));
 
         v.setTextViewText(R.id.eng_racha, String.valueOf(s.eng.racha));
         estado(v, R.id.eng_estado_ico, R.id.eng_estado, s.eng);
-        semana(v, DIAS_ENG, s.eng.semana);
+        semana(v, DIAS_ENG, s.eng.semana, NOCHE);
         llama(ctx, v, R.id.eng_llama, s.eng);
         v.setTextViewText(R.id.eng_extra, extra(s.eng));
 

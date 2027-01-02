@@ -265,6 +265,19 @@ public class IdiomasPlugin extends Plugin {
         call.resolve();
     }
 
+    // ================= Oscuro de noche =================
+    @PluginMethod
+    public void setNight(PluginCall call) {
+        boolean on = Boolean.TRUE.equals(call.getBoolean("on", false));
+        Noche.guardar(getContext(), on, call.getInt("from", 20 * 60), call.getInt("to", 6 * 60));
+        Reminders.programar(getContext());
+        WidgetUpdater.actualizarTodo(getContext());
+        getActivity().runOnUiThread(() -> {
+            if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).aplicarNoche();
+        });
+        call.resolve();
+    }
+
     // ================= Progreso, widget y recordatorios =================
     @PluginMethod
     public void saveStats(PluginCall call) {

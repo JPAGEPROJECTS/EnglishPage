@@ -159,6 +159,7 @@
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
+<script src="noche.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -236,6 +237,11 @@
   </section>
 
   <div id="apps-hueco"></div>
+
+  <section hidden>
+    <div class="sec"><h2>Apariencia</h2></div>
+    <div id="noche-hueco"></div>
+  </section>
 
   <footer>Tu progreso se guarda solo en este dispositivo.</footer>
 </div>
@@ -316,6 +322,7 @@
 </script>
 <script src="estandar-apps.js"></script>
 <script>window.EstandarApps?.mount(document.getElementById('apps-hueco'));</script>
+<script>if (!window.IdiomasNative) { const h = document.getElementById('noche-hueco'); h.closest('section').hidden = false; window.Noche?.montar(h); }</script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

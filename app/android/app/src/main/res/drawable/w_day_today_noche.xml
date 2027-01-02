@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por scripts/noche-android.mjs: no editar a mano. -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M12,3a9,9 0,0 1,4 1 M19.5,7a9,9 0,0 1,1.500 4 M20,16a9,9 0,0 1,-3 3.500 M13,21a9,9 0,0 1,-4 -0.500 M5,18a9,9 0,0 1,-2 -4 M3,10a9,9 0,0 1,2 -4 M8,3.900a9,9 0,0 1,2 -0.700" android:strokeColor="@color/wn_flame" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

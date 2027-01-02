@@ -23,7 +23,7 @@ import java.util.Calendar;
 public class Reminders extends BroadcastReceiver {
     static final String CH_RECORDATORIO = "recordatorio", CH_LOGROS = "logros";
     static final String A_DIARIO = "com.jpage.idiomas.DIARIO", A_TARDE = "com.jpage.idiomas.TARDE", A_MEDIANOCHE = "com.jpage.idiomas.MEDIANOCHE",
-        A_INSISTIR = "com.jpage.idiomas.INSISTIR";
+        A_INSISTIR = "com.jpage.idiomas.INSISTIR", A_NOCHE = "com.jpage.idiomas.NOCHE";
     static final int ID_DIARIO = 1, ID_TARDE = 2, ID_LOGRO = 3, ID_PRUEBA = 4, ID_INSISTIR = 5;
     static final int[] HITOS = {3, 7, 14, 30, 50, 100, 150, 200, 365, 500, 1000};
 
@@ -91,6 +91,19 @@ public class Reminders extends BroadcastReceiver {
         else cancelar(ctx, pi(ctx, A_TARDE, 11));
         alarma(ctx, proxima(0, 1), pi(ctx, A_MEDIANOCHE, 12));
         programarInsistencia(ctx, false);
+        programarNoche(ctx);
+    }
+
+    /** Redibuja los widgets al empezar y al terminar "Oscuro de noche". */
+    static void programarNoche(Context ctx) {
+        int desde = Noche.desde(ctx), hasta = Noche.hasta(ctx);
+        if (Noche.encendido(ctx) && desde != hasta) {
+            alarma(ctx, proxima(desde / 60, desde % 60), pi(ctx, A_NOCHE, 14));
+            alarma(ctx, proxima(hasta / 60, hasta % 60), pi(ctx, A_NOCHE, 15));
+        } else {
+            cancelar(ctx, pi(ctx, A_NOCHE, 14));
+            cancelar(ctx, pi(ctx, A_NOCHE, 15));
+        }
     }
 
     /** Siguiente aviso insistente: dentro de N horas; si cae en horas de silencio, a las 8:00. */

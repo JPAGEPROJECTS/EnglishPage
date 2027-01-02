@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado por scripts/noche-android.mjs: no editar a mano. -->
+<resources>
+    <color name="wn_bg">#FF1F1B16</color>
+    <color name="wn_cell">#FF2B251E</color>
+    <color name="wn_line">#26F3ECE1</color>
+    <color name="wn_line2">#40F3ECE1</color>
+    <color name="wn_text">#FFF3ECE1</color>
+    <color name="wn_muted">#FFB3A999</color>
+    <color name="wn_accent">#FFEC8A5E</color>
+    <color name="wn_on_accent">#FF1A110B</color>
+    <color name="wn_ok">#FF5CC28E</color>
+    <color name="wn_warn">#FFF0B04A</color>
+    <color name="wn_frozen">#FF84AAF2</color>
+    <color name="wn_dot_empty">#66F3ECE1</color>
+    <color name="wn_flame">#FFFF7A2F</color>
+    <color name="wn_flame_hot">#FFFF5A4F</color>
+    <color name="wn_flame_gold">#FFFFC233</color>
+    <color name="wn_flame_off">#66B3A999</color>
+</resources>
